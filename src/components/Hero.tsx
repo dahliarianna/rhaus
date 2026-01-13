@@ -76,10 +76,11 @@ const Hero = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.7 }}
-            className="grid grid-cols-3 gap-8 mt-20 max-w-2xl mx-auto"
+            className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-20 max-w-3xl mx-auto"
           >
             {[
               { value: "$50M+", label: "Revenue Generated" },
+              { value: "4x+", label: "Avg. ROAS" },
               { value: "200+", label: "Clients Served" },
               { value: "98%", label: "Success Rate" },
             ].map((stat, index) => (
