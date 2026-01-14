@@ -84,12 +84,18 @@ const Hero = () => {
               { value: "200+", label: "Clients Served" },
               { value: "98%", label: "Success Rate" },
             ].map((stat, index) => (
-              <div key={index} className="text-center">
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5, delay: 0.8 + index * 0.1 }}
+                className="text-center"
+              >
                 <div className="text-3xl md:text-4xl font-display font-bold text-gradient-gold">
                   {stat.value}
                 </div>
                 <div className="text-sm text-muted-foreground mt-1">{stat.label}</div>
-              </div>
+              </motion.div>
             ))}
           </motion.div>
         </div>
