@@ -68,15 +68,25 @@ const Services = () => {
           {services.map((service, index) => (
             <motion.div
               key={service.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+              initial={{ opacity: 0, y: 40, scale: 0.95 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ 
+                duration: 0.6, 
+                delay: index * 0.1,
+                type: "spring",
+                stiffness: 100
+              }}
+              whileHover={{ y: -8, transition: { duration: 0.3 } }}
               className="group p-8 rounded-2xl bg-card border border-border/50 hover:border-gold/30 transition-all duration-300 shadow-card hover:shadow-gold"
             >
-              <div className="w-14 h-14 rounded-xl bg-gradient-gold flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <motion.div 
+                className="w-14 h-14 rounded-xl bg-gradient-gold flex items-center justify-center mb-6"
+                whileHover={{ scale: 1.1, rotate: 5 }}
+                transition={{ type: "spring", stiffness: 300 }}
+              >
                 <service.icon className="w-7 h-7 text-primary-foreground" />
-              </div>
+              </motion.div>
               <h3 className="text-xl font-display font-semibold mb-3 text-foreground">
                 {service.title}
               </h3>

@@ -62,19 +62,39 @@ const Testimonials = () => {
           {testimonials.map((testimonial, index) => (
             <motion.div
               key={testimonial.name}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+              initial={{ opacity: 0, x: index % 2 === 0 ? -40 : 40, y: 20 }}
+              whileInView={{ opacity: 1, x: 0, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ 
+                duration: 0.7, 
+                delay: index * 0.15,
+                type: "spring",
+                stiffness: 80
+              }}
+              whileHover={{ scale: 1.02, transition: { duration: 0.3 } }}
               className="p-8 rounded-2xl bg-card border border-border/50 hover:border-gold/30 transition-all duration-300 shadow-card relative"
             >
               <Quote className="absolute top-6 right-6 w-10 h-10 text-gold/20" />
               
-              <div className="flex gap-1 mb-4">
+              <motion.div 
+                className="flex gap-1 mb-4"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.3 + index * 0.1 }}
+              >
                 {[...Array(testimonial.rating)].map((_, i) => (
-                  <Star key={i} className="w-5 h-5 fill-gold text-gold" />
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, scale: 0 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.4 + index * 0.1 + i * 0.05 }}
+                  >
+                    <Star className="w-5 h-5 fill-gold text-gold" />
+                  </motion.div>
                 ))}
-              </div>
+              </motion.div>
               
               <p className="text-foreground text-lg mb-6 leading-relaxed">
                 "{testimonial.content}"

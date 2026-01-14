@@ -91,10 +91,16 @@ const CaseStudies = () => {
           {caseStudies.map((study, index) => (
             <motion.div
               key={study.id}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: index * 0.1 }}
-              viewport={{ once: true }}
+              initial={{ opacity: 0, y: 60, scale: 0.98 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ 
+                duration: 0.8, 
+                delay: index * 0.1,
+                type: "spring",
+                stiffness: 60
+              }}
+              viewport={{ once: true, margin: "-100px" }}
+              whileHover={{ scale: 1.01, transition: { duration: 0.3 } }}
               className="bg-card border border-border rounded-2xl overflow-hidden"
             >
               <div className={`grid lg:grid-cols-2 ${index % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}>

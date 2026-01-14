@@ -49,35 +49,32 @@ const Contact = () => {
             </p>
 
             <div className="space-y-6">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-secondary flex items-center justify-center">
-                  <Mail className="w-5 h-5 text-gold" />
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Email Us</p>
-                  <p className="text-foreground font-medium">hello@brandprecision.com</p>
-                </div>
-              </div>
-              
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-secondary flex items-center justify-center">
-                  <Phone className="w-5 h-5 text-gold" />
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Call Us</p>
-                  <p className="text-foreground font-medium">+1 (555) 123-4567</p>
-                </div>
-              </div>
-              
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-secondary flex items-center justify-center">
-                  <MapPin className="w-5 h-5 text-gold" />
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Visit Us</p>
-                  <p className="text-foreground font-medium">New York, NY</p>
-                </div>
-              </div>
+              {[
+                { icon: Mail, label: "Email Us", value: "hello@brandprecision.com" },
+                { icon: Phone, label: "Call Us", value: "+1 (555) 123-4567" },
+                { icon: MapPin, label: "Visit Us", value: "New York, NY" },
+              ].map((item, index) => (
+                <motion.div
+                  key={item.label}
+                  initial={{ opacity: 0, x: -30 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
+                  className="flex items-center gap-4"
+                >
+                  <motion.div 
+                    className="w-12 h-12 rounded-xl bg-secondary flex items-center justify-center"
+                    whileHover={{ scale: 1.1, rotate: 5 }}
+                    transition={{ type: "spring", stiffness: 300 }}
+                  >
+                    <item.icon className="w-5 h-5 text-gold" />
+                  </motion.div>
+                  <div>
+                    <p className="text-sm text-muted-foreground">{item.label}</p>
+                    <p className="text-foreground font-medium">{item.value}</p>
+                  </div>
+                </motion.div>
+              ))}
             </div>
           </motion.div>
 
