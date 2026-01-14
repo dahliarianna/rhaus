@@ -27,6 +27,12 @@ const Navbar = () => {
             Services
           </button>
           <button
+            onClick={() => scrollToSection("case-studies")}
+            className="text-muted-foreground hover:text-foreground transition-colors font-medium"
+          >
+            Case Studies
+          </button>
+          <button
             onClick={() => scrollToSection("about")}
             className="text-muted-foreground hover:text-foreground transition-colors font-medium"
           >
