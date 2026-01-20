@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
+import aboutBg from "@/assets/about-bg.jpg";
 
 const features = [
   "Exclusive focus on high-ticket clients",
@@ -63,13 +64,21 @@ const About = () => {
             className="relative"
           >
             <div className="relative aspect-square rounded-2xl overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-gold/20 via-transparent to-charcoal-light" />
-              <div className="absolute inset-0 flex items-center justify-center bg-charcoal-light border border-border/50 rounded-2xl">
+              {/* Background image */}
+              <img 
+                src={aboutBg} 
+                alt="Brand Precision Excellence" 
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+              {/* Overlay for better text readability */}
+              <div className="absolute inset-0 bg-charcoal/40" />
+              {/* Content */}
+              <div className="absolute inset-0 flex items-center justify-center">
                 <div className="text-center p-8">
                   <div className="text-8xl font-display font-bold text-gradient-gold mb-4">
                     BP
                   </div>
-                  <p className="text-muted-foreground text-lg">
+                  <p className="text-foreground text-lg font-medium">
                     Excellence in Every Engagement
                   </p>
                 </div>
