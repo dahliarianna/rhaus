@@ -1,5 +1,7 @@
-import { motion } from "framer-motion";
-import { Search, Lightbulb, Palette, Rocket } from "lucide-react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { Search, Lightbulb, Palette, Rocket, ArrowRight } from "lucide-react";
+import AnimatedCharacter from "./AnimatedCharacter";
+import { useRef } from "react";
 
 const steps = [
   {
@@ -7,137 +9,175 @@ const steps = [
     number: "01",
     title: "Discovery",
     description: "We dive deep into your brand, audience, and goals to understand what makes you unique.",
-    color: "from-gold/20 to-gold/5"
   },
   {
     icon: Lightbulb,
     number: "02",
     title: "Strategy",
     description: "We craft a comprehensive brand strategy that positions you for success in your market.",
-    color: "from-gold/25 to-gold/10"
   },
   {
     icon: Palette,
     number: "03",
-    title: "Design",
+    title: "Creation",
     description: "Our creative team brings your brand to life with stunning visuals and cohesive design.",
-    color: "from-gold/30 to-gold/15"
   },
   {
     icon: Rocket,
     number: "04",
     title: "Launch",
     description: "We deploy your new brand across all touchpoints and set you up for ongoing success.",
-    color: "from-gold/35 to-gold/20"
   }
 ];
 
 const Process = () => {
-  return (
-    <section id="process" className="py-20 md:py-32 bg-charcoal relative overflow-hidden">
-      {/* Background pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-1/4 left-0 w-96 h-96 bg-gold rounded-full blur-[150px]" />
-        <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-gold rounded-full blur-[150px]" />
-      </div>
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "end start"]
+  });
 
-      <div className="container mx-auto px-4 relative">
+  const lineHeight = useTransform(scrollYProgress, [0, 0.5], ["0%", "100%"]);
+
+  return (
+    <section ref={containerRef} id="process" className="py-32 bg-charcoal relative overflow-hidden">
+      {/* Animated background blob */}
+      <motion.div
+        className="absolute top-1/4 right-0 w-96 h-96 text-gold/5 pointer-events-none"
+        animate={{ 
+          x: [0, 50, 0],
+          y: [0, -30, 0]
+        }}
+        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <AnimatedCharacter variant="blob" />
+      </motion.div>
+
+      <div className="container mx-auto px-6 relative">
+        {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="mb-20"
         >
-          <span className="text-gold uppercase tracking-widest text-sm font-medium">
-            How We Work
+          <span className="text-gold text-sm font-bold tracking-[0.3em] uppercase block mb-4">
+            [Process]
           </span>
-          <h2 className="text-4xl md:text-5xl font-display font-bold mt-4 mb-6">
-            Our Proven <span className="text-gradient-gold">Process</span>
+          <h2 className="text-5xl md:text-7xl lg:text-8xl font-display font-bold uppercase tracking-tighter">
+            How we
+            <span className="text-gradient-gold"> work.</span>
           </h2>
-          <p className="text-foreground/70 max-w-2xl mx-auto text-lg">
-            A streamlined approach that transforms your vision into a powerful brand identity.
-          </p>
         </motion.div>
 
-        {/* Desktop Timeline */}
-        <div className="hidden md:block relative">
-          {/* Connecting line */}
-          <motion.div
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1, delay: 0.5 }}
-            className="absolute top-24 left-[10%] right-[10%] h-0.5 bg-gradient-to-r from-transparent via-gold/30 to-transparent origin-left"
-          />
-
-          <div className="grid grid-cols-4 gap-8">
-            {steps.map((step, index) => (
+        {/* Process steps - vertical timeline */}
+        <div className="grid lg:grid-cols-2 gap-16 items-start">
+          {/* Left - Steps */}
+          <div className="relative">
+            {/* Animated progress line */}
+            <div className="absolute left-8 top-0 bottom-0 w-px bg-border/30 hidden md:block">
               <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ 
-                  duration: 0.6, 
-                  delay: index * 0.2,
-                  type: "spring",
-                  stiffness: 100
-                }}
-                className="relative text-center group"
-              >
-                {/* Step number badge */}
+                style={{ height: lineHeight }}
+                className="w-full bg-gold origin-top"
+              />
+            </div>
+
+            <div className="space-y-12">
+              {steps.map((step, index) => (
                 <motion.div
-                  whileHover={{ scale: 1.1, rotate: 5 }}
-                  className={`relative mx-auto w-20 h-20 rounded-2xl bg-gradient-to-br ${step.color} border border-gold/20 flex items-center justify-center mb-6 group-hover:border-gold/50 transition-all duration-300 shadow-lg shadow-gold/5`}
+                  key={index}
+                  initial={{ opacity: 0, x: -50 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ 
+                    duration: 0.6, 
+                    delay: index * 0.2,
+                    type: "spring",
+                    stiffness: 100
+                  }}
+                  className="relative group"
                 >
-                  <step.icon className="w-8 h-8 text-gold" />
-                  <span className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-gold text-charcoal text-sm font-bold flex items-center justify-center">
-                    {step.number}
-                  </span>
+                  <div className="flex gap-8">
+                    {/* Number circle */}
+                    <motion.div
+                      whileHover={{ scale: 1.1, rotate: 10 }}
+                      className="relative z-10 w-16 h-16 rounded-full border-2 border-border group-hover:border-gold bg-charcoal flex items-center justify-center transition-colors duration-300"
+                    >
+                      <span className="text-2xl font-display font-bold text-muted-foreground group-hover:text-gold transition-colors">
+                        {step.number}
+                      </span>
+                    </motion.div>
+
+                    {/* Content */}
+                    <div className="flex-1 pt-2">
+                      <motion.h3 
+                        className="text-3xl md:text-4xl font-display font-bold uppercase tracking-tight mb-4 group-hover:text-gold transition-colors"
+                      >
+                        {step.title}
+                      </motion.h3>
+                      <p className="text-muted-foreground text-lg leading-relaxed">
+                        {step.description}
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right - Decorative visual */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="relative hidden lg:block"
+          >
+            <div className="sticky top-32">
+              {/* Giant animated number */}
+              <div className="relative">
+                <motion.div
+                  animate={{ rotate: [0, 5, -5, 0] }}
+                  transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+                  className="text-[25vw] font-display font-bold text-foreground/[0.03] leading-none"
+                >
+                  04
+                </motion.div>
+                
+                {/* Floating characters */}
+                <motion.div
+                  className="absolute top-1/4 left-1/4 w-24 h-24 text-gold/30"
+                  animate={{ 
+                    y: [0, -20, 0],
+                    rotate: [0, 10, 0]
+                  }}
+                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                >
+                  <AnimatedCharacter variant="eye" />
                 </motion.div>
 
-                <h3 className="text-xl font-display font-bold mb-3 group-hover:text-gold transition-colors">
-                  {step.title}
-                </h3>
-                <p className="text-foreground/60 text-sm leading-relaxed">
-                  {step.description}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
+                <motion.div
+                  className="absolute bottom-1/4 right-1/4 w-20 h-20 text-gold/20"
+                  animate={{ 
+                    y: [0, 15, 0],
+                    rotate: [0, -15, 0]
+                  }}
+                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                >
+                  <AnimatedCharacter variant="spiral" />
+                </motion.div>
 
-        {/* Mobile Timeline */}
-        <div className="md:hidden space-y-8">
-          {steps.map((step, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.15 }}
-              className="flex gap-4 group"
-            >
-              <div className="relative flex flex-col items-center">
-                <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${step.color} border border-gold/20 flex items-center justify-center group-hover:border-gold/50 transition-all`}>
-                  <step.icon className="w-6 h-6 text-gold" />
-                </div>
-                {index < steps.length - 1 && (
-                  <div className="w-0.5 h-full bg-gold/20 mt-2" />
-                )}
+                <motion.div
+                  className="absolute top-1/2 right-1/3 w-16 h-16 text-gold/25"
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                >
+                  <AnimatedCharacter variant="star" />
+                </motion.div>
               </div>
-              <div className="flex-1 pb-8">
-                <span className="text-gold text-sm font-medium">{step.number}</span>
-                <h3 className="text-lg font-display font-bold mb-2 group-hover:text-gold transition-colors">
-                  {step.title}
-                </h3>
-                <p className="text-foreground/60 text-sm">
-                  {step.description}
-                </p>
-              </div>
-            </motion.div>
-          ))}
+            </div>
+          </motion.div>
         </div>
 
         {/* CTA */}
@@ -145,15 +185,20 @@ const Process = () => {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="text-center mt-16"
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="mt-20"
         >
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-gold text-charcoal font-semibold rounded-full hover:bg-gold-light transition-all duration-300 hover:scale-105 shadow-lg shadow-gold/20"
+            className="group inline-flex items-center gap-4 text-2xl md:text-3xl font-display font-bold uppercase tracking-tight text-foreground hover:text-gold transition-colors"
           >
-            Start Your Journey
-            <Rocket className="w-5 h-5" />
+            Start your journey
+            <motion.div
+              className="w-14 h-14 rounded-full border-2 border-border group-hover:border-gold group-hover:bg-gold flex items-center justify-center transition-all duration-300"
+              whileHover={{ rotate: 45 }}
+            >
+              <ArrowRight className="w-6 h-6 text-muted-foreground group-hover:text-background transition-colors" />
+            </motion.div>
           </a>
         </motion.div>
       </div>
