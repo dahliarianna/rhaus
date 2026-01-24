@@ -1,93 +1,107 @@
-import { Mail, Phone, MapPin, Linkedin, Twitter, Instagram, Facebook } from "lucide-react";
+import { Linkedin, Twitter, Instagram } from "lucide-react";
+import Marquee from "./Marquee";
 
 const Footer = () => {
+  const currentYear = new Date().getFullYear();
+  
   return (
-    <footer className="py-16 bg-card border-t border-border/50">
-      <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
-          {/* Brand Column */}
-          <div className="space-y-4">
-            <div className="flex items-center gap-2">
-              <span className="text-xl font-display font-bold text-gradient-gold">Brand</span>
-              <span className="text-xl font-display font-bold text-foreground">Precision</span>
+    <footer className="bg-background border-t border-border/20">
+      {/* Marquee strip */}
+      <div className="py-6 border-b border-border/20 overflow-hidden">
+        <Marquee 
+          items={["LET'S WORK", "TOGETHER", "GET IN TOUCH", "BE BOLD"]}
+          direction="right"
+          speed={40}
+        />
+      </div>
+
+      <div className="container mx-auto px-6 py-16">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+          {/* Brand */}
+          <div className="lg:col-span-2">
+            <div className="flex items-center gap-2 mb-6">
+              <span className="text-4xl font-display font-bold text-gradient-gold tracking-tighter">BP</span>
+              <span className="text-sm text-muted-foreground uppercase tracking-[0.2em]">Brand Precision</span>
             </div>
-            <p className="text-muted-foreground text-sm leading-relaxed">
-              Strategic digital marketing solutions that transform your brand and drive measurable results.
+            <p className="text-muted-foreground text-lg max-w-md mb-8">
+              Strategic marketing for brands that refuse to be ordinary.
             </p>
-            <div className="flex items-center gap-3 pt-2">
-              <a href="#" className="w-9 h-9 rounded-full bg-muted/50 flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-all">
-                <Linkedin className="w-4 h-4" />
-              </a>
-              <a href="#" className="w-9 h-9 rounded-full bg-muted/50 flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-all">
-                <Twitter className="w-4 h-4" />
-              </a>
-              <a href="#" className="w-9 h-9 rounded-full bg-muted/50 flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-all">
-                <Instagram className="w-4 h-4" />
-              </a>
-              <a href="#" className="w-9 h-9 rounded-full bg-muted/50 flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-all">
-                <Facebook className="w-4 h-4" />
-              </a>
+            <div className="flex items-center gap-4">
+              {[
+                { icon: Linkedin, href: "#" },
+                { icon: Twitter, href: "#" },
+                { icon: Instagram, href: "#" },
+              ].map((social, index) => (
+                <a 
+                  key={index}
+                  href={social.href}
+                  className="w-12 h-12 border border-border/50 flex items-center justify-center text-muted-foreground hover:border-gold hover:text-gold transition-all"
+                >
+                  <social.icon className="w-5 h-5" />
+                </a>
+              ))}
             </div>
           </div>
 
-          {/* Services Column */}
-          <div className="space-y-4">
-            <h4 className="font-display font-semibold text-foreground">Services</h4>
-            <ul className="space-y-2">
-              <li><a href="#services" className="text-muted-foreground hover:text-foreground transition-colors text-sm">SEO Optimization</a></li>
-              <li><a href="#services" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Social Media Marketing</a></li>
-              <li><a href="#services" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Content Strategy</a></li>
-              <li><a href="#services" className="text-muted-foreground hover:text-foreground transition-colors text-sm">PPC Advertising</a></li>
-              <li><a href="#services" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Brand Development</a></li>
-              <li><a href="#services" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Analytics & Reporting</a></li>
+          {/* Links */}
+          <div>
+            <h4 className="text-xs uppercase tracking-widest text-gold font-bold mb-6">[Navigate]</h4>
+            <ul className="space-y-4">
+              {["Services", "Work", "About", "Contact"].map((link) => (
+                <li key={link}>
+                  <a 
+                    href={`#${link.toLowerCase() === "work" ? "case-studies" : link.toLowerCase()}`}
+                    className="text-muted-foreground hover:text-foreground transition-colors uppercase tracking-wider text-sm"
+                  >
+                    {link}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Quick Links Column */}
-          <div className="space-y-4">
-            <h4 className="font-display font-semibold text-foreground">Quick Links</h4>
-            <ul className="space-y-2">
-              <li><a href="#about" className="text-muted-foreground hover:text-foreground transition-colors text-sm">About Us</a></li>
-              <li><a href="#case-studies" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Case Studies</a></li>
-              <li><a href="#testimonials" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Testimonials</a></li>
-              <li><a href="#contact" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Contact</a></li>
-              <li><a href="#" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Blog</a></li>
-              <li><a href="#" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Careers</a></li>
-            </ul>
-          </div>
-
-          {/* Contact Column */}
-          <div className="space-y-4">
-            <h4 className="font-display font-semibold text-foreground">Contact Us</h4>
-            <ul className="space-y-3">
-              <li className="flex items-center gap-3 text-muted-foreground text-sm">
-                <Mail className="w-4 h-4 text-primary" />
-                <a href="mailto:hello@brandprecision.com" className="hover:text-foreground transition-colors">hello@brandprecision.com</a>
+          {/* Contact */}
+          <div>
+            <h4 className="text-xs uppercase tracking-widest text-gold font-bold mb-6">[Contact]</h4>
+            <ul className="space-y-4">
+              <li>
+                <a 
+                  href="mailto:hello@brandprecision.com"
+                  className="text-muted-foreground hover:text-foreground transition-colors text-sm"
+                >
+                  hello@brandprecision.com
+                </a>
               </li>
-              <li className="flex items-center gap-3 text-muted-foreground text-sm">
-                <Phone className="w-4 h-4 text-primary" />
-                <a href="tel:+1234567890" className="hover:text-foreground transition-colors">+1 (234) 567-890</a>
+              <li>
+                <a 
+                  href="tel:+15551234567"
+                  className="text-muted-foreground hover:text-foreground transition-colors text-sm"
+                >
+                  +1 (555) 123-4567
+                </a>
               </li>
-              <li className="flex items-start gap-3 text-muted-foreground text-sm">
-                <MapPin className="w-4 h-4 text-primary mt-0.5" />
-                <span>123 Marketing Ave, Suite 100<br />New York, NY 10001</span>
+              <li className="text-muted-foreground text-sm">
+                New York, NY
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 border-t border-border/50">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-muted-foreground text-sm">
-              © 2025 Brand Precision. All rights reserved.
-            </p>
-            <div className="flex items-center gap-6">
-              <a href="#" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Privacy Policy</a>
-              <a href="#" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Terms of Service</a>
-              <a href="#" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Cookie Policy</a>
-              <a href="#" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Sitemap</a>
-            </div>
+        {/* Bottom */}
+        <div className="pt-8 border-t border-border/20 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-muted-foreground text-xs uppercase tracking-widest">
+            © {currentYear} Brand Precision. All rights reserved.
+          </p>
+          <div className="flex items-center gap-8">
+            {["Privacy", "Terms"].map((link) => (
+              <a 
+                key={link}
+                href="#"
+                className="text-muted-foreground hover:text-foreground transition-colors text-xs uppercase tracking-widest"
+              >
+                {link}
+              </a>
+            ))}
           </div>
         </div>
       </div>
