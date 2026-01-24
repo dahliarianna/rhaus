@@ -1,198 +1,123 @@
 import { motion } from "framer-motion";
-import { TrendingUp, Target, Zap, DollarSign, ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 const caseStudies = [
   {
     id: 1,
     client: "LuxeFinance Co.",
     industry: "Financial Services",
-    challenge: "Struggling to acquire high-net-worth clients through digital channels with a $50k monthly ad budget yielding minimal returns.",
-    strategy: [
-      "Implemented precision audience targeting using wealth indicators",
-      "Created authority-driven content positioning",
-      "Launched multi-touch attribution campaigns",
-      "Developed exclusive lead magnet funnels"
-    ],
-    results: {
-      roas: "5.2x",
-      leads: "+340%",
-      cac: "-62%",
-      revenue: "$2.4M"
-    },
-    timeline: "6 months",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop"
+    result: "5.2x ROAS",
+    revenue: "$2.4M",
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop"
   },
   {
     id: 2,
     client: "Elite Properties Group",
     industry: "Luxury Real Estate",
-    challenge: "Needed to sell $50M+ properties in a competitive market with traditional marketing methods failing to reach ultra-high-net-worth buyers.",
-    strategy: [
-      "Developed exclusive invitation-only virtual tours",
-      "Partnered with private wealth managers for referrals",
-      "Created cinematic property storytelling content",
-      "Implemented geo-targeted campaigns in affluent areas"
-    ],
-    results: {
-      roas: "8.7x",
-      leads: "+180%",
-      cac: "-45%",
-      revenue: "$18M"
-    },
-    timeline: "4 months",
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&h=400&fit=crop"
+    result: "8.7x ROAS",
+    revenue: "$18M",
+    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&h=600&fit=crop"
   },
   {
     id: 3,
     client: "Premier Medical Aesthetics",
     industry: "Healthcare & Beauty",
-    challenge: "High-end med spa struggling to differentiate from competitors and attract clientele willing to invest $10k+ in treatments.",
-    strategy: [
-      "Built thought leadership through educational content",
-      "Developed before/after case study campaigns",
-      "Created VIP membership acquisition funnels",
-      "Implemented retargeting with social proof"
-    ],
-    results: {
-      roas: "4.8x",
-      leads: "+520%",
-      cac: "-58%",
-      revenue: "$1.8M"
-    },
-    timeline: "5 months",
-    image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&h=400&fit=crop"
+    result: "4.8x ROAS",
+    revenue: "$1.8M",
+    image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&h=600&fit=crop"
   }
 ];
 
 const CaseStudies = () => {
   return (
-    <section id="case-studies" className="py-24 bg-background">
-      <div className="container mx-auto px-6">
+    <section id="case-studies" className="py-32 bg-charcoal relative overflow-hidden">
+      {/* Giant background text */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <span className="text-[20vw] font-display font-bold text-foreground/[0.02] uppercase tracking-tighter select-none">
+          WORK
+        </span>
+      </div>
+
+      <div className="container mx-auto px-6 relative z-10">
+        {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          transition={{ duration: 0.8 }}
+          className="mb-20"
         >
-          <span className="text-primary font-display text-sm tracking-widest uppercase mb-4 block">
-            Proven Results
+          <span className="text-gold text-sm font-bold tracking-[0.3em] uppercase block mb-4">
+            [Selected Work]
           </span>
-          <h2 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-6">
-            Case Studies
+          <h2 className="text-5xl md:text-7xl lg:text-8xl font-display font-bold uppercase tracking-tighter">
+            Results that
+            <span className="text-gradient-gold"> speak.</span>
           </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Real results from real clients. See how we've transformed businesses 
-            with our precision marketing strategies.
-          </p>
         </motion.div>
 
-        <div className="space-y-16">
+        {/* Case studies grid - asymmetric */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {caseStudies.map((study, index) => (
             <motion.div
               key={study.id}
-              initial={{ opacity: 0, y: 60, scale: 0.98 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ 
-                duration: 0.8, 
-                delay: index * 0.1,
-                type: "spring",
-                stiffness: 60
-              }}
-              viewport={{ once: true, margin: "-100px" }}
-              whileHover={{ scale: 1.01, transition: { duration: 0.3 } }}
-              className="bg-card border border-border rounded-2xl overflow-hidden"
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.6, delay: index * 0.15 }}
+              className={`group relative cursor-pointer ${
+                index === 0 ? "md:col-span-2 lg:col-span-2" : ""
+              }`}
             >
-              <div className={`grid lg:grid-cols-2 ${index % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}>
-                {/* Image Section */}
-                <div className={`relative h-64 lg:h-auto ${index % 2 === 1 ? 'lg:order-2' : ''}`}>
-                  <img
-                    src={study.image}
-                    alt={study.client}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-background/20" />
-                  <div className="absolute bottom-4 left-4 lg:bottom-6 lg:left-6">
-                    <span className="bg-primary/90 text-primary-foreground px-3 py-1 rounded-full text-sm font-medium">
+              {/* Image container */}
+              <div className={`relative overflow-hidden ${
+                index === 0 ? "aspect-[16/9]" : "aspect-[4/5]"
+              }`}>
+                <img
+                  src={study.image}
+                  alt={study.client}
+                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 scale-105 group-hover:scale-100 transition-all duration-700"
+                />
+                
+                {/* Overlay */}
+                <div className="absolute inset-0 bg-background/60 group-hover:bg-background/40 transition-colors duration-500" />
+                
+                {/* Content overlay */}
+                <div className="absolute inset-0 p-6 md:p-8 flex flex-col justify-between">
+                  {/* Top - Industry tag */}
+                  <div className="flex justify-between items-start">
+                    <span className="text-xs uppercase tracking-widest text-gold font-bold">
                       {study.industry}
                     </span>
+                    <motion.div
+                      className="w-12 h-12 rounded-full border-2 border-foreground/30 group-hover:border-gold group-hover:bg-gold flex items-center justify-center transition-all duration-300"
+                    >
+                      <ArrowUpRight className="w-5 h-5 text-foreground/50 group-hover:text-background transition-colors duration-300" />
+                    </motion.div>
                   </div>
-                </div>
 
-                {/* Content Section */}
-                <div className={`p-6 lg:p-10 ${index % 2 === 1 ? 'lg:order-1' : ''}`}>
-                  <div className="mb-6">
-                    <h3 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-2">
+                  {/* Bottom - Details */}
+                  <div>
+                    <h3 className="text-2xl md:text-4xl font-display font-bold uppercase tracking-tight text-foreground mb-4 group-hover:text-gold transition-colors duration-300">
                       {study.client}
                     </h3>
-                    <p className="text-muted-foreground text-sm">
-                      Timeline: {study.timeline}
-                    </p>
-                  </div>
-
-                  {/* Challenge */}
-                  <div className="mb-6">
-                    <h4 className="text-primary font-semibold text-sm uppercase tracking-wider mb-2 flex items-center gap-2">
-                      <Target className="w-4 h-4" />
-                      The Challenge
-                    </h4>
-                    <p className="text-muted-foreground">
-                      {study.challenge}
-                    </p>
-                  </div>
-
-                  {/* Strategy */}
-                  <div className="mb-6">
-                    <h4 className="text-primary font-semibold text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
-                      <Zap className="w-4 h-4" />
-                      Our Strategy
-                    </h4>
-                    <ul className="space-y-2">
-                      {study.strategy.map((item, idx) => (
-                        <li key={idx} className="flex items-start gap-2 text-muted-foreground text-sm">
-                          <ArrowRight className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Results Grid */}
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div className="bg-background/50 border border-border rounded-lg p-4 text-center">
-                      <TrendingUp className="w-5 h-5 text-primary mx-auto mb-2" />
-                      <div className="font-display text-2xl font-bold text-primary">
-                        {study.results.roas}
+                    
+                    <div className="flex gap-8">
+                      <div>
+                        <span className="text-xs text-muted-foreground uppercase tracking-widest block mb-1">
+                          Result
+                        </span>
+                        <span className="text-xl md:text-2xl font-display font-bold text-gradient-gold">
+                          {study.result}
+                        </span>
                       </div>
-                      <div className="text-muted-foreground text-xs uppercase tracking-wider">
-                        ROAS
-                      </div>
-                    </div>
-                    <div className="bg-background/50 border border-border rounded-lg p-4 text-center">
-                      <Target className="w-5 h-5 text-green-500 mx-auto mb-2" />
-                      <div className="font-display text-2xl font-bold text-green-500">
-                        {study.results.leads}
-                      </div>
-                      <div className="text-muted-foreground text-xs uppercase tracking-wider">
-                        Leads
-                      </div>
-                    </div>
-                    <div className="bg-background/50 border border-border rounded-lg p-4 text-center">
-                      <Zap className="w-5 h-5 text-blue-500 mx-auto mb-2" />
-                      <div className="font-display text-2xl font-bold text-blue-500">
-                        {study.results.cac}
-                      </div>
-                      <div className="text-muted-foreground text-xs uppercase tracking-wider">
-                        CAC
-                      </div>
-                    </div>
-                    <div className="bg-background/50 border border-border rounded-lg p-4 text-center">
-                      <DollarSign className="w-5 h-5 text-primary mx-auto mb-2" />
-                      <div className="font-display text-2xl font-bold text-primary">
-                        {study.results.revenue}
-                      </div>
-                      <div className="text-muted-foreground text-xs uppercase tracking-wider">
-                        Revenue
+                      <div>
+                        <span className="text-xs text-muted-foreground uppercase tracking-widest block mb-1">
+                          Revenue
+                        </span>
+                        <span className="text-xl md:text-2xl font-display font-bold text-foreground">
+                          {study.revenue}
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -204,21 +129,18 @@ const CaseStudies = () => {
 
         {/* CTA */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="text-center mt-16"
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="mt-20 text-center"
         >
-          <p className="text-muted-foreground mb-6">
-            Ready to become our next success story?
-          </p>
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-4 rounded-full font-semibold transition-all duration-300 hover:scale-105"
+            className="inline-flex items-center gap-4 text-2xl md:text-3xl font-display font-bold uppercase tracking-tight text-foreground hover:text-gold transition-colors group"
           >
-            Start Your Transformation
-            <ArrowRight className="w-5 h-5" />
+            Become our next success story
+            <ArrowUpRight className="w-8 h-8 group-hover:translate-x-2 group-hover:-translate-y-2 transition-transform" />
           </a>
         </motion.div>
       </div>

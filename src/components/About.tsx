@@ -1,93 +1,115 @@
 import { motion } from "framer-motion";
-import { CheckCircle2 } from "lucide-react";
 import aboutBg from "@/assets/about-bg.jpg";
 
-const features = [
-  "Exclusive focus on high-ticket clients",
-  "Proven track record of measurable ROI",
-  "Dedicated account management",
-  "Cutting-edge marketing strategies",
-  "Transparent reporting & communication",
-  "Long-term partnership approach",
+const stats = [
+  { value: "200+", label: "Partners Served" },
+  { value: "$50M+", label: "Revenue Generated" },
+  { value: "98%", label: "Success Rate" },
 ];
 
 const About = () => {
   return (
-    <section id="about" className="py-24 bg-background relative">
-      <div className="container mx-auto px-6">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <span className="text-gold text-sm font-semibold tracking-wider uppercase">
-              Why Choose Us
-            </span>
-            <h2 className="text-4xl md:text-5xl font-display font-bold mt-4 mb-6">
-              Precision in Every <span className="text-gradient-gold">Detail</span>
-            </h2>
-            <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
-              At Brand Precision, we don't just run campaigns — we architect success. 
-              Our team of elite strategists, creatives, and analysts work in harmony 
-              to deliver results that exceed expectations.
-            </p>
-            <p className="text-muted-foreground text-lg mb-10 leading-relaxed">
-              We understand that high-ticket clients require a different approach. 
-              That's why we invest deeply in understanding your unique position, 
-              challenges, and aspirations before crafting a bespoke strategy.
-            </p>
+    <section id="about" className="py-32 bg-charcoal relative overflow-hidden">
+      {/* Giant background text */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
+        <span className="text-[30vw] font-display font-bold text-foreground/[0.02] uppercase tracking-tighter select-none">
+          BP
+        </span>
+      </div>
 
-            <div className="grid sm:grid-cols-2 gap-4">
-              {features.map((feature, index) => (
-                <motion.div
-                  key={feature}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
-                  className="flex items-center gap-3"
-                >
-                  <CheckCircle2 className="w-5 h-5 text-gold shrink-0" />
-                  <span className="text-foreground font-medium">{feature}</span>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
+      <div className="container mx-auto px-6 relative z-10">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="mb-20"
+        >
+          <span className="text-gold text-sm font-bold tracking-[0.3em] uppercase block mb-4">
+            [About]
+          </span>
+          <h2 className="text-5xl md:text-7xl lg:text-8xl font-display font-bold uppercase tracking-tighter max-w-4xl">
+            Why blend in when you can
+            <span className="text-gradient-gold"> stand out?</span>
+          </h2>
+        </motion.div>
 
+        {/* Two column layout */}
+        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
+          {/* Left column - Image */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.8 }}
             className="relative"
           >
-            <div className="relative aspect-square rounded-2xl overflow-hidden">
-              {/* Background image */}
+            <div className="relative aspect-[4/5] overflow-hidden">
               <img 
                 src={aboutBg} 
                 alt="Brand Precision Excellence" 
-                className="absolute inset-0 w-full h-full object-cover"
+                className="absolute inset-0 w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
               />
-              {/* Overlay for better text readability */}
-              <div className="absolute inset-0 bg-charcoal/40" />
-              {/* Content */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-center p-8">
-                  <div className="text-8xl font-display font-bold text-gradient-gold mb-4">
-                    BP
-                  </div>
-                  <p className="text-foreground text-lg font-medium">
-                    Excellence in Every Engagement
-                  </p>
+              {/* Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
+              
+              {/* Floating badge */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.5 }}
+                className="absolute bottom-8 left-8 right-8 bg-background/90 backdrop-blur-sm border border-border p-6"
+              >
+                <div className="text-6xl md:text-7xl font-display font-bold text-gradient-gold mb-2">
+                  BP
                 </div>
-              </div>
+                <p className="text-foreground text-lg font-medium uppercase tracking-wider">
+                  Excellence in Every Engagement
+                </p>
+              </motion.div>
             </div>
-            
-            {/* Decorative elements */}
-            <div className="absolute -top-4 -right-4 w-24 h-24 border border-gold/30 rounded-2xl" />
-            <div className="absolute -bottom-4 -left-4 w-32 h-32 border border-gold/20 rounded-2xl" />
+          </motion.div>
+
+          {/* Right column - Content */}
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="lg:pt-12"
+          >
+            <p className="text-xl md:text-2xl text-foreground leading-relaxed mb-8">
+              At Brand Precision, we don't just run campaigns — we architect success.
+            </p>
+            <p className="text-lg text-muted-foreground leading-relaxed mb-12">
+              Our team of elite strategists, creatives, and analysts work in harmony 
+              to deliver results that exceed expectations. We understand that high-ticket 
+              clients require a different approach. That's why we invest deeply in 
+              understanding your unique position, challenges, and aspirations before 
+              crafting a bespoke strategy.
+            </p>
+
+            {/* Stats row */}
+            <div className="grid grid-cols-3 gap-8 border-t border-border/30 pt-12">
+              {stats.map((stat, index) => (
+                <motion.div
+                  key={stat.label}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.4 + index * 0.1 }}
+                >
+                  <div className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-gradient-gold mb-2">
+                    {stat.value}
+                  </div>
+                  <div className="text-xs md:text-sm text-muted-foreground uppercase tracking-widest">
+                    {stat.label}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           </motion.div>
         </div>
       </div>

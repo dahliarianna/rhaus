@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowRight, Mail, Phone, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -14,7 +14,6 @@ const Contact = () => {
     e.preventDefault();
     setIsSubmitting(true);
     
-    // Simulate form submission
     setTimeout(() => {
       setIsSubmitting(false);
       toast({
@@ -26,129 +25,146 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-24 bg-charcoal relative">
-      <div className="absolute inset-0 bg-gradient-radial opacity-30" />
-      
+    <section id="contact" className="py-32 bg-background relative overflow-hidden">
+      {/* Giant background text */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <span className="text-[25vw] font-display font-bold text-foreground/[0.02] uppercase tracking-tighter select-none">
+          TALK
+        </span>
+      </div>
+
       <div className="container mx-auto px-6 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-16">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="text-center mb-20"
+        >
+          <span className="text-gold text-sm font-bold tracking-[0.3em] uppercase block mb-4">
+            [Contact]
+          </span>
+          <h2 className="text-5xl md:text-7xl lg:text-8xl font-display font-bold uppercase tracking-tighter">
+            Be bold.
+            <span className="text-gradient-gold"> Let's talk.</span>
+          </h2>
+        </motion.div>
+
+        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
+          {/* Left - Contact info */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.8 }}
+            className="space-y-8"
           >
-            <span className="text-gold text-sm font-semibold tracking-wider uppercase">
-              Get In Touch
-            </span>
-            <h2 className="text-4xl md:text-5xl font-display font-bold mt-4 mb-6">
-              Ready to <span className="text-gradient-gold">Transform</span> Your Brand?
-            </h2>
-            <p className="text-muted-foreground text-lg mb-10 leading-relaxed">
-              Let's discuss how Brand Precision can help you achieve extraordinary 
-              results. Schedule a consultation with our team today.
+            <p className="text-xl md:text-2xl text-foreground leading-relaxed">
+              Ready to transform your brand? Let's discuss how we can help you achieve extraordinary results.
             </p>
 
-            <div className="space-y-6">
+            <div className="space-y-6 pt-8">
               {[
-                { icon: Mail, label: "Email Us", value: "hello@brandprecision.com" },
-                { icon: Phone, label: "Call Us", value: "+1 (555) 123-4567" },
-                { icon: MapPin, label: "Visit Us", value: "New York, NY" },
+                { label: "Email", value: "hello@brandprecision.com", href: "mailto:hello@brandprecision.com" },
+                { label: "Phone", value: "+1 (555) 123-4567", href: "tel:+15551234567" },
+                { label: "Location", value: "New York, NY", href: "#" },
               ].map((item, index) => (
-                <motion.div
+                <motion.a
                   key={item.label}
-                  initial={{ opacity: 0, x: -30 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  href={item.href}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
-                  className="flex items-center gap-4"
+                  transition={{ delay: 0.3 + index * 0.1 }}
+                  className="group flex items-center justify-between border-b border-border/30 pb-6 cursor-pointer"
                 >
-                  <motion.div 
-                    className="w-12 h-12 rounded-xl bg-secondary flex items-center justify-center"
-                    whileHover={{ scale: 1.1, rotate: 5 }}
-                    transition={{ type: "spring", stiffness: 300 }}
-                  >
-                    <item.icon className="w-5 h-5 text-gold" />
-                  </motion.div>
                   <div>
-                    <p className="text-sm text-muted-foreground">{item.label}</p>
-                    <p className="text-foreground font-medium">{item.value}</p>
+                    <span className="text-xs text-muted-foreground uppercase tracking-widest block mb-1">
+                      {item.label}
+                    </span>
+                    <span className="text-xl md:text-2xl font-display font-medium text-foreground group-hover:text-gold transition-colors">
+                      {item.value}
+                    </span>
                   </div>
-                </motion.div>
+                  <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-gold group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
+                </motion.a>
               ))}
             </div>
           </motion.div>
 
+          {/* Right - Form */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            transition={{ duration: 0.8 }}
           >
-            <form onSubmit={handleSubmit} className="bg-card border border-border/50 rounded-2xl p-8 shadow-card">
-              <div className="grid sm:grid-cols-2 gap-4 mb-4">
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="grid sm:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm text-muted-foreground mb-2">
-                    First Name
+                  <label className="block text-xs text-muted-foreground uppercase tracking-widest mb-3">
+                    First Name *
                   </label>
                   <Input
                     required
                     placeholder="John"
-                    className="bg-secondary border-border focus:border-gold"
+                    className="bg-transparent border-0 border-b border-border/50 rounded-none px-0 py-4 text-lg focus:border-gold focus-visible:ring-0 placeholder:text-muted-foreground/50"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm text-muted-foreground mb-2">
-                    Last Name
+                  <label className="block text-xs text-muted-foreground uppercase tracking-widest mb-3">
+                    Last Name *
                   </label>
                   <Input
                     required
                     placeholder="Doe"
-                    className="bg-secondary border-border focus:border-gold"
+                    className="bg-transparent border-0 border-b border-border/50 rounded-none px-0 py-4 text-lg focus:border-gold focus-visible:ring-0 placeholder:text-muted-foreground/50"
                   />
                 </div>
               </div>
               
-              <div className="mb-4">
-                <label className="block text-sm text-muted-foreground mb-2">
-                  Email
+              <div>
+                <label className="block text-xs text-muted-foreground uppercase tracking-widest mb-3">
+                  Email *
                 </label>
                 <Input
                   type="email"
                   required
                   placeholder="john@company.com"
-                  className="bg-secondary border-border focus:border-gold"
+                  className="bg-transparent border-0 border-b border-border/50 rounded-none px-0 py-4 text-lg focus:border-gold focus-visible:ring-0 placeholder:text-muted-foreground/50"
                 />
               </div>
               
-              <div className="mb-4">
-                <label className="block text-sm text-muted-foreground mb-2">
+              <div>
+                <label className="block text-xs text-muted-foreground uppercase tracking-widest mb-3">
                   Company
                 </label>
                 <Input
                   placeholder="Your Company"
-                  className="bg-secondary border-border focus:border-gold"
+                  className="bg-transparent border-0 border-b border-border/50 rounded-none px-0 py-4 text-lg focus:border-gold focus-visible:ring-0 placeholder:text-muted-foreground/50"
                 />
               </div>
               
-              <div className="mb-6">
-                <label className="block text-sm text-muted-foreground mb-2">
-                  Message
+              <div>
+                <label className="block text-xs text-muted-foreground uppercase tracking-widest mb-3">
+                  Tell us why you want to go bold *
                 </label>
                 <Textarea
                   required
                   placeholder="Tell us about your project..."
                   rows={4}
-                  className="bg-secondary border-border focus:border-gold resize-none"
+                  className="bg-transparent border-0 border-b border-border/50 rounded-none px-0 py-4 text-lg focus:border-gold focus-visible:ring-0 resize-none placeholder:text-muted-foreground/50"
                 />
               </div>
 
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-gradient-gold text-primary-foreground font-semibold py-6 shadow-gold hover:opacity-90 transition-all group"
+                className="w-full bg-gold hover:bg-gold-light text-background font-bold uppercase tracking-wider text-lg py-8 mt-8 group"
               >
                 {isSubmitting ? "Sending..." : "Send Message"}
-                <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-2 transition-transform" />
               </Button>
             </form>
           </motion.div>

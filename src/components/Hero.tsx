@@ -1,105 +1,134 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowDown } from "lucide-react";
+import Marquee from "./Marquee";
 
 const Hero = () => {
   const scrollToContact = () => {
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
 
-  return (
-    <section className="min-h-screen flex items-center justify-center relative overflow-hidden bg-gradient-radial">
-      {/* Background Elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-gold/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-gold/3 rounded-full blur-3xl" />
-      </div>
+  const scrollToServices = () => {
+    document.getElementById("services")?.scrollIntoView({ behavior: "smooth" });
+  };
 
-      <div className="container mx-auto px-6 pt-24 pb-16 relative z-10">
-        <div className="max-w-4xl mx-auto text-center">
+  return (
+    <section className="min-h-screen flex flex-col relative overflow-hidden bg-background">
+      {/* Main content */}
+      <div className="flex-1 flex flex-col justify-center pt-24 pb-12">
+        <div className="container mx-auto px-6">
+          {/* Provocative tagline */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
+            className="mb-8"
           >
-            <span className="inline-block px-4 py-2 rounded-full border border-gold/30 text-gold text-sm font-medium mb-8">
-              Premium Marketing for Premium Brands
+            <span className="inline-block px-6 py-3 border-2 border-gold text-gold text-sm md:text-base font-bold uppercase tracking-[0.3em]">
+              Why blend in when you can stand out?
             </span>
           </motion.div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="text-5xl md:text-7xl lg:text-8xl font-display font-bold leading-tight mb-8"
-          >
-            Elevate Your Brand to{" "}
-            <span className="text-gradient-gold">Excellence</span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto mb-12 font-body"
-          >
-            We partner with high-ticket clients to deliver exceptional marketing, 
-            financing solutions, and content strategies that drive real results.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center"
-          >
-            <Button
-              onClick={scrollToContact}
-              size="lg"
-              className="bg-gradient-gold text-primary-foreground font-semibold text-lg px-8 py-6 shadow-gold hover:opacity-90 transition-all group"
+          {/* Giant headline - brutalist style */}
+          <div className="space-y-4 mb-12">
+            <motion.h1
+              initial={{ opacity: 0, y: 100 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, delay: 0.3, type: "spring", stiffness: 50 }}
+              className="text-[12vw] md:text-[10vw] lg:text-[8vw] font-display font-bold leading-[0.85] tracking-tighter uppercase"
             >
-              Start Your Journey
-              <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-            </Button>
-            <Button
-              onClick={() => document.getElementById("services")?.scrollIntoView({ behavior: "smooth" })}
-              size="lg"
-              variant="outline"
-              className="border-border text-foreground font-semibold text-lg px-8 py-6 hover:bg-secondary/50 transition-all"
+              We make brands
+            </motion.h1>
+            <motion.h1
+              initial={{ opacity: 0, y: 100 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, delay: 0.5, type: "spring", stiffness: 50 }}
+              className="text-[12vw] md:text-[10vw] lg:text-[8vw] font-display font-bold leading-[0.85] tracking-tighter uppercase text-gradient-gold"
             >
-              View Services
-            </Button>
-          </motion.div>
+              Unforgettable.
+            </motion.h1>
+          </div>
 
-          {/* Stats */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.7 }}
-            className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-20 max-w-3xl mx-auto"
-          >
-            {[
-              { value: "$50M+", label: "Revenue Generated" },
-              { value: "4x+", label: "Avg. ROAS" },
-              { value: "200+", label: "Clients Served" },
-              { value: "98%", label: "Success Rate" },
-            ].map((stat, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5, delay: 0.8 + index * 0.1 }}
-                className="text-center"
-              >
-                <div className="text-3xl md:text-4xl font-display font-bold text-gradient-gold">
-                  {stat.value}
+          {/* Subtext and CTA - asymmetric layout */}
+          <div className="grid md:grid-cols-2 gap-12 items-end">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.7 }}
+              className="max-w-md"
+            >
+              <p className="text-lg md:text-xl text-muted-foreground font-body leading-relaxed mb-8">
+                High-ticket marketing, financing solutions, and content that cuts through the noise. 
+                For brands that refuse to be ordinary.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Button
+                  onClick={scrollToContact}
+                  size="lg"
+                  className="bg-gold hover:bg-gold-light text-background font-bold text-lg px-8 py-6 uppercase tracking-wider group"
+                >
+                  Let's Talk
+                  <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-2 transition-transform" />
+                </Button>
+              </div>
+            </motion.div>
+
+            {/* Stats - bold presentation */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8, delay: 0.9 }}
+              className="flex gap-12 justify-end"
+            >
+              {[
+                { value: "4x+", label: "Avg. ROAS" },
+                { value: "$50M+", label: "Revenue" },
+                { value: "98%", label: "Success" },
+              ].map((stat, index) => (
+                <div key={index} className="text-right">
+                  <div className="text-4xl md:text-6xl font-display font-bold text-gradient-gold">
+                    {stat.value}
+                  </div>
+                  <div className="text-xs md:text-sm text-muted-foreground uppercase tracking-widest mt-2">
+                    {stat.label}
+                  </div>
                 </div>
-                <div className="text-sm text-muted-foreground mt-1">{stat.label}</div>
-              </motion.div>
-            ))}
-          </motion.div>
+              ))}
+            </motion.div>
+          </div>
         </div>
       </div>
+
+      {/* Infinite marquee */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1, delay: 1.2 }}
+        className="border-y border-border/50 py-8 bg-charcoal"
+      >
+        <Marquee 
+          items={["SHARP Strategy", "CRISP Creative", "BOLD Results", "PREMIUM Service"]} 
+          speed={30}
+        />
+      </motion.div>
+
+      {/* Scroll indicator */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.5 }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 cursor-pointer"
+        onClick={scrollToServices}
+      >
+        <motion.div
+          animate={{ y: [0, 10, 0] }}
+          transition={{ repeat: Infinity, duration: 2 }}
+          className="flex flex-col items-center gap-2 text-muted-foreground hover:text-gold transition-colors"
+        >
+          <span className="text-xs uppercase tracking-widest">Scroll</span>
+          <ArrowDown className="h-5 w-5" />
+        </motion.div>
+      </motion.div>
     </section>
   );
 };

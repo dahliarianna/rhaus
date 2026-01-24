@@ -13,7 +13,7 @@ const Navbar = () => {
 
   const navItems = [
     { label: "Services", id: "services" },
-    { label: "Case Studies", id: "case-studies" },
+    { label: "Work", id: "case-studies" },
     { label: "About", id: "about" },
     { label: "Contact", id: "contact" },
   ];
@@ -23,71 +23,85 @@ const Navbar = () => {
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6 }}
-      className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-background/80 border-b border-border/50"
+      className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-sm border-b border-border/20"
     >
-      <div className="container mx-auto px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <span className="text-2xl font-display font-bold text-gradient-gold">Brand</span>
-          <span className="text-2xl font-display font-bold text-foreground">Precision</span>
-        </div>
+      <div className="container mx-auto px-6 py-5 flex items-center justify-between">
+        {/* Logo - Bold brutalist style */}
+        <motion.div 
+          className="flex items-center gap-1 cursor-pointer group"
+          whileHover={{ scale: 1.02 }}
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        >
+          <span className="text-3xl font-display font-bold text-gradient-gold tracking-tighter">BP</span>
+          <span className="hidden sm:block text-sm text-muted-foreground uppercase tracking-[0.2em] ml-2">
+            Brand Precision
+          </span>
+        </motion.div>
 
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-8">
-          {navItems.map((item) => (
-            <button
+        {/* Desktop Navigation - Minimal links */}
+        <div className="hidden md:flex items-center gap-12">
+          {navItems.map((item, index) => (
+            <motion.button
               key={item.id}
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.1 }}
               onClick={() => scrollToSection(item.id)}
-              className="text-muted-foreground hover:text-foreground transition-colors font-medium"
+              className="relative text-sm uppercase tracking-[0.15em] text-muted-foreground hover:text-foreground transition-colors font-medium group"
             >
               {item.label}
-            </button>
+              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gold group-hover:w-full transition-all duration-300" />
+            </motion.button>
           ))}
         </div>
 
         <div className="flex items-center gap-4">
           <Button
             onClick={() => scrollToSection("contact")}
-            className="hidden md:inline-flex bg-gradient-gold text-primary-foreground font-semibold shadow-gold hover:opacity-90 transition-opacity"
+            className="hidden md:inline-flex bg-gold hover:bg-gold-light text-background font-bold uppercase tracking-wider text-sm px-6"
           >
-            Get Started
+            Let's Talk
           </Button>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Menu Button - Brutalist */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 text-foreground"
+            className="md:hidden p-2 text-foreground border border-border hover:border-gold transition-colors"
             aria-label="Toggle menu"
           >
-            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu - Full screen takeover */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="md:hidden bg-background border-b border-border/50"
+            className="md:hidden fixed inset-0 top-[73px] bg-background z-40"
           >
-            <div className="container mx-auto px-6 py-4 flex flex-col gap-4">
-              {navItems.map((item) => (
-                <button
+            <div className="container mx-auto px-6 py-12 flex flex-col gap-2">
+              {navItems.map((item, index) => (
+                <motion.button
                   key={item.id}
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: index * 0.1 }}
                   onClick={() => scrollToSection(item.id)}
-                  className="text-left text-muted-foreground hover:text-foreground transition-colors font-medium py-2"
+                  className="text-left text-4xl font-display font-bold uppercase tracking-tight text-foreground hover:text-gold transition-colors py-4 border-b border-border/30"
                 >
                   {item.label}
-                </button>
+                </motion.button>
               ))}
               <Button
                 onClick={() => scrollToSection("contact")}
-                className="w-full bg-gradient-gold text-primary-foreground font-semibold shadow-gold hover:opacity-90 transition-opacity mt-2"
+                className="w-full bg-gold hover:bg-gold-light text-background font-bold uppercase tracking-wider text-lg py-6 mt-8"
               >
-                Get Started
+                Let's Talk
               </Button>
             </div>
           </motion.div>
