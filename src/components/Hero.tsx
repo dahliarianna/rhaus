@@ -2,6 +2,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { useRef } from "react";
+import heroVideo from "@/assets/hero-bg.mp4";
 
 const Hero = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -23,6 +24,20 @@ const Hero = () => {
       ref={containerRef} 
       className="min-h-screen flex flex-col relative overflow-hidden bg-background"
     >
+      {/* Video background */}
+      <div className="absolute inset-0 z-0">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="w-full h-full object-cover opacity-30"
+        >
+          <source src={heroVideo} type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/50 to-background" />
+      </div>
+
       {/* Floating accent line */}
       <motion.div
         initial={{ scaleX: 0 }}
