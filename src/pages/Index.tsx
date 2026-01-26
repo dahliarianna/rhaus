@@ -4,6 +4,7 @@ import Services from "@/components/Services";
 import Process from "@/components/Process";
 import CaseStudies from "@/components/CaseStudies";
 import Testimonials from "@/components/Testimonials";
+import Team from "@/components/Team";
 import About from "@/components/About";
 import FAQ from "@/components/FAQ";
 import Contact from "@/components/Contact";
@@ -23,6 +24,7 @@ const Index = () => {
       <Process />
       <CaseStudies />
       <Testimonials />
+      <Team />
       <About />
       <FAQ />
       <Contact />
