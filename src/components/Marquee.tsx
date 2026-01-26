@@ -29,11 +29,10 @@ const Marquee = ({ items, direction = "left", speed = 25, className = "" }: Marq
         {duplicatedItems.map((item, index) => (
           <span
             key={index}
-            className="inline-flex items-center gap-4 text-6xl md:text-8xl lg:text-9xl font-display font-bold uppercase tracking-tight"
+            className="inline-flex items-center gap-12 text-4xl md:text-5xl lg:text-6xl font-display font-medium uppercase tracking-widest text-foreground/80"
           >
-            <span className="text-foreground">{item.split(" ")[0]}</span>
-            <span className="text-gradient-gold">{item.split(" ").slice(1).join(" ")}</span>
-            <span className="text-gold/30 text-4xl">✦</span>
+            {item}
+            <span className="text-gold/40 text-sm">●</span>
           </span>
         ))}
       </motion.div>
