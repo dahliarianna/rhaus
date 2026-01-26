@@ -151,26 +151,61 @@ const Hero = () => {
               </p>
             </motion.div>
 
-            {/* Center - metrics */}
+            {/* Center - enhanced metrics */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.9 }}
               className="md:col-span-4 lg:col-span-5 flex justify-center"
             >
-              <div className="flex gap-12 md:gap-16">
+              <div className="flex gap-6 md:gap-8">
                 {[
-                  { value: "4x+", label: "Avg ROAS" },
-                  { value: "$50M", label: "Generated" },
+                  { value: "4x+", label: "Avg ROAS", icon: "↗" },
+                  { value: "$50M", label: "Generated", icon: "$" },
+                  { value: "150+", label: "Clients", icon: "★" },
                 ].map((stat, index) => (
-                  <div key={index} className="text-center">
-                    <div className="text-2xl md:text-3xl font-display font-medium text-foreground">
-                      {stat.value}
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 1 + index * 0.15, duration: 0.5 }}
+                    className="relative group"
+                  >
+                    {/* Glowing background */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-gold/20 via-gold/5 to-transparent rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                    
+                    {/* Card content */}
+                    <div className="relative px-5 py-4 md:px-6 md:py-5 border border-border/30 rounded-2xl bg-background/50 backdrop-blur-sm hover:border-gold/30 transition-all duration-300">
+                      {/* Top icon */}
+                      <div className="text-gold/60 text-xs mb-2 font-mono">
+                        {stat.icon}
+                      </div>
+                      
+                      {/* Value */}
+                      <div className="text-2xl md:text-3xl lg:text-4xl font-display font-semibold text-foreground mb-1">
+                        <motion.span
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          transition={{ delay: 1.2 + index * 0.15 }}
+                        >
+                          {stat.value}
+                        </motion.span>
+                      </div>
+                      
+                      {/* Label */}
+                      <div className="text-[10px] md:text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                        {stat.label}
+                      </div>
+                      
+                      {/* Accent line */}
+                      <motion.div
+                        initial={{ scaleX: 0 }}
+                        animate={{ scaleX: 1 }}
+                        transition={{ delay: 1.4 + index * 0.1, duration: 0.6 }}
+                        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-8 h-0.5 bg-gradient-to-r from-transparent via-gold/50 to-transparent"
+                      />
                     </div>
-                    <div className="text-xs uppercase tracking-widest text-muted-foreground mt-1">
-                      {stat.label}
-                    </div>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </motion.div>
