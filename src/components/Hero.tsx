@@ -197,11 +197,11 @@ const Hero = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 1.2 }}
-        className="border-y border-border/50 py-8 bg-charcoal"
+        className="border-y border-border/30 py-6 bg-charcoal/50"
       >
         <Marquee 
-          items={["SHARP Strategy", "CRISP Creative", "BOLD Results", "PREMIUM Service"]} 
-          speed={30}
+          items={["Strategy", "Creative", "Results", "Premium"]} 
+          speed={50}
         />
       </motion.div>
 
