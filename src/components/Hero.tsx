@@ -2,7 +2,8 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { useRef } from "react";
-import heroVideo from "@/assets/hero-bg.mp4";
+import heroVideoAsset from "@/assets/hero-bg.mp4.asset.json";
+const heroVideo = heroVideoAsset.url;
 
 const Hero = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -31,7 +32,7 @@ const Hero = () => {
           loop
           muted
           playsInline
-          className="w-full h-full object-cover opacity-30"
+          className="w-full h-full object-cover opacity-40 dark:opacity-30"
         >
           <source src={heroVideo} type="video/mp4" />
         </video>
