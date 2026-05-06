@@ -1,115 +1,69 @@
-import { motion } from "framer-motion";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import { ArrowUpRight } from "lucide-react";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Plus, Minus } from "lucide-react";
 
 const faqs = [
-  {
-    question: "What services does Revenhaus offer?",
-    answer: "We offer comprehensive branding solutions including brand strategy, visual identity design, brand messaging, digital marketing, and brand guidelines development. Our services are tailored to meet the unique needs of each client."
-  },
-  {
-    question: "How long does a typical branding project take?",
-    answer: "Project timelines vary based on scope and complexity. A basic brand identity project typically takes 4-6 weeks, while a comprehensive brand strategy and design project can take 8-12 weeks. We'll provide a detailed timeline during our initial consultation."
-  },
-  {
-    question: "What is your pricing structure?",
-    answer: "We offer flexible pricing based on project scope. We provide detailed proposals after our discovery call to ensure transparency. Our packages range from focused identity projects to full-scale brand transformations."
-  },
-  {
-    question: "Do you work with startups or only established businesses?",
-    answer: "We work with businesses at all stages—from early-stage startups looking to establish their brand identity to established companies seeking a brand refresh or repositioning. Every brand has a story worth telling."
-  },
-  {
-    question: "What makes Revenhaus different from other agencies?",
-    answer: "Our approach combines strategic thinking with creative excellence. We don't just design logos—we build brands that resonate. Our collaborative process ensures your vision is at the heart of everything we create."
-  },
-  {
-    question: "Do you offer ongoing brand support after the project?",
-    answer: "Yes! We offer retainer packages for ongoing brand management, including design support, brand consulting, and marketing materials. Many of our clients partner with us long-term to maintain brand consistency."
-  }
+  { q: "how do you price engagements?", a: "every engagement is custom. most retainers start at $8k/mo for ongoing work, and projects start at $15k. we'll quote you only after a discovery call." },
+  { q: "what industries do you specialize in?", a: "high-ticket services, luxury brands, financial services, real estate, and premium e-commerce." },
+  { q: "do you guarantee results?", a: "we guarantee process and partnership. results we forecast based on data — and we hit them, but we won't promise numbers no one can." },
+  { q: "how long until i see results?", a: "expect early signal in 30 days, traction in 60–90, and compounding growth from month four." },
+  { q: "do you work internationally?", a: "yes — we have clients across north america, europe, and asia. we're a remote-first studio." },
 ];
 
 const FAQ = () => {
+  const [open, setOpen] = useState<number | null>(0);
+
   return (
-    <section id="faq" className="py-32 bg-charcoal relative overflow-hidden">
-      {/* Giant background text */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <span className="text-[30vw] font-display font-bold text-foreground/[0.02] uppercase tracking-tighter select-none">
-          FAQ
-        </span>
-      </div>
-
-      <div className="container mx-auto px-6 relative z-10">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="mb-20"
-        >
-          <span className="text-gold text-sm font-bold tracking-[0.3em] uppercase block mb-4">
-            [FAQ]
-          </span>
-          <h2 className="text-5xl md:text-7xl lg:text-8xl font-display font-bold uppercase tracking-tighter">
-            Got
-            <span className="text-gradient-gold"> questions?</span>
-          </h2>
-        </motion.div>
-
-        {/* FAQ accordion - brutalist style */}
-        <div className="max-w-4xl">
-          <Accordion type="single" collapsible className="space-y-0">
-            {faqs.map((faq, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-              >
-                <AccordionItem 
-                  value={`item-${index}`}
-                  className="border-t border-border/30 first:border-t-0 overflow-hidden group"
-                >
-                  <AccordionTrigger className="text-left text-xl md:text-2xl font-display font-bold uppercase tracking-tight hover:text-gold hover:no-underline py-8 group-hover:pl-4 transition-all duration-300">
-                    <span className="flex items-center gap-4">
-                      <span className="text-gold/50 text-sm font-normal">{String(index + 1).padStart(2, '0')}</span>
-                      {faq.question}
-                    </span>
-                  </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground text-lg pb-8 pl-12 leading-relaxed">
-                    {faq.answer}
-                  </AccordionContent>
-                </AccordionItem>
-              </motion.div>
-            ))}
-          </Accordion>
-          {/* Bottom border */}
-          <div className="border-t border-border/30" />
+    <section id="faq" className="py-24 md:py-40 bg-background">
+      <div className="container mx-auto px-6 max-w-5xl">
+        <div className="flex items-center gap-3 mb-8 font-mono-display text-xs lowercase tracking-spaced text-foreground/60">
+          <span className="w-2 h-2 rounded-full bg-primary" />
+          <span>[ faq ]</span>
         </div>
 
-        {/* CTA */}
-        <motion.div
+        <motion.h2
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className="mt-16"
+          className="font-display text-[12vw] lg:text-[7vw] leading-[0.95] lowercase text-foreground tracking-tight mb-16"
         >
-          <a 
-            href="#contact" 
-            className="group inline-flex items-center gap-4 text-xl font-display font-bold uppercase tracking-tight text-foreground hover:text-gold transition-colors"
-          >
-            Still have questions? Get in touch
-            <ArrowUpRight className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-          </a>
-        </motion.div>
+          good <em className="italic text-primary">questions</em>
+        </motion.h2>
+
+        <div className="border-t border-foreground/15">
+          {faqs.map((f, i) => {
+            const isOpen = open === i;
+            return (
+              <div key={i} className="border-b border-foreground/15">
+                <button
+                  onClick={() => setOpen(isOpen ? null : i)}
+                  className="w-full flex items-center justify-between gap-6 py-6 md:py-8 text-left group"
+                >
+                  <span className="font-display text-2xl md:text-4xl lowercase text-foreground group-hover:italic transition-all">
+                    {f.q}
+                  </span>
+                  <span className="shrink-0 w-10 h-10 rounded-full border border-foreground/30 flex items-center justify-center group-hover:bg-primary group-hover:border-primary group-hover:text-primary-foreground transition-colors">
+                    {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                  </span>
+                </button>
+                <AnimatePresence>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      className="overflow-hidden"
+                    >
+                      <p className="pb-8 text-base md:text-lg text-foreground/70 leading-relaxed max-w-3xl">
+                        {f.a}
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

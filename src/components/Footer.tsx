@@ -1,107 +1,101 @@
-import { Linkedin, Twitter, Instagram } from "lucide-react";
-import Marquee from "./Marquee";
+import { Linkedin, Instagram, Twitter, ArrowUpRight } from "lucide-react";
 
 const Footer = () => {
-  const currentYear = new Date().getFullYear();
-  
-  return (
-    <footer className="bg-background border-t border-border/20">
-      {/* Marquee strip */}
-      <div className="py-6 border-b border-border/20 overflow-hidden">
-        <Marquee 
-          items={["LET'S WORK", "TOGETHER", "GET IN TOUCH", "BE BOLD"]}
-          direction="right"
-          speed={40}
-        />
-      </div>
+  const year = new Date().getFullYear();
 
-      <div className="container mx-auto px-6 py-16">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-          {/* Brand */}
-          <div className="lg:col-span-2">
-            <div className="flex items-center gap-2 mb-6">
-              <span className="text-4xl font-display font-bold text-gradient-gold tracking-tighter">RH</span>
-              <span className="text-sm text-muted-foreground uppercase tracking-[0.2em]">Revenhaus</span>
+  return (
+    <footer className="bg-foreground text-background pt-20 pb-10">
+      <div className="container mx-auto px-6">
+        <div className="grid lg:grid-cols-12 gap-10 mb-16">
+          <div className="lg:col-span-6">
+            <div className="flex items-center gap-2 mb-8">
+              <span className="w-3 h-3 rounded-full bg-primary" />
+              <span className="font-display text-3xl lowercase">revenhaus</span>
             </div>
-            <p className="text-muted-foreground text-lg max-w-md mb-8">
-              Strategic marketing for brands that refuse to be ordinary.
-            </p>
-            <div className="flex items-center gap-4">
-              {[
-                { icon: Linkedin, href: "#" },
-                { icon: Twitter, href: "#" },
-                { icon: Instagram, href: "#" },
-              ].map((social, index) => (
-                <a 
-                  key={index}
-                  href={social.href}
-                  className="w-12 h-12 border border-border/50 flex items-center justify-center text-muted-foreground hover:border-gold hover:text-gold transition-all"
-                >
-                  <social.icon className="w-5 h-5" />
-                </a>
-              ))}
-            </div>
+            <h3 className="font-display text-5xl md:text-7xl lowercase leading-[0.95] mb-8">
+              ready to <em className="italic text-primary">illuminate</em>
+              <br />
+              your brand?
+            </h3>
+            <a
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="group inline-flex items-center gap-3 bg-primary text-primary-foreground px-7 py-4 rounded-full lowercase text-sm hover:bg-background hover:text-foreground transition-colors"
+            >
+              get started
+              <ArrowUpRight className="w-4 h-4 group-hover:rotate-45 transition-transform" />
+            </a>
           </div>
 
-          {/* Links */}
-          <div>
-            <h4 className="text-xs uppercase tracking-widest text-gold font-bold mb-6">[Navigate]</h4>
-            <ul className="space-y-4">
-              {["Services", "Work", "About", "Contact"].map((link) => (
-                <li key={link}>
-                  <a 
-                    href={`#${link.toLowerCase() === "work" ? "case-studies" : link.toLowerCase()}`}
-                    className="text-muted-foreground hover:text-foreground transition-colors uppercase tracking-wider text-sm"
+          <div className="lg:col-span-2">
+            <h4 className="font-mono-display text-xs lowercase tracking-spaced text-background/60 mb-5">
+              [ navigate ]
+            </h4>
+            <ul className="space-y-3">
+              {[
+                { label: "about", id: "about" },
+                { label: "services", id: "services" },
+                { label: "cases", id: "case-studies" },
+                { label: "team", id: "team" },
+              ].map((l) => (
+                <li key={l.id}>
+                  <a
+                    href={`#${l.id}`}
+                    className="lowercase text-background/80 hover:text-primary transition-colors"
                   >
-                    {link}
+                    {l.label}
                   </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Contact */}
-          <div>
-            <h4 className="text-xs uppercase tracking-widest text-gold font-bold mb-6">[Contact]</h4>
-            <ul className="space-y-4">
-              <li>
-                <a 
-                  href="mailto:hello@revenhaus.com"
-                  className="text-muted-foreground hover:text-foreground transition-colors text-sm"
-                >
-                  hello@revenhaus.com
-                </a>
-              </li>
-              <li>
-                <a 
-                  href="tel:+15551234567"
-                  className="text-muted-foreground hover:text-foreground transition-colors text-sm"
-                >
-                  +1 (555) 123-4567
-                </a>
-              </li>
-              <li className="text-muted-foreground text-sm">
-                New York, NY
-              </li>
+          <div className="lg:col-span-2">
+            <h4 className="font-mono-display text-xs lowercase tracking-spaced text-background/60 mb-5">
+              [ contact ]
+            </h4>
+            <ul className="space-y-3 text-background/80 lowercase">
+              <li>hello@revenhaus.com</li>
+              <li>+1 (555) 123-4567</li>
+              <li>new york, ny</li>
             </ul>
+          </div>
+
+          <div className="lg:col-span-2">
+            <h4 className="font-mono-display text-xs lowercase tracking-spaced text-background/60 mb-5">
+              [ follow ]
+            </h4>
+            <div className="flex gap-3">
+              {[Linkedin, Instagram, Twitter].map((Icon, i) => (
+                <a
+                  key={i}
+                  href="#"
+                  className="w-10 h-10 rounded-full border border-background/30 flex items-center justify-center hover:bg-primary hover:border-primary transition-colors"
+                >
+                  <Icon className="w-4 h-4" />
+                </a>
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* Bottom */}
-        <div className="pt-8 border-t border-border/20 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-muted-foreground text-xs uppercase tracking-widest">
-            © {currentYear} Revenhaus. All rights reserved.
-          </p>
-          <div className="flex items-center gap-8">
-            {["Privacy", "Terms"].map((link) => (
-              <a 
-                key={link}
-                href="#"
-                className="text-muted-foreground hover:text-foreground transition-colors text-xs uppercase tracking-widest"
-              >
-                {link}
-              </a>
+        {/* Giant wordmark */}
+        <div className="overflow-hidden border-t border-background/15 pt-10">
+          <div className="font-display text-[22vw] leading-none lowercase tracking-tighter text-background/95 flex items-center justify-between">
+            {"revenhaus".split("").map((c, i) => (
+              <span key={i}>{c}</span>
             ))}
+          </div>
+        </div>
+
+        <div className="mt-10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono-display lowercase tracking-spaced text-background/50">
+          <span>© {year} revenhaus. all rights reserved.</span>
+          <div className="flex gap-6">
+            <a href="#" className="hover:text-background">privacy</a>
+            <a href="#" className="hover:text-background">terms</a>
           </div>
         </div>
       </div>

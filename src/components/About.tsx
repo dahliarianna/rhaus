@@ -1,116 +1,74 @@
 import { motion } from "framer-motion";
-import aboutBg from "@/assets/about-bg.jpg";
-
-const stats = [
-  { value: "200+", label: "Partners Served" },
-  { value: "$50M+", label: "Revenue Generated" },
-  { value: "98%", label: "Success Rate" },
-];
 
 const About = () => {
+  const stats = [
+    { value: "<1M$", label: "[ client's profit ]" },
+    { value: "300%", label: "[ avg roi ]" },
+    { value: "150+", label: "[ completed works ]" },
+  ];
+
   return (
-    <section id="about" className="py-32 bg-charcoal relative overflow-hidden">
-      {/* Giant background text */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
-        <span className="text-[30vw] font-display font-bold text-foreground/[0.02] uppercase tracking-tighter select-none">
-          RH
-        </span>
-      </div>
+    <section id="about" className="py-24 md:py-40 bg-background relative overflow-hidden">
+      <div className="container mx-auto px-6">
+        <div className="flex items-center gap-3 mb-12 font-mono-display text-xs lowercase tracking-spaced text-foreground/60">
+          <span className="w-2 h-2 rounded-full bg-primary" />
+          <span>[ about us ]</span>
+        </div>
 
-      <div className="container mx-auto px-6 relative z-10">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="mb-20"
-        >
-          <span className="text-gold text-sm font-bold tracking-[0.3em] uppercase block mb-4">
-            [About]
-          </span>
-          <h2 className="text-5xl md:text-7xl lg:text-8xl font-display font-bold uppercase tracking-tighter max-w-4xl">
-            Why blend in when you can
-            <span className="text-gradient-gold"> stand out?</span>
-          </h2>
-        </motion.div>
-
-        {/* Two column layout */}
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
-          {/* Left column - Image */}
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-20">
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="relative"
+            className="lg:col-span-7"
           >
-            <div className="relative aspect-[4/5] overflow-hidden">
-              <img 
-                src={aboutBg} 
-                alt="Revenhaus Excellence" 
-                className="absolute inset-0 w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
-              />
-              {/* Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
-              
-              {/* Floating badge */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.5 }}
-                className="absolute bottom-8 left-8 right-8 bg-background/90 backdrop-blur-sm border border-border p-6"
-              >
-                <div className="text-6xl md:text-7xl font-display font-bold text-gradient-gold mb-2">
-                  RH
-                </div>
-                <p className="text-foreground text-lg font-medium uppercase tracking-wider">
-                  Excellence in Every Engagement
-                </p>
-              </motion.div>
-            </div>
+            <h2 className="font-display text-[10vw] lg:text-[6vw] leading-[0.95] lowercase text-foreground tracking-tight">
+              we offer
+              <br />
+              <span className="italic text-primary">only personalized</span>
+              <br />
+              approaches
+            </h2>
           </motion.div>
 
-          {/* Right column - Content */}
           <motion.div
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="lg:pt-12"
+            className="lg:col-span-5 lg:pt-12 space-y-8"
           >
-            <p className="text-xl md:text-2xl text-foreground leading-relaxed mb-8">
-              At Revenhaus, we don't just run campaigns — we architect success.
+            <p className="text-lg text-foreground/80 leading-relaxed">
+              numbers speak for themselves. we partner with founders, agencies, and
+              high-ticket brands ready to grow with intent — never with templates.
             </p>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-12">
-              Our team of elite strategists, creatives, and analysts work in harmony 
-              to deliver results that exceed expectations. We understand that high-ticket 
-              clients require a different approach. That's why we invest deeply in 
-              understanding your unique position, challenges, and aspirations before 
-              crafting a bespoke strategy.
+            <p className="text-base text-foreground/60 leading-relaxed">
+              every engagement is custom-built around your audience, your offer, and
+              your math. no recycled playbooks. no fluff.
             </p>
-
-            {/* Stats row */}
-            <div className="grid grid-cols-3 gap-8 border-t border-border/30 pt-12">
-              {stats.map((stat, index) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.4 + index * 0.1 }}
-                >
-                  <div className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-gradient-gold mb-2">
-                    {stat.value}
-                  </div>
-                  <div className="text-xs md:text-sm text-muted-foreground uppercase tracking-widest">
-                    {stat.label}
-                  </div>
-                </motion.div>
-              ))}
-            </div>
           </motion.div>
+        </div>
+
+        {/* Stats row */}
+        <div className="grid sm:grid-cols-3 gap-px bg-foreground/15 mt-20 border border-foreground/15">
+          {stats.map((s, i) => (
+            <motion.div
+              key={s.label}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 * i, duration: 0.6 }}
+              className="bg-background p-8 md:p-12"
+            >
+              <div className="font-display text-6xl md:text-8xl text-foreground lowercase mb-3">
+                {s.value}
+              </div>
+              <div className="font-mono-display text-xs lowercase tracking-spaced text-foreground/60">
+                {s.label}
+              </div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

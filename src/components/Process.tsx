@@ -1,204 +1,113 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { Search, Lightbulb, Palette, Rocket, ArrowRight } from "lucide-react";
-import AnimatedCharacter from "./AnimatedCharacter";
-import { useRef } from "react";
+import { motion } from "framer-motion";
+import paperTexture from "@/assets/paper-texture.jpg";
+import teamGroup from "@/assets/team-group.jpg";
+import movieDay from "@/assets/movie-day.jpg";
+import picnic from "@/assets/picnic.jpg";
 
-const steps = [
-  {
-    icon: Search,
-    number: "01",
-    title: "Discovery",
-    description: "We dive deep into your brand, audience, and goals to understand what makes you unique.",
-  },
-  {
-    icon: Lightbulb,
-    number: "02",
-    title: "Strategy",
-    description: "We craft a comprehensive brand strategy that positions you for success in your market.",
-  },
-  {
-    icon: Palette,
-    number: "03",
-    title: "Creation",
-    description: "Our creative team brings your brand to life with stunning visuals and cohesive design.",
-  },
-  {
-    icon: Rocket,
-    number: "04",
-    title: "Launch",
-    description: "We deploy your new brand across all touchpoints and set you up for ongoing success.",
-  }
+interface Card {
+  type: "image" | "text";
+  title: string;
+  date?: string;
+  body?: string;
+  image?: string;
+  span?: string;
+}
+
+const cards: Card[] = [
+  { type: "image", title: "cooperative", date: "08.07.24", image: teamGroup, span: "md:col-span-4 md:row-span-2" },
+  { type: "text", title: "we create worldwide", body: "from new york to tokyo — we partner with brands across 14+ countries.", span: "md:col-span-4" },
+  { type: "text", title: "we play the long game", body: "we don't chase trends. we build compounding systems that work in 5 years.", span: "md:col-span-4" },
+  { type: "image", title: "movie day", date: "12.08.24", image: movieDay, span: "md:col-span-4 md:row-span-2" },
+  { type: "text", title: "we are always near", body: "weekly syncs, shared dashboards, and a slack channel that actually answers.", span: "md:col-span-4" },
+  { type: "image", title: "picnic", date: "24.09.24", image: picnic, span: "md:col-span-4" },
+  { type: "text", title: "comprehensive approach", body: "strategy, creative, media, and ops — under one roof, on one timeline.", span: "md:col-span-8" },
 ];
 
 const Process = () => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"]
-  });
-
-  const lineHeight = useTransform(scrollYProgress, [0, 0.5], ["0%", "100%"]);
-
   return (
-    <section ref={containerRef} id="process" className="py-32 bg-charcoal relative overflow-hidden">
-      {/* Animated background blob */}
-      <motion.div
-        className="absolute top-1/4 right-0 w-96 h-96 text-gold/5 pointer-events-none"
-        animate={{ 
-          x: [0, 50, 0],
-          y: [0, -30, 0]
-        }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <AnimatedCharacter variant="blob" />
-      </motion.div>
-
+    <section
+      id="process"
+      className="py-24 md:py-40 relative overflow-hidden"
+      style={{ backgroundImage: `url(${paperTexture})`, backgroundSize: "cover" }}
+    >
+      <div className="absolute inset-0 bg-background/80" />
       <div className="container mx-auto px-6 relative">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="mb-20"
-        >
-          <span className="text-gold text-sm font-bold tracking-[0.3em] uppercase block mb-4">
-            [Process]
-          </span>
-          <h2 className="text-5xl md:text-7xl lg:text-8xl font-display font-bold uppercase tracking-tighter">
-            How we
-            <span className="text-gradient-gold"> work.</span>
-          </h2>
-        </motion.div>
-
-        {/* Process steps - vertical timeline */}
-        <div className="grid lg:grid-cols-2 gap-16 items-start">
-          {/* Left - Steps */}
-          <div className="relative">
-            {/* Animated progress line */}
-            <div className="absolute left-8 top-0 bottom-0 w-px bg-border/30 hidden md:block">
-              <motion.div
-                style={{ height: lineHeight }}
-                className="w-full bg-gold origin-top"
-              />
-            </div>
-
-            <div className="space-y-12">
-              {steps.map((step, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, x: -50 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ 
-                    duration: 0.6, 
-                    delay: index * 0.2,
-                    type: "spring",
-                    stiffness: 100
-                  }}
-                  className="relative group"
-                >
-                  <div className="flex gap-8">
-                    {/* Number circle */}
-                    <motion.div
-                      whileHover={{ scale: 1.1, rotate: 10 }}
-                      className="relative z-10 w-16 h-16 rounded-full border-2 border-border group-hover:border-gold bg-charcoal flex items-center justify-center transition-colors duration-300"
-                    >
-                      <span className="text-2xl font-display font-bold text-muted-foreground group-hover:text-gold transition-colors">
-                        {step.number}
-                      </span>
-                    </motion.div>
-
-                    {/* Content */}
-                    <div className="flex-1 pt-2">
-                      <motion.h3 
-                        className="text-3xl md:text-4xl font-display font-bold uppercase tracking-tight mb-4 group-hover:text-gold transition-colors"
-                      >
-                        {step.title}
-                      </motion.h3>
-                      <p className="text-muted-foreground text-lg leading-relaxed">
-                        {step.description}
-                      </p>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-
-          {/* Right - Decorative visual */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="relative hidden lg:block"
-          >
-            <div className="sticky top-32">
-              {/* Giant animated number */}
-              <div className="relative">
-                <motion.div
-                  animate={{ rotate: [0, 5, -5, 0] }}
-                  transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-                  className="text-[25vw] font-display font-bold text-foreground/[0.03] leading-none"
-                >
-                  04
-                </motion.div>
-                
-                {/* Floating characters */}
-                <motion.div
-                  className="absolute top-1/4 left-1/4 w-24 h-24 text-gold/30"
-                  animate={{ 
-                    y: [0, -20, 0],
-                    rotate: [0, 10, 0]
-                  }}
-                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                >
-                  <AnimatedCharacter variant="eye" />
-                </motion.div>
-
-                <motion.div
-                  className="absolute bottom-1/4 right-1/4 w-20 h-20 text-gold/20"
-                  animate={{ 
-                    y: [0, 15, 0],
-                    rotate: [0, -15, 0]
-                  }}
-                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                >
-                  <AnimatedCharacter variant="spiral" />
-                </motion.div>
-
-                <motion.div
-                  className="absolute top-1/2 right-1/3 w-16 h-16 text-gold/25"
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                >
-                  <AnimatedCharacter variant="star" />
-                </motion.div>
-              </div>
-            </div>
-          </motion.div>
+        <div className="flex items-center gap-3 mb-8 font-mono-display text-xs lowercase tracking-spaced text-foreground/60">
+          <span className="w-2 h-2 rounded-full bg-primary" />
+          <span>[ why we are loved ]</span>
         </div>
 
-        {/* CTA */}
-        <motion.div
+        <motion.h2
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-20"
+          transition={{ duration: 0.8 }}
+          className="font-display text-[12vw] lg:text-[7vw] leading-[0.95] lowercase text-foreground tracking-tight mb-20 max-w-5xl"
         >
+          why we are <em className="italic text-primary">loved</em>
+        </motion.h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 auto-rows-[260px] md:auto-rows-[280px]">
+          {cards.map((c, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.05, duration: 0.6 }}
+              className={`relative overflow-hidden rounded-2xl border border-foreground/10 ${c.span ?? ""}`}
+            >
+              {c.type === "image" ? (
+                <>
+                  <img
+                    src={c.image}
+                    alt={c.title}
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20" />
+                  <div className="absolute top-4 right-4 font-mono-display text-xs text-white/90 bg-black/40 backdrop-blur px-3 py-1 rounded-full">
+                    {c.date}
+                  </div>
+                  <div className="absolute bottom-5 left-5 font-display text-3xl md:text-4xl text-white lowercase">
+                    {c.title}
+                  </div>
+                </>
+              ) : (
+                <div className="paper-texture h-full w-full p-6 md:p-8 flex flex-col justify-between">
+                  <div className="font-mono-display text-[10px] tracking-spaced lowercase text-foreground/50">
+                    [ {String(i + 1).padStart(2, "0")} / 07 ]
+                  </div>
+                  <div>
+                    <h3 className="font-display text-3xl md:text-4xl text-foreground lowercase mb-3 leading-tight">
+                      {c.title}
+                    </h3>
+                    <p className="text-sm text-foreground/70 leading-relaxed">{c.body}</p>
+                  </div>
+                </div>
+              )}
+            </motion.div>
+          ))}
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="mt-20 text-center"
+        >
+          <p className="font-mono-display text-xs lowercase tracking-spaced text-foreground/60 mb-4">
+            [ do you like this approach? ]
+          </p>
           <a
             href="#contact"
-            className="group inline-flex items-center gap-4 text-2xl md:text-3xl font-display font-bold uppercase tracking-tight text-foreground hover:text-gold transition-colors"
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="font-display italic text-5xl md:text-7xl lowercase text-foreground hover:text-primary transition-colors"
           >
-            Start your journey
-            <motion.div
-              className="w-14 h-14 rounded-full border-2 border-border group-hover:border-gold group-hover:bg-gold flex items-center justify-center transition-all duration-300"
-              whileHover={{ rotate: 45 }}
-            >
-              <ArrowRight className="w-6 h-6 text-muted-foreground group-hover:text-background transition-colors" />
-            </motion.div>
+            yes, i want to talk with you!
           </a>
         </motion.div>
       </div>
