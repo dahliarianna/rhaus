@@ -1,160 +1,91 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { TrendingUp, DollarSign, Palette, Target, BarChart3, Zap, ArrowUpRight } from "lucide-react";
-import AnimatedCharacter from "./AnimatedCharacter";
-import { useRef } from "react";
+import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import paperTexture from "@/assets/paper-texture.jpg";
 
 const services = [
-  {
-    icon: TrendingUp,
-    title: "Strategic Marketing",
-    number: "01",
-    description:
-      "Data-driven campaigns that position your brand at the forefront of your industry and capture high-value clients.",
-  },
-  {
-    icon: DollarSign,
-    title: "Financial Solutions",
-    number: "02",
-    description:
-      "Expert financing strategies to fuel your growth, from capital acquisition to investment optimization.",
-  },
-  {
-    icon: Palette,
-    title: "Premium Content",
-    number: "03",
-    description:
-      "Compelling content that tells your story, builds trust, and converts your audience into loyal customers.",
-  },
-  {
-    icon: Target,
-    title: "Brand Positioning",
-    number: "04",
-    description:
-      "Define your unique value proposition and establish authority in your market with precision branding.",
-  },
-  {
-    icon: BarChart3,
-    title: "Performance Analytics",
-    number: "05",
-    description:
-      "Deep insights and reporting that measure what matters and inform strategic decisions.",
-  },
-  {
-    icon: Zap,
-    title: "Growth Acceleration",
-    number: "06",
-    description:
-      "Rapid scaling strategies designed for businesses ready to dominate their sector.",
-  },
+  { code: "GD", name: "graphic design", count: 12, desc: "identity systems, art direction, print." },
+  { code: "SMM", name: "social media", count: 24, desc: "content engines built for growth." },
+  { code: "SD", name: "strategy & dev", name2: "strategy", count: 9, desc: "positioning, narrative, GTM." },
+  { code: "MA", name: "media ads", count: 31, desc: "paid media that pays back." },
+  { code: "GA", name: "growth analytics", count: 17, desc: "data → decisions → revenue." },
+  { code: "WD", name: "web design", count: 14, desc: "high-conversion sites & funnels." },
+  { code: "MO", name: "marketing ops", count: 8, desc: "automations, CRM, lifecycle." },
 ];
 
 const Services = () => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"]
-  });
-
-  const decorY = useTransform(scrollYProgress, [0, 1], [0, -100]);
-
   return (
-    <section id="services" ref={containerRef} className="py-32 bg-background relative overflow-hidden">
-      {/* Floating decorative elements */}
-      <motion.div
-        style={{ y: decorY }}
-        className="absolute top-20 right-10 w-20 h-20 text-gold/10 pointer-events-none"
-      >
-        <AnimatedCharacter variant="spiral" />
-      </motion.div>
+    <section
+      id="services"
+      className="py-24 md:py-40 relative overflow-hidden"
+      style={{ backgroundImage: `url(${paperTexture})`, backgroundSize: "cover" }}
+    >
+      <div className="absolute inset-0 bg-background/85" />
+      <div className="container mx-auto px-6 relative">
+        <div className="flex items-center gap-3 mb-12 font-mono-display text-xs lowercase tracking-spaced text-foreground/60">
+          <span className="w-2 h-2 rounded-full bg-primary" />
+          <span>[ our services ]</span>
+        </div>
 
-      <div className="container mx-auto px-6">
-        {/* Header - brutalist style with animated underline */}
-        <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          whileInView={{ opacity: 1, x: 0 }}
+        <motion.h2
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="mb-20 relative"
+          className="font-display text-[10vw] lg:text-[7vw] leading-[0.95] lowercase text-foreground tracking-tight mb-20"
         >
-          <span className="text-gold text-sm font-bold tracking-[0.3em] uppercase block mb-4">
-            [Services]
-          </span>
-          <h2 className="text-5xl md:text-7xl lg:text-8xl font-display font-bold uppercase tracking-tighter">
-            What we
-            <span className="text-gradient-gold"> do.</span>
-          </h2>
-          <motion.div
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1, delay: 0.5 }}
-            className="absolute -bottom-4 left-0 h-1 bg-gold origin-left"
-            style={{ width: "150px" }}
-          />
-        </motion.div>
+          what we do<span className="text-primary">.</span>
+        </motion.h2>
 
-        {/* Services list - editorial style */}
-        <div className="space-y-0">
-          {services.map((service, index) => (
+        <div className="border-t border-foreground/15">
+          {services.map((s, i) => (
             <motion.div
-              key={service.title}
-              initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="group border-t border-border/30 py-8 md:py-12 cursor-pointer"
+              key={s.code}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.05, duration: 0.5 }}
+              className="group grid grid-cols-12 gap-4 items-center py-6 md:py-8 border-b border-foreground/15 hover:bg-foreground/[0.03] transition-colors cursor-default"
             >
-              <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
-                {/* Number with animation */}
-                <motion.span 
-                  className="text-gold/50 font-display text-lg md:text-xl font-medium"
-                  whileHover={{ scale: 1.2, color: "hsl(var(--gold))" }}
-                >
-                  {service.number}
-                </motion.span>
-                
-                {/* Title - with stagger effect */}
-                <motion.h3 
-                  className="text-3xl md:text-5xl lg:text-6xl font-display font-bold uppercase tracking-tight flex-1 group-hover:text-gold transition-colors duration-300"
-                >
-                  {service.title.split("").map((char, i) => (
-                    <motion.span
-                      key={i}
-                      className="inline-block"
-                      whileHover={{ y: -5 }}
-                      transition={{ type: "spring", stiffness: 300 }}
-                    >
-                      {char === " " ? "\u00A0" : char}
-                    </motion.span>
-                  ))}
-                </motion.h3>
-
-                {/* Icon - appears on hover with rotation */}
-                <motion.div
-                  initial={{ opacity: 0, rotate: -45 }}
-                  whileInView={{ opacity: 1, rotate: 0 }}
-                  whileHover={{ rotate: 45, scale: 1.1 }}
-                  className="hidden md:flex w-16 h-16 rounded-full border-2 border-border group-hover:border-gold group-hover:bg-gold items-center justify-center transition-all duration-300"
-                >
-                  <ArrowUpRight className="w-6 h-6 text-muted-foreground group-hover:text-background transition-colors duration-300" />
-                </motion.div>
+              <div className="col-span-2 font-mono-display text-xs lowercase tracking-spaced text-foreground/50">
+                [ {String(i + 1).padStart(2, "0")} ]
               </div>
-
-              {/* Description - reveals on hover with slide animation */}
-              <motion.div 
-                initial={{ height: 0, opacity: 0 }}
-                whileHover={{ height: "auto", opacity: 1 }}
-                className="overflow-hidden"
-              >
-                <p className="mt-4 md:mt-6 md:ml-16 text-muted-foreground text-lg max-w-2xl">
-                  {service.description}
-                </p>
-              </motion.div>
+              <div className="col-span-2 font-mono-display text-sm text-primary">{s.code}</div>
+              <div className="col-span-5 md:col-span-5">
+                <span className="font-display text-3xl md:text-5xl lowercase text-foreground group-hover:italic transition-all">
+                  {s.name}
+                </span>
+              </div>
+              <div className="hidden md:block col-span-2 text-sm text-foreground/60 lowercase">
+                {s.desc}
+              </div>
+              <div className="col-span-3 md:col-span-1 text-right text-foreground/40 font-mono-display text-xs">
+                [ {s.count} ]
+              </div>
             </motion.div>
           ))}
-          {/* Bottom border */}
-          <div className="border-t border-border/30" />
         </div>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="mt-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+        >
+          <p className="font-display text-3xl md:text-5xl lowercase text-foreground italic">
+            don't see what you need?
+          </p>
+          <a
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="group inline-flex items-center gap-3 border border-foreground/30 hover:bg-primary hover:border-primary hover:text-primary-foreground rounded-full px-6 py-3 lowercase text-sm transition-all"
+          >
+            ask us anything
+            <ArrowUpRight className="w-4 h-4 group-hover:rotate-45 transition-transform" />
+          </a>
+        </motion.div>
       </div>
     </section>
   );
