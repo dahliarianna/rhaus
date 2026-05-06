@@ -21,7 +21,7 @@ const Footer = () => {
           <div className="lg:col-span-2">
             <div className="flex items-center gap-2 mb-6">
               <span className="text-4xl font-display font-bold text-gradient-gold tracking-tighter">BP</span>
-              <span className="text-sm text-muted-foreground uppercase tracking-[0.2em]">Brand Precision</span>
+              <span className="text-sm text-muted-foreground uppercase tracking-[0.2em]">Revenhaus</span>
             </div>
             <p className="text-muted-foreground text-lg max-w-md mb-8">
               Strategic marketing for brands that refuse to be ordinary.
@@ -66,10 +66,10 @@ const Footer = () => {
             <ul className="space-y-4">
               <li>
                 <a 
-                  href="mailto:hello@brandprecision.com"
+                  href="mailto:hello@revenhaus.com"
                   className="text-muted-foreground hover:text-foreground transition-colors text-sm"
                 >
-                  hello@brandprecision.com
+                  hello@revenhaus.com
                 </a>
               </li>
               <li>
@@ -90,7 +90,7 @@ const Footer = () => {
         {/* Bottom */}
         <div className="pt-8 border-t border-border/20 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-muted-foreground text-xs uppercase tracking-widest">
-            © {currentYear} Brand Precision. All rights reserved.
+            © {currentYear} Revenhaus. All rights reserved.
           </p>
           <div className="flex items-center gap-8">
             {["Privacy", "Terms"].map((link) => (

@@ -9,7 +9,7 @@ import { ArrowUpRight } from "lucide-react";
 
 const faqs = [
   {
-    question: "What services does Brand Precision offer?",
+    question: "What services does Revenhaus offer?",
     answer: "We offer comprehensive branding solutions including brand strategy, visual identity design, brand messaging, digital marketing, and brand guidelines development. Our services are tailored to meet the unique needs of each client."
   },
   {
@@ -25,7 +25,7 @@ const faqs = [
     answer: "We work with businesses at all stages—from early-stage startups looking to establish their brand identity to established companies seeking a brand refresh or repositioning. Every brand has a story worth telling."
   },
   {
-    question: "What makes Brand Precision different from other agencies?",
+    question: "What makes Revenhaus different from other agencies?",
     answer: "Our approach combines strategic thinking with creative excellence. We don't just design logos—we build brands that resonate. Our collaborative process ensures your vision is at the heart of everything we create."
   },
   {

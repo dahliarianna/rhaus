@@ -62,7 +62,7 @@ const Hero = () => {
             >
               <div className="w-2 h-2 rounded-full bg-gold" />
               <span className="text-sm uppercase tracking-[0.3em] text-muted-foreground font-medium">
-                Brand Precision
+                Revenhaus
               </span>
             </motion.div>
             

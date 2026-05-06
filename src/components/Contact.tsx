@@ -66,7 +66,7 @@ const Contact = () => {
 
             <div className="space-y-6 pt-8">
               {[
-                { label: "Email", value: "hello@brandprecision.com", href: "mailto:hello@brandprecision.com" },
+                { label: "Email", value: "hello@revenhaus.com", href: "mailto:hello@revenhaus.com" },
                 { label: "Phone", value: "+1 (555) 123-4567", href: "tel:+15551234567" },
                 { label: "Location", value: "New York, NY", href: "#" },
               ].map((item, index) => (

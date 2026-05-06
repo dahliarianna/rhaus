@@ -8,14 +8,14 @@ const testimonials = [
     name: "Michael Chen",
     role: "CEO, Apex Ventures",
     content:
-      "Brand Precision transformed our entire digital presence. Within 6 months, we saw a 5.2x ROAS and our lead quality improved dramatically.",
+      "Revenhaus transformed our entire digital presence. Within 6 months, we saw a 5.2x ROAS and our lead quality improved dramatically.",
     rating: 5,
   },
   {
     name: "Sarah Williams",
     role: "Founder, Luxe Properties",
     content:
-      "Working with Brand Precision was a game-changer. Their strategic approach to content and paid media generated over $2M in closed deals.",
+      "Working with Revenhaus was a game-changer. Their strategic approach to content and paid media generated over $2M in closed deals.",
     rating: 5,
   },
   {
@@ -29,7 +29,7 @@ const testimonials = [
     name: "Jennifer Park",
     role: "COO, Meridian Capital",
     content:
-      "We've worked with many agencies, but none come close to Brand Precision's expertise. They helped us scale from $500K to $3M.",
+      "We've worked with many agencies, but none come close to Revenhaus's expertise. They helped us scale from $500K to $3M.",
     rating: 5,
   },
 ];

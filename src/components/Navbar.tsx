@@ -34,7 +34,7 @@ const Navbar = () => {
         >
           <span className="text-3xl font-display font-bold text-gradient-gold tracking-tighter">BP</span>
           <span className="hidden sm:block text-sm text-muted-foreground uppercase tracking-[0.2em] ml-2">
-            Brand Precision
+            Revenhaus
           </span>
         </motion.div>
 

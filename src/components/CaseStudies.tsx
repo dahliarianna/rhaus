@@ -20,7 +20,7 @@ const caseStudies = [
       { label: "Monthly Leads", before: "45", after: "320", icon: Users },
       { label: "Deal Size Avg", before: "$12K", after: "$28K", icon: Target },
     ],
-    testimonial: "Brand Precision transformed our entire client acquisition strategy. The results exceeded every expectation.",
+    testimonial: "Revenhaus transformed our entire client acquisition strategy. The results exceeded every expectation.",
     testimonialAuthor: "Sarah Chen, CMO"
   },
   {
@@ -77,7 +77,7 @@ const caseStudies = [
       { label: "LinkedIn Followers", before: "8K", after: "125K", icon: Users },
       { label: "Speaking Invites", before: "2/yr", after: "28/yr", icon: Zap },
     ],
-    testimonial: "Brand Precision positioned us as the go-to firm in our sector. The deal flow speaks for itself.",
+    testimonial: "Revenhaus positioned us as the go-to firm in our sector. The deal flow speaks for itself.",
     testimonialAuthor: "Jonathan Park, Managing Partner"
   },
   {
