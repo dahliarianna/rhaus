@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
+import ThemeToggle from "./ThemeToggle";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -32,7 +33,7 @@ const Navbar = () => {
           whileHover={{ scale: 1.02 }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         >
-          <span className="text-3xl font-display font-bold text-gradient-gold tracking-tighter">BP</span>
+          <span className="text-3xl font-display font-bold text-gradient-gold tracking-tighter">RH</span>
           <span className="hidden sm:block text-sm text-muted-foreground uppercase tracking-[0.2em] ml-2">
             Revenhaus
           </span>
@@ -55,10 +56,11 @@ const Navbar = () => {
           ))}
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
           <Button
             onClick={() => scrollToSection("contact")}
-            className="hidden md:inline-flex bg-gold hover:bg-gold-light text-background font-bold uppercase tracking-wider text-sm px-6"
+            className="hidden md:inline-flex bg-gradient-gold hover:opacity-90 text-primary-foreground font-bold uppercase tracking-wider text-sm px-6"
           >
             Let's Talk
           </Button>
