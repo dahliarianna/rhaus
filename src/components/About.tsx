@@ -13,7 +13,7 @@ const About = () => {
       {/* Giant background text */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
         <span className="text-[30vw] font-display font-bold text-foreground/[0.02] uppercase tracking-tighter select-none">
-          BP
+          RH
         </span>
       </div>
 
@@ -63,7 +63,7 @@ const About = () => {
                 className="absolute bottom-8 left-8 right-8 bg-background/90 backdrop-blur-sm border border-border p-6"
               >
                 <div className="text-6xl md:text-7xl font-display font-bold text-gradient-gold mb-2">
-                  BP
+                  RH
                 </div>
                 <p className="text-foreground text-lg font-medium uppercase tracking-wider">
                   Excellence in Every Engagement
