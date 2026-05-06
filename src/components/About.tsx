@@ -13,7 +13,7 @@ const About = () => {
       {/* Giant background text */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
         <span className="text-[30vw] font-display font-bold text-foreground/[0.02] uppercase tracking-tighter select-none">
-          BP
+          RH
         </span>
       </div>
 
@@ -48,7 +48,7 @@ const About = () => {
             <div className="relative aspect-[4/5] overflow-hidden">
               <img 
                 src={aboutBg} 
-                alt="Brand Precision Excellence" 
+                alt="Revenhaus Excellence" 
                 className="absolute inset-0 w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
               />
               {/* Overlay */}
@@ -63,7 +63,7 @@ const About = () => {
                 className="absolute bottom-8 left-8 right-8 bg-background/90 backdrop-blur-sm border border-border p-6"
               >
                 <div className="text-6xl md:text-7xl font-display font-bold text-gradient-gold mb-2">
-                  BP
+                  RH
                 </div>
                 <p className="text-foreground text-lg font-medium uppercase tracking-wider">
                   Excellence in Every Engagement
@@ -81,7 +81,7 @@ const About = () => {
             className="lg:pt-12"
           >
             <p className="text-xl md:text-2xl text-foreground leading-relaxed mb-8">
-              At Brand Precision, we don't just run campaigns — we architect success.
+              At Revenhaus, we don't just run campaigns — we architect success.
             </p>
             <p className="text-lg text-muted-foreground leading-relaxed mb-12">
               Our team of elite strategists, creatives, and analysts work in harmony 

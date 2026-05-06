@@ -2,7 +2,8 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { useRef } from "react";
-import heroVideo from "@/assets/hero-bg.mp4";
+import heroVideoAsset from "@/assets/hero-bg.mp4.asset.json";
+const heroVideo = heroVideoAsset.url;
 
 const Hero = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -31,7 +32,7 @@ const Hero = () => {
           loop
           muted
           playsInline
-          className="w-full h-full object-cover opacity-30"
+          className="w-full h-full object-cover opacity-40 dark:opacity-30"
         >
           <source src={heroVideo} type="video/mp4" />
         </video>
@@ -62,7 +63,7 @@ const Hero = () => {
             >
               <div className="w-2 h-2 rounded-full bg-gold" />
               <span className="text-sm uppercase tracking-[0.3em] text-muted-foreground font-medium">
-                Brand Precision
+                Revenhaus
               </span>
             </motion.div>
             
@@ -85,7 +86,7 @@ const Hero = () => {
               transition={{ duration: 1, delay: 0.5 }}
               className="absolute -top-20 -left-10 text-[25vw] font-display font-bold leading-none text-foreground pointer-events-none select-none"
             >
-              BP
+              RH
             </motion.div>
 
             <div className="relative z-10 space-y-6">
