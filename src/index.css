@@ -6,57 +6,97 @@
 
 @layer base {
   :root {
-    --background: 240 10% 4%;
-    --foreground: 0 0% 98%;
+    /* Light mode — luxe cream / ivory */
+    --background: 30 25% 97%;
+    --foreground: 240 15% 8%;
 
-    --card: 240 10% 6%;
-    --card-foreground: 0 0% 98%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 15% 8%;
 
-    --popover: 240 10% 6%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 15% 8%;
 
-    --primary: 43 74% 49%;
-    --primary-foreground: 240 10% 4%;
+    --primary: 328 85% 55%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 240 6% 12%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 30 15% 92%;
+    --secondary-foreground: 240 15% 8%;
 
-    --muted: 240 6% 15%;
-    --muted-foreground: 240 5% 55%;
+    --muted: 30 12% 90%;
+    --muted-foreground: 240 8% 38%;
 
-    --accent: 43 74% 49%;
-    --accent-foreground: 240 10% 4%;
+    --accent: 328 85% 55%;
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 0 84% 55%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 240 6% 18%;
-    --input: 240 6% 18%;
-    --ring: 43 74% 49%;
+    --border: 30 10% 86%;
+    --input: 30 10% 86%;
+    --ring: 328 85% 55%;
 
     --radius: 0.5rem;
 
-    /* Custom tokens */
-    --gold: 43 74% 49%;
-    --gold-light: 43 80% 65%;
-    --gold-dark: 43 70% 35%;
-    --charcoal: 240 10% 8%;
-    --charcoal-light: 240 8% 12%;
+    /* Brand accents */
+    --gold: 328 85% 55%;
+    --gold-light: 328 90% 68%;
+    --gold-dark: 328 75% 42%;
+    --charcoal: 30 18% 94%;
+    --charcoal-light: 30 22% 96%;
 
-    --gradient-gold: linear-gradient(135deg, hsl(43 74% 49%), hsl(43 80% 60%));
-    --gradient-dark: linear-gradient(180deg, hsl(240 10% 4%), hsl(240 10% 8%));
-    --gradient-radial: radial-gradient(ellipse at center, hsl(240 10% 10%) 0%, hsl(240 10% 4%) 70%);
+    --gradient-gold: linear-gradient(135deg, hsl(328 85% 55%), hsl(280 80% 60%));
+    --gradient-dark: linear-gradient(180deg, hsl(30 25% 97%), hsl(30 18% 94%));
+    --gradient-radial: radial-gradient(ellipse at center, hsl(30 25% 99%) 0%, hsl(30 18% 94%) 70%);
 
-    --shadow-gold: 0 0 40px -10px hsl(43 74% 49% / 0.3);
-    --shadow-card: 0 25px 50px -12px hsl(0 0% 0% / 0.5);
+    --shadow-gold: 0 0 60px -15px hsl(328 85% 55% / 0.35);
+    --shadow-card: 0 25px 50px -12px hsl(240 15% 8% / 0.12);
 
     --font-display: 'Playfair Display', serif;
     --font-body: 'Inter', sans-serif;
   }
 
   .dark {
-    --background: 240 10% 4%;
-    --foreground: 0 0% 98%;
+    /* Dark mode — obsidian luxe */
+    --background: 240 15% 5%;
+    --foreground: 30 20% 96%;
+
+    --card: 240 14% 8%;
+    --card-foreground: 30 20% 96%;
+
+    --popover: 240 14% 8%;
+    --popover-foreground: 30 20% 96%;
+
+    --primary: 328 90% 62%;
+    --primary-foreground: 240 15% 5%;
+
+    --secondary: 240 10% 12%;
+    --secondary-foreground: 30 20% 96%;
+
+    --muted: 240 8% 14%;
+    --muted-foreground: 30 8% 62%;
+
+    --accent: 328 90% 62%;
+    --accent-foreground: 240 15% 5%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 8% 18%;
+    --input: 240 8% 18%;
+    --ring: 328 90% 62%;
+
+    --gold: 328 90% 62%;
+    --gold-light: 328 95% 75%;
+    --gold-dark: 328 80% 48%;
+    --charcoal: 240 15% 7%;
+    --charcoal-light: 240 12% 10%;
+
+    --gradient-gold: linear-gradient(135deg, hsl(328 90% 62%), hsl(285 85% 65%));
+    --gradient-dark: linear-gradient(180deg, hsl(240 15% 5%), hsl(240 15% 8%));
+    --gradient-radial: radial-gradient(ellipse at center, hsl(240 15% 10%) 0%, hsl(240 15% 5%) 70%);
+
+    --shadow-gold: 0 0 60px -10px hsl(328 90% 62% / 0.45);
+    --shadow-card: 0 25px 50px -12px hsl(0 0% 0% / 0.6);
   }
 }
 
@@ -72,6 +112,7 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-body);
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   h1, h2, h3, h4, h5, h6 {
