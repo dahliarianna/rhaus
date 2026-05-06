@@ -20,7 +20,7 @@ const Footer = () => {
           {/* Brand */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-2 mb-6">
-              <span className="text-4xl font-display font-bold text-gradient-gold tracking-tighter">BP</span>
+              <span className="text-4xl font-display font-bold text-gradient-gold tracking-tighter">RH</span>
               <span className="text-sm text-muted-foreground uppercase tracking-[0.2em]">Revenhaus</span>
             </div>
             <p className="text-muted-foreground text-lg max-w-md mb-8">

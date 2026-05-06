@@ -85,7 +85,7 @@ const Hero = () => {
               transition={{ duration: 1, delay: 0.5 }}
               className="absolute -top-20 -left-10 text-[25vw] font-display font-bold leading-none text-foreground pointer-events-none select-none"
             >
-              BP
+              RH
             </motion.div>
 
             <div className="relative z-10 space-y-6">
