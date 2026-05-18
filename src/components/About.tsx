@@ -52,7 +52,7 @@ const About = () => {
         </div>
 
         {/* Stats row */}
-        <div className="grid sm:grid-cols-3 gap-px bg-foreground/15 mt-20 border border-foreground/15">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-foreground/15 mt-20 border border-foreground/15">
           {stats.map((s, i) => (
             <motion.div
               key={s.label}
