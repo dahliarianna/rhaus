@@ -2,9 +2,9 @@ import { motion } from "framer-motion";
 
 const About = () => {
   const stats = [
-    { value: "<1M$", label: "[ client's profit ]" },
-    { value: "300%", label: "[ avg roi ]" },
-    { value: "150+", label: "[ completed works ]" },
+    { value: "$300M+", label: "[ client profit ]" },
+    { value: "410%", label: "[ avg roas ]" },
+    { value: "750+", label: "[ completed works ]" },
     { value: "100%", label: "[ results guaranteed ]" },
   ];
 
@@ -62,7 +62,7 @@ const About = () => {
               transition={{ delay: 0.1 * i, duration: 0.6 }}
               className="bg-background p-8 md:p-12"
             >
-              <div className="font-display text-6xl md:text-8xl text-foreground lowercase mb-3">
+              <div className="font-display text-5xl sm:text-6xl md:text-8xl text-foreground lowercase mb-3 break-all">
                 {s.value}
               </div>
               <div className="font-mono-display text-xs lowercase tracking-spaced text-foreground/60">

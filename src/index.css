@@ -16,8 +16,8 @@
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 8%;
 
-    --primary: 330 95% 55%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 158 70% 32%;
+    --primary-foreground: 36 38% 96%;
 
     --secondary: 36 30% 90%;
     --secondary-foreground: 0 0% 8%;
@@ -25,37 +25,37 @@
     --muted: 36 25% 88%;
     --muted-foreground: 0 0% 35%;
 
-    --accent: 330 95% 55%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 158 70% 32%;
+    --accent-foreground: 36 38% 96%;
 
     --destructive: 0 84% 55%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 0 0% 12%;
     --input: 36 25% 85%;
-    --ring: 330 95% 55%;
+    --ring: 158 70% 32%;
 
     --radius: 0.25rem;
 
-    /* Brand */
-    --pink: 330 95% 55%;
-    --pink-light: 330 90% 70%;
-    --pink-dark: 330 85% 42%;
+    /* Brand — emerald */
+    --pink: 158 70% 32%;
+    --pink-light: 158 55% 45%;
+    --pink-dark: 158 75% 22%;
     --cream: 36 38% 94%;
     --cream-dark: 36 30% 88%;
     --ink: 0 0% 8%;
 
-    /* Legacy aliases (kept so old code doesn't break) */
-    --gold: 330 95% 55%;
-    --gold-light: 330 90% 70%;
-    --gold-dark: 330 85% 42%;
+    /* Legacy aliases */
+    --gold: 158 70% 32%;
+    --gold-light: 158 55% 45%;
+    --gold-dark: 158 75% 22%;
     --charcoal: 36 30% 90%;
     --charcoal-light: 36 38% 94%;
 
-    --gradient-gold: linear-gradient(135deg, hsl(330 95% 55%), hsl(345 90% 60%));
-    --gradient-pink: linear-gradient(135deg, hsl(330 95% 55%), hsl(345 90% 60%));
+    --gradient-gold: linear-gradient(135deg, hsl(158 70% 32%), hsl(175 65% 38%));
+    --gradient-pink: linear-gradient(135deg, hsl(158 70% 32%), hsl(175 65% 38%));
 
-    --shadow-gold: 0 0 60px -15px hsl(330 95% 55% / 0.4);
+    --shadow-gold: 0 0 60px -15px hsl(158 70% 32% / 0.4);
     --shadow-card: 0 25px 50px -12px hsl(0 0% 0% / 0.12);
 
     --font-display: 'Instrument Serif', serif;
@@ -73,7 +73,7 @@
     --popover: 0 0% 10%;
     --popover-foreground: 36 38% 94%;
 
-    --primary: 330 95% 60%;
+    --primary: 158 60% 50%;
     --primary-foreground: 0 0% 7%;
 
     --secondary: 0 0% 14%;
@@ -82,30 +82,30 @@
     --muted: 0 0% 14%;
     --muted-foreground: 36 10% 65%;
 
-    --accent: 330 95% 60%;
+    --accent: 158 60% 50%;
     --accent-foreground: 0 0% 7%;
 
     --border: 36 38% 94%;
     --input: 0 0% 18%;
-    --ring: 330 95% 60%;
+    --ring: 158 60% 50%;
 
-    --pink: 330 95% 60%;
-    --pink-light: 330 90% 75%;
-    --pink-dark: 330 85% 45%;
+    --pink: 158 60% 50%;
+    --pink-light: 158 55% 65%;
+    --pink-dark: 158 70% 32%;
     --cream: 0 0% 7%;
     --cream-dark: 0 0% 10%;
     --ink: 36 38% 94%;
 
-    --gold: 330 95% 60%;
-    --gold-light: 330 90% 75%;
-    --gold-dark: 330 85% 45%;
+    --gold: 158 60% 50%;
+    --gold-light: 158 55% 65%;
+    --gold-dark: 158 70% 32%;
     --charcoal: 0 0% 10%;
     --charcoal-light: 0 0% 12%;
 
-    --gradient-gold: linear-gradient(135deg, hsl(330 95% 60%), hsl(345 90% 65%));
-    --gradient-pink: linear-gradient(135deg, hsl(330 95% 60%), hsl(345 90% 65%));
+    --gradient-gold: linear-gradient(135deg, hsl(158 60% 50%), hsl(175 55% 55%));
+    --gradient-pink: linear-gradient(135deg, hsl(158 60% 50%), hsl(175 55% 55%));
 
-    --shadow-gold: 0 0 60px -10px hsl(330 95% 60% / 0.5);
+    --shadow-gold: 0 0 60px -10px hsl(158 60% 50% / 0.5);
     --shadow-card: 0 25px 50px -12px hsl(0 0% 0% / 0.6);
   }
 }
