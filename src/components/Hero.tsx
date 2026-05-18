@@ -53,8 +53,21 @@ const Hero = () => {
           </h1>
         </div>
 
+        {/* Guarantee badge */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 3.1 }}
+          className="mt-12 inline-flex items-center gap-3 bg-primary/10 border border-primary/30 rounded-full px-5 py-2.5"
+        >
+          <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+          <span className="font-mono-display text-xs lowercase tracking-spaced text-primary">
+            guarantee results or we work for free
+          </span>
+        </motion.div>
+
         {/* Lower grid */}
-        <div className="grid md:grid-cols-12 gap-8 mt-20 md:mt-28 items-end">
+        <div className="grid md:grid-cols-12 gap-8 mt-16 md:mt-24 items-end">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

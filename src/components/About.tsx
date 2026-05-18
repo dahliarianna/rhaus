@@ -5,6 +5,7 @@ const About = () => {
     { value: "<1M$", label: "[ client's profit ]" },
     { value: "300%", label: "[ avg roi ]" },
     { value: "150+", label: "[ completed works ]" },
+    { value: "100%", label: "[ results guaranteed ]" },
   ];
 
   return (
@@ -51,7 +52,7 @@ const About = () => {
         </div>
 
         {/* Stats row */}
-        <div className="grid sm:grid-cols-3 gap-px bg-foreground/15 mt-20 border border-foreground/15">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-foreground/15 mt-20 border border-foreground/15">
           {stats.map((s, i) => (
             <motion.div
               key={s.label}
