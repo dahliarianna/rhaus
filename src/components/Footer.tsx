@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Linkedin, Instagram, Twitter, ArrowUpRight } from "lucide-react";
 
 const Footer = () => {
