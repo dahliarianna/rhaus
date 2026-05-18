@@ -84,6 +84,31 @@ const Footer = () => {
           </div>
         </div>
 
+        {/* Guarantee banner */}
+        <div className="mb-16 border border-background/20 rounded-2xl p-8 md:p-10">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div>
+              <div className="font-mono-display text-xs lowercase tracking-spaced text-primary mb-3">
+                [ our promise ]
+              </div>
+              <p className="font-display text-3xl md:text-5xl lowercase text-background leading-tight">
+                guarantee results or <em className="italic text-primary">we work for free</em>
+              </p>
+            </div>
+            <a
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="group inline-flex items-center gap-3 bg-background text-foreground px-7 py-4 rounded-full lowercase text-sm hover:bg-primary hover:text-primary-foreground transition-colors shrink-0"
+            >
+              claim your guarantee
+              <ArrowUpRight className="w-4 h-4 group-hover:rotate-45 transition-transform" />
+            </a>
+          </div>
+        </div>
+
         {/* Giant wordmark */}
         <div className="overflow-hidden border-t border-background/15 pt-10">
           <div className="font-display text-[22vw] leading-none lowercase tracking-tighter text-background/95 flex items-center justify-between">
