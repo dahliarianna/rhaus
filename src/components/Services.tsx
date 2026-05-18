@@ -3,13 +3,20 @@ import { ArrowUpRight } from "lucide-react";
 import paperTexture from "@/assets/paper-texture.jpg";
 
 const services = [
-  { code: "GD", name: "graphic design", count: 12, desc: "identity systems, art direction, print." },
-  { code: "SMM", name: "social media", count: 24, desc: "content engines built for growth." },
-  { code: "SD", name: "strategy & dev", name2: "strategy", count: 9, desc: "positioning, narrative, GTM." },
-  { code: "MA", name: "media ads", count: 31, desc: "paid media that pays back." },
-  { code: "GA", name: "growth analytics", count: 17, desc: "data → decisions → revenue." },
-  { code: "WD", name: "web design", count: 14, desc: "high-conversion sites & funnels." },
-  { code: "MO", name: "marketing ops", count: 8, desc: "automations, CRM, lifecycle." },
+  { code: "GD", name: "graphic design", count: 42, desc: "identity systems, art direction, print." },
+  { code: "SMM", name: "social media", count: 68, desc: "content engines built for growth." },
+  { code: "SD", name: "strategy", count: 31, desc: "positioning, narrative, GTM." },
+  { code: "MA", name: "media ads", count: 94, desc: "paid media that pays back." },
+  { code: "GA", name: "growth analytics", count: 47, desc: "data → decisions → revenue." },
+  { code: "WD", name: "web design", count: 56, desc: "high-conversion sites & funnels." },
+  { code: "MO", name: "marketing ops", count: 38, desc: "automations, crm, lifecycle." },
+  { code: "CN", name: "consulting", count: 29, desc: "board-level advisory & coaching." },
+  { code: "FN", name: "financing", count: 18, desc: "growth capital & ad-spend financing." },
+  { code: "BR", name: "brand strategy", count: 24, desc: "positioning that commands premium." },
+  { code: "PR", name: "pr & influence", count: 22, desc: "press, partnerships, creator deals." },
+  { code: "VP", name: "video & production", count: 33, desc: "ugc, reels, broadcast-ready film." },
+  { code: "SEO", name: "seo & content", count: 41, desc: "organic pipelines that compound." },
+  { code: "FS", name: "full service", count: 16, desc: "we run your entire growth stack." },
 ];
 
 const Services = () => {
@@ -31,10 +38,14 @@ const Services = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="font-display text-[10vw] lg:text-[7vw] leading-[0.95] lowercase text-foreground tracking-tight mb-20"
+          className="font-display text-[14vw] sm:text-[10vw] lg:text-[7vw] leading-[0.95] lowercase text-foreground tracking-tight mb-4"
         >
           what we do<span className="text-primary">.</span>
         </motion.h2>
+        <p className="text-base md:text-lg text-foreground/70 max-w-2xl mb-12 md:mb-20">
+          a full-service growth partner — from brand and creative to media, ops,
+          consulting, and even financing your next scale-up.
+        </p>
 
         <div className="border-t border-foreground/15">
           {services.map((s, i) => (
@@ -44,22 +55,22 @@ const Services = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.05, duration: 0.5 }}
-              className="group grid grid-cols-12 gap-4 items-center py-6 md:py-8 border-b border-foreground/15 hover:bg-foreground/[0.03] transition-colors cursor-default"
+              className="group grid grid-cols-12 gap-2 md:gap-4 items-center py-4 md:py-8 border-b border-foreground/15 hover:bg-foreground/[0.03] transition-colors cursor-default"
             >
-              <div className="col-span-2 font-mono-display text-xs lowercase tracking-spaced text-foreground/50">
-                [ {String(i + 1).padStart(2, "0")} ]
+              <div className="col-span-2 md:col-span-2 font-mono-display text-[10px] md:text-xs lowercase tracking-spaced text-foreground/50">
+                [{String(i + 1).padStart(2, "0")}]
               </div>
-              <div className="col-span-2 font-mono-display text-sm text-primary">{s.code}</div>
-              <div className="col-span-5 md:col-span-5">
-                <span className="font-display text-3xl md:text-5xl lowercase text-foreground group-hover:italic transition-all">
+              <div className="col-span-2 font-mono-display text-xs md:text-sm text-primary">{s.code}</div>
+              <div className="col-span-7 md:col-span-5">
+                <span className="font-display text-xl sm:text-2xl md:text-5xl lowercase text-foreground group-hover:italic transition-all">
                   {s.name}
                 </span>
               </div>
               <div className="hidden md:block col-span-2 text-sm text-foreground/60 lowercase">
                 {s.desc}
               </div>
-              <div className="col-span-3 md:col-span-1 text-right text-foreground/40 font-mono-display text-xs">
-                [ {s.count} ]
+              <div className="col-span-1 text-right text-foreground/40 font-mono-display text-[10px] md:text-xs">
+                [{s.count}]
               </div>
             </motion.div>
           ))}

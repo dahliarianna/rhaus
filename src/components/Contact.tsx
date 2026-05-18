@@ -29,10 +29,29 @@ const Contact = () => {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="font-display text-[12vw] lg:text-[8vw] leading-[0.95] lowercase text-foreground tracking-tight mb-20"
+          className="font-display text-[18vw] sm:text-[14vw] lg:text-[8vw] leading-[0.95] lowercase text-foreground tracking-tight mb-12 md:mb-20"
         >
           let's <em className="italic text-primary">talk</em>
         </motion.h2>
+
+        {/* Calendly booking */}
+        <div className="mb-16 md:mb-24">
+          <div className="flex items-center gap-3 mb-4 font-mono-display text-xs lowercase tracking-spaced text-foreground/60">
+            <span className="w-2 h-2 rounded-full bg-primary" />
+            <span>[ book a call ]</span>
+          </div>
+          <p className="font-display text-2xl md:text-4xl lowercase text-foreground mb-6">
+            pick a time that works — <em className="italic text-primary">no forms required</em>.
+          </p>
+          <div className="rounded-2xl overflow-hidden border border-foreground/15 bg-background">
+            <iframe
+              src="https://calendly.com/revenhaus/intro?hide_landing_page_details=1&hide_gdpr_banner=1"
+              title="Book a call with Revenhaus"
+              className="w-full h-[680px] md:h-[720px]"
+              loading="lazy"
+            />
+          </div>
+        </div>
 
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-20">
           <div className="lg:col-span-5 space-y-10">

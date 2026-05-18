@@ -2,17 +2,6 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
-const filters = [
-  { code: "All", count: 18 },
-  { code: "GD", count: 7 },
-  { code: "SMM", count: 5 },
-  { code: "SD", count: 3 },
-  { code: "MA", count: 4 },
-  { code: "GA", count: 2 },
-  { code: "WD", count: 6 },
-  { code: "MO", count: 1 },
-];
-
 interface Project {
   name: string;
   services: string[];
@@ -21,19 +10,41 @@ interface Project {
 }
 
 const projects: Project[] = [
-  { name: "prosvita", services: ["brand identity", "web design", "ads"], category: ["GD", "WD", "MA"], metric: "+340% leads" },
-  { name: "11spa", services: ["smm", "content"], category: ["SMM"], metric: "+2.1M reach" },
-  { name: "legal services", services: ["strategy", "ads"], category: ["SD", "MA"], metric: "$4.2M pipeline" },
-  { name: "e-commerce perfumery", services: ["web design", "ads"], category: ["WD", "MA"], metric: "5.8x roas" },
-  { name: "cleaning service", services: ["growth", "ops"], category: ["GA", "MO"], metric: "+180% mrr" },
-  { name: "zeinmarine", services: ["brand identity", "web"], category: ["GD", "WD"], metric: "luxury rebrand" },
-  { name: "consulting firm", services: ["strategy", "smm"], category: ["SD", "SMM"], metric: "+90% inbound" },
-  { name: "khrystyna rachytska", services: ["personal brand"], category: ["GD", "SMM"], metric: "100k followers" },
-  { name: "garden of eden 2.0", services: ["web", "ads"], category: ["WD", "MA"], metric: "sold out launch" },
-  { name: "pilot republic", services: ["brand", "web"], category: ["GD", "WD"], metric: "category leader" },
-  { name: "soda bolt", services: ["smm", "content"], category: ["SMM"], metric: "+450% engagement" },
-  { name: "panorama podcast studio", services: ["brand identity"], category: ["GD"], metric: "full identity system" },
+  { name: "lumière nail spa", services: ["smm", "ads", "web"], category: ["SMM", "MA", "WD"], metric: "+520% bookings" },
+  { name: "ironclad roofing co.", services: ["ads", "ops", "seo"], category: ["MA", "MO", "SEO"], metric: "$8.4M pipeline" },
+  { name: "maison gâteau", services: ["brand", "web", "smm"], category: ["GD", "WD", "SMM"], metric: "+340% orders" },
+  { name: "elite med spa", services: ["ads", "funnel"], category: ["MA", "WD"], metric: "6.2x roas" },
+  { name: "noir dental studio", services: ["brand", "ads"], category: ["GD", "MA"], metric: "+280% new patients" },
+  { name: "atlas luxury auto", services: ["video", "ads"], category: ["VP", "MA"], metric: "$12M in sales" },
+  { name: "verdant landscaping", services: ["seo", "ads"], category: ["SEO", "MA"], metric: "+410% leads" },
+  { name: "haven interiors", services: ["brand", "web"], category: ["GD", "WD"], metric: "luxury rebrand" },
+  { name: "skyline real estate", services: ["smm", "video"], category: ["SMM", "VP"], metric: "$28M closed" },
+  { name: "boutique fitness club", services: ["smm", "ads"], category: ["SMM", "MA"], metric: "+190% members" },
+  { name: "platinum legal", services: ["strategy", "seo"], category: ["SD", "SEO"], metric: "$4.2M pipeline" },
+  { name: "aurelia jewelry", services: ["brand", "ecom"], category: ["GD", "WD"], metric: "sold out launch" },
+  { name: "zenith hvac", services: ["ads", "ops"], category: ["MA", "MO"], metric: "+220% service calls" },
+  { name: "the cake atelier", services: ["smm", "brand"], category: ["SMM", "GD"], metric: "180k followers" },
+  { name: "summit roofing group", services: ["financing", "ads"], category: ["FN", "MA"], metric: "$2M financed" },
+  { name: "velvet med aesthetics", services: ["consulting", "smm"], category: ["CN", "SMM"], metric: "+95% inbound" },
+  { name: "harbor yacht club", services: ["brand", "web"], category: ["GD", "WD"], metric: "category leader" },
+  { name: "claro orthodontics", services: ["ads", "funnel"], category: ["MA", "WD"], metric: "+360% consults" },
 ];
+
+const filterDefs = [
+  { code: "All", label: "all" },
+  { code: "SMM", label: "social" },
+  { code: "MA", label: "media ads" },
+  { code: "WD", label: "web" },
+  { code: "GD", label: "brand" },
+  { code: "SEO", label: "seo" },
+  { code: "VP", label: "video" },
+  { code: "FN", label: "financing" },
+  { code: "CN", label: "consulting" },
+];
+const filters = filterDefs.map((f) => ({
+  ...f,
+  count: f.code === "All" ? projects.length : projects.filter((p) => p.category.includes(f.code)).length,
+}));
 
 const CaseStudies = () => {
   const [active, setActive] = useState("All");
@@ -52,10 +63,14 @@ const CaseStudies = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="font-display text-[12vw] lg:text-[7vw] leading-[0.95] lowercase text-foreground tracking-tight mb-16"
+          className="font-display text-[16vw] sm:text-[12vw] lg:text-[7vw] leading-[0.95] lowercase text-foreground tracking-tight mb-4"
         >
           selected <em className="italic text-primary">work</em>
         </motion.h2>
+        <p className="text-base md:text-lg text-foreground/70 max-w-2xl mb-12 md:mb-16">
+          we partner with high-ticket operators — nail spas, roofers, cake ateliers,
+          med spas, dental groups, real estate teams, luxury auto, and beyond.
+        </p>
 
         {/* Filter pills */}
         <div className="flex flex-wrap gap-3 mb-12">
@@ -65,14 +80,14 @@ const CaseStudies = () => {
               <button
                 key={f.code}
                 onClick={() => setActive(f.code)}
-                className={`flex items-center gap-2 px-5 py-2.5 rounded-full border transition-all lowercase ${
+                className={`flex items-center gap-2 px-4 py-2 md:px-5 md:py-2.5 rounded-full border transition-all lowercase ${
                   isActive
                     ? "bg-primary text-primary-foreground border-primary"
                     : "border-foreground/20 text-foreground hover:border-foreground"
                 }`}
               >
-                <span className="font-mono-display text-xs opacity-60">[ {f.count} ]</span>
-                <span className="font-mono-display text-sm">{f.code.toLowerCase()}</span>
+                <span className="font-mono-display text-[10px] md:text-xs opacity-60">[{f.count}]</span>
+                <span className="font-mono-display text-xs md:text-sm">{f.label}</span>
               </button>
             );
           })}
@@ -94,15 +109,18 @@ const CaseStudies = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
                 transition={{ delay: i * 0.04 }}
-                className="group grid grid-cols-12 gap-4 items-center py-6 md:py-8 border-b border-foreground/15 hover:bg-foreground/[0.03] transition-colors"
+                className="group grid grid-cols-12 gap-2 md:gap-4 items-center py-4 md:py-8 border-b border-foreground/15 hover:bg-foreground/[0.03] transition-colors"
               >
-                <div className="col-span-2 font-mono-display text-xs lowercase tracking-spaced text-foreground/50">
-                  [ {String(i + 1).padStart(2, "0")} ]
+                <div className="col-span-2 md:col-span-2 font-mono-display text-[10px] md:text-xs lowercase tracking-spaced text-foreground/50">
+                  [{String(i + 1).padStart(2, "0")}]
                 </div>
-                <div className="col-span-5 md:col-span-4">
-                  <span className="font-display text-3xl md:text-5xl lowercase text-foreground group-hover:italic transition-all">
+                <div className="col-span-7 md:col-span-4">
+                  <span className="font-display text-xl sm:text-2xl md:text-5xl lowercase text-foreground group-hover:italic transition-all">
                     {p.name}
                   </span>
+                  <div className="md:hidden font-mono-display text-[10px] lowercase text-primary mt-1">
+                    {p.metric}
+                  </div>
                 </div>
                 <div className="hidden md:flex md:col-span-3 flex-wrap gap-2">
                   {p.services.map((s) => (
@@ -114,11 +132,11 @@ const CaseStudies = () => {
                     </span>
                   ))}
                 </div>
-                <div className="col-span-4 md:col-span-2 font-mono-display text-xs lowercase text-primary">
+                <div className="hidden md:block md:col-span-2 font-mono-display text-xs lowercase text-primary">
                   {p.metric}
                 </div>
-                <div className="col-span-1 flex justify-end">
-                  <ArrowUpRight className="w-5 h-5 text-foreground/40 group-hover:text-primary group-hover:rotate-45 transition-all" />
+                <div className="col-span-3 md:col-span-1 flex justify-end">
+                  <ArrowUpRight className="w-4 h-4 md:w-5 md:h-5 text-foreground/40 group-hover:text-primary group-hover:rotate-45 transition-all" />
                 </div>
               </motion.a>
             ))}

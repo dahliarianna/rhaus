@@ -31,7 +31,7 @@ const Hero = () => {
             [ we believe ]
           </motion.p>
 
-          <h1 className="font-display text-[12vw] sm:text-[10vw] lg:text-[8vw] leading-[0.95] tracking-tight text-foreground lowercase">
+          <h1 className="font-display text-[14vw] sm:text-[10vw] lg:text-[8vw] leading-[0.95] tracking-tight text-foreground lowercase">
             {["there's no", "bad business,", "there's bad", "marketing."].map((line, i) => (
               <span key={i} className="block overflow-hidden">
                 <motion.span
@@ -126,7 +126,7 @@ const Hero = () => {
           transition={{ duration: 1.5, delay: 3.6 }}
           className="mt-24 md:mt-32 overflow-hidden"
         >
-          <div className="flex items-center justify-between gap-4 lowercase font-display text-[20vw] leading-none text-foreground/90 tracking-tighter">
+          <div className="flex items-center justify-between gap-1 lowercase font-display text-[18vw] md:text-[20vw] leading-none text-foreground/90 tracking-tighter">
             {"revenhaus".split("").map((ch, i) => (
               <span key={i}>{ch}</span>
             ))}
