@@ -63,10 +63,14 @@ const CaseStudies = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="font-display text-[12vw] lg:text-[7vw] leading-[0.95] lowercase text-foreground tracking-tight mb-16"
+          className="font-display text-[16vw] sm:text-[12vw] lg:text-[7vw] leading-[0.95] lowercase text-foreground tracking-tight mb-4"
         >
           selected <em className="italic text-primary">work</em>
         </motion.h2>
+        <p className="text-base md:text-lg text-foreground/70 max-w-2xl mb-12 md:mb-16">
+          we partner with high-ticket operators — nail spas, roofers, cake ateliers,
+          med spas, dental groups, real estate teams, luxury auto, and beyond.
+        </p>
 
         {/* Filter pills */}
         <div className="flex flex-wrap gap-3 mb-12">
