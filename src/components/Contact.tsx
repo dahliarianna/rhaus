@@ -36,6 +36,12 @@ const Contact = () => {
 
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-20">
           <div className="lg:col-span-5 space-y-10">
+            <div className="inline-flex items-center gap-3 bg-primary/10 border border-primary/30 rounded-full px-5 py-2.5">
+              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+              <span className="font-mono-display text-xs lowercase tracking-spaced text-primary">
+                guarantee results or we work for free
+              </span>
+            </div>
             <p className="text-lg text-foreground/80 leading-relaxed">
               tell us about your brand. we'll come back within 24 hours with a thought,
               a question, or a calendar link.

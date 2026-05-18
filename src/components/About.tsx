@@ -5,6 +5,7 @@ const About = () => {
     { value: "<1M$", label: "[ client's profit ]" },
     { value: "300%", label: "[ avg roi ]" },
     { value: "150+", label: "[ completed works ]" },
+    { value: "100%", label: "[ results guaranteed ]" },
   ];
 
   return (
