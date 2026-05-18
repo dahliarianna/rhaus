@@ -3,6 +3,7 @@ import { Linkedin, Instagram, Twitter, ArrowUpRight } from "lucide-react";
 
 const Footer = () => {
   const year = new Date().getFullYear();
+  const [showTerms, setShowTerms] = useState(false);
 
   return (
     <footer className="bg-foreground text-background pt-20 pb-10">
