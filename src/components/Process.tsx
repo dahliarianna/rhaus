@@ -21,7 +21,7 @@ interface Card {
 
 const cards: Card[] = [
   { type: "image", title: "cooperative culture", date: "08.07.24", image: teamGroup },
-  { type: "text", title: "we create worldwide", body: "from new york to tokyo — we partner with brands across 14+ countries." },
+  { type: "text", title: "we create worldwide", body: "from houston to tokyo — we partner with brands across 14+ countries." },
   { type: "text", title: "we play the long game", body: "we don't chase trends. we build compounding systems that work in 5 years." },
   { type: "image", title: "movie day", date: "12.08.24", image: movieDay },
   { type: "text", title: "we are always near", body: "weekly syncs, shared dashboards, and a slack channel that actually answers." },

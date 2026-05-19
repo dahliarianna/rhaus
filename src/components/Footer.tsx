@@ -41,7 +41,6 @@ const Footer = () => {
                 { label: "about", id: "about" },
                 { label: "services", id: "services" },
                 { label: "cases", id: "case-studies" },
-                { label: "team", id: "team" },
               ].map((l) => (
                 <li key={l.id}>
                   <a
@@ -62,7 +61,7 @@ const Footer = () => {
             <ul className="space-y-3 text-background/80 lowercase">
               <li>hello@revenhaus.com</li>
               <li>+1 (555) 123-4567</li>
-              <li>new york, ny</li>
+              <li>houston, tx</li>
             </ul>
           </div>
 

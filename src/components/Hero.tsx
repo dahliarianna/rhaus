@@ -16,7 +16,7 @@ const Hero = () => {
           className="flex items-center justify-between text-[10px] md:text-xs font-mono-display tracking-spaced lowercase text-foreground/60 mb-10 md:mb-12"
         >
           <span>[ marketing studio · est. 2015 ]</span>
-          <span className="hidden sm:block">[ new york · global ]</span>
+          <span className="hidden sm:block">[ houston, tx · global ]</span>
         </motion.div>
 
         <div className="max-w-6xl">
