@@ -8,25 +8,23 @@ const Hero = () => {
 
   return (
     <section className="relative min-h-screen pt-28 pb-16 overflow-hidden paper-texture">
-      <div className="container mx-auto px-6 relative">
-        {/* Top meta row */}
+      <div className="container mx-auto px-5 md:px-6 relative">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 2.5 }}
-          className="flex items-center justify-between text-xs font-mono-display tracking-spaced lowercase text-foreground/60 mb-12"
+          className="flex items-center justify-between text-[10px] md:text-xs font-mono-display tracking-spaced lowercase text-foreground/60 mb-10 md:mb-12"
         >
-          <span>[ marketing studio · est. 2024 ]</span>
+          <span>[ marketing studio · est. 2015 ]</span>
           <span className="hidden sm:block">[ new york · global ]</span>
         </motion.div>
 
-        {/* Main statement */}
         <div className="max-w-6xl">
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 2.6 }}
-            className="text-sm lowercase font-mono-display tracking-spaced text-foreground/70 mb-8"
+            className="text-xs md:text-sm lowercase font-mono-display tracking-spaced text-foreground/70 mb-6 md:mb-8"
           >
             [ we believe ]
           </motion.p>
@@ -53,21 +51,19 @@ const Hero = () => {
           </h1>
         </div>
 
-        {/* Guarantee badge */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 3.1 }}
-          className="mt-12 inline-flex items-center gap-3 bg-primary/10 border border-primary/30 rounded-full px-5 py-2.5"
+          className="mt-10 md:mt-12 inline-flex items-center gap-3 bg-primary/10 border border-primary/30 rounded-full px-4 md:px-5 py-2 md:py-2.5"
         >
           <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-          <span className="font-mono-display text-xs lowercase tracking-spaced text-primary">
-            guarantee results or we work for free
+          <span className="font-mono-display text-[10px] md:text-xs lowercase tracking-spaced text-primary">
+            guaranteed results in 90 days — or we work for free
           </span>
         </motion.div>
 
-        {/* Lower grid */}
-        <div className="grid md:grid-cols-12 gap-8 mt-16 md:mt-24 items-end">
+        <div className="grid md:grid-cols-12 gap-8 mt-14 md:mt-24 items-end">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -75,9 +71,10 @@ const Hero = () => {
             className="md:col-span-5"
           >
             <p className="text-base md:text-lg text-foreground/80 leading-relaxed">
-              <span className="font-display italic text-foreground">[ revenhaus ]</span> is a
-              creative marketing studio for high-ticket brands. we find the quick and
-              effective solution that turns attention into revenue.
+              <span className="font-display italic text-foreground">[ revenhaus ]</span> is a{" "}
+              <strong className="font-bold text-foreground">premium marketing studio for high-ticket brands</strong>.
+              since 2015 we've helped founders, agencies, and operators turn paid attention into measurable revenue
+              through performance media, brand strategy, content, financing, and consulting.
             </p>
           </motion.div>
 
@@ -87,7 +84,7 @@ const Hero = () => {
             transition={{ duration: 0.8, delay: 3.3 }}
             className="md:col-span-4 md:col-start-7"
           >
-            <div className="space-y-1 font-mono-display text-xs lowercase tracking-spaced text-foreground/60">
+            <div className="space-y-1 font-mono-display text-[11px] md:text-xs lowercase tracking-spaced text-foreground/60">
               <div className="flex justify-between border-t border-foreground/20 py-2">
                 <span>illuminate</span>
                 <span>+</span>
@@ -119,12 +116,11 @@ const Hero = () => {
           </motion.div>
         </div>
 
-        {/* Giant brand watermark */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.5, delay: 3.6 }}
-          className="mt-24 md:mt-32 overflow-hidden"
+          className="mt-20 md:mt-32 overflow-hidden"
         >
           <div className="flex items-center justify-between gap-1 lowercase font-display text-[18vw] md:text-[20vw] leading-none text-foreground/90 tracking-tighter">
             {"revenhaus".split("").map((ch, i) => (
