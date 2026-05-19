@@ -133,19 +133,15 @@ const Hero = () => {
           </motion.div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1.5, delay: 3.6 }}
-          className="mt-20 md:mt-32 overflow-hidden"
-        >
-          <div className="flex items-center justify-between gap-1 lowercase font-display text-[18vw] md:text-[20vw] leading-none text-foreground/90 tracking-tighter">
-            {"revenhaus".split("").map((ch, i) => (
-              <span key={i}>{ch}</span>
-            ))}
-          </div>
-        </motion.div>
       </div>
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.5, delay: 3.6 }}
+        className="mt-20 md:mt-32 relative"
+      >
+        <RevenhausMarquee />
     </section>
   );
 };
