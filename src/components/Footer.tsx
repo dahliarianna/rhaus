@@ -41,7 +41,6 @@ const Footer = () => {
                 { label: "about", id: "about" },
                 { label: "services", id: "services" },
                 { label: "cases", id: "case-studies" },
-                { label: "team", id: "team" },
               ].map((l) => (
                 <li key={l.id}>
                   <a
@@ -62,7 +61,7 @@ const Footer = () => {
             <ul className="space-y-3 text-background/80 lowercase">
               <li>hello@revenhaus.com</li>
               <li>+1 (555) 123-4567</li>
-              <li>new york, ny</li>
+              <li>houston, tx</li>
             </ul>
           </div>
 
@@ -109,12 +108,18 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Giant wordmark */}
-        <div className="overflow-hidden border-t border-background/15 pt-10">
-          <div className="font-display text-[22vw] leading-none lowercase tracking-tighter text-background/95 flex items-center justify-between">
-            {"revenhaus".split("").map((c, i) => (
-              <span key={i}>{c}</span>
-            ))}
+        {/* Giant wordmark — scrolling */}
+        <div className="border-t border-background/15 pt-10">
+          <div className="overflow-hidden">
+            <div
+              className="flex whitespace-nowrap animate-[marquee_30s_linear_infinite] font-display text-[22vw] leading-none lowercase tracking-tighter text-background/95"
+              style={{ willChange: "transform" }}
+            >
+              <span className="pr-[0.15em]">revenhaus<span className="text-primary">.</span></span>
+              <span className="pr-[0.15em]">revenhaus<span className="text-primary">.</span></span>
+              <span className="pr-[0.15em]">revenhaus<span className="text-primary">.</span></span>
+              <span className="pr-[0.15em]">revenhaus<span className="text-primary">.</span></span>
+            </div>
           </div>
         </div>
 

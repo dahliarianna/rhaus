@@ -1,4 +1,6 @@
 import { motion } from "framer-motion";
+import FloatingShapes from "./FloatingShapes";
+
 
 const About = () => {
   const stats = [
@@ -10,7 +12,8 @@ const About = () => {
 
   return (
     <section id="about" className="py-24 md:py-40 bg-background relative overflow-hidden">
-      <div className="container mx-auto px-6">
+      <FloatingShapes />
+      <div className="container mx-auto px-6 relative">
         <div className="flex items-center gap-3 mb-12 font-mono-display text-xs lowercase tracking-spaced text-foreground/60">
           <span className="w-2 h-2 rounded-full bg-primary" />
           <span>[ about us ]</span>
@@ -25,9 +28,10 @@ const About = () => {
             className="lg:col-span-7"
           >
             <h2 className="font-display text-[10vw] lg:text-[6vw] leading-[0.95] lowercase text-foreground tracking-tight">
-              a <strong className="font-bold not-italic">decade</strong> of building
+              a <strong className="font-bold not-italic uppercase text-[1.4em] tracking-tighter">decade</strong> of building
               <br />
-              <span className="italic text-primary">personalized</span> growth
+              <span className="italic text-primary">personalized</span>{" "}
+              <strong className="font-bold not-italic uppercase text-[1.3em] tracking-tighter">growth</strong>
               <br />
               for premium brands
             </h2>

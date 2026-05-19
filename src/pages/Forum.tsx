@@ -1,6 +1,7 @@
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, MessageCircle, Eye, TrendingUp } from "lucide-react";
+import { ArrowLeft, MessageCircle, Eye, TrendingUp, Search } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -12,6 +13,7 @@ interface Post {
   excerpt: string;
   replies: number;
   views: string;
+  tags: string[];
   trending?: boolean;
 }
 
@@ -25,6 +27,7 @@ const posts: Post[] = [
       "we tested 1,200 ad variants across 14 high-ticket accounts last quarter. ai-assisted ugc paired with human-edited hooks consistently outperformed static stock by 380%.",
     replies: 47,
     views: "12.4k",
+    tags: ["ai", "ugc", "ctr", "testing"],
     trending: true,
   },
   {
@@ -36,6 +39,7 @@ const posts: Post[] = [
       "meta keeps quietly tightening the dials on advantage+ shopping. campaigns that worked in october are bleeding 30% margin today. here's the new structure.",
     replies: 89,
     views: "28.1k",
+    tags: ["meta", "advantage+", "cpm", "bidding"],
     trending: true,
   },
   {
@@ -47,6 +51,7 @@ const posts: Post[] = [
       "12-step nurtures are dead for $5k+ offers. our data shows direct-to-call flows beating multi-step funnels by 2.4x lifetime value.",
     replies: 62,
     views: "18.7k",
+    tags: ["funnels", "high-ticket", "ltv"],
   },
   {
     slug: "tiktok-shop-luxury",
@@ -57,6 +62,7 @@ const posts: Post[] = [
       "the short answer: not on the platform. the long answer involves a private link strategy that protects brand equity while capturing intent.",
     replies: 34,
     views: "9.2k",
+    tags: ["tiktok", "luxury", "brand"],
   },
   {
     slug: "seo-after-ai-overviews",
@@ -67,6 +73,7 @@ const posts: Post[] = [
       "organic traffic is down 22% across our portfolio. conversions are up 14%. here's why intent is finally winning over volume.",
     replies: 71,
     views: "21.3k",
+    tags: ["seo", "ai", "intent", "organic"],
     trending: true,
   },
   {
@@ -78,6 +85,7 @@ const posts: Post[] = [
       "a guarantee in the hero of a marketing site is supposed to look desperate. ours tripled qualified inbound. here's the math behind the decision.",
     replies: 58,
     views: "16.8k",
+    tags: ["guarantee", "copy", "inbound"],
   },
   {
     slug: "creator-deals-2026",
@@ -88,6 +96,7 @@ const posts: Post[] = [
       "one-off posts are a tax. allow-listed creator content treated as paid creative is now the single highest-roi channel for premium brands.",
     replies: 41,
     views: "11.6k",
+    tags: ["creators", "ugc", "allow-listing"],
   },
   {
     slug: "lead-speed",
@@ -98,12 +107,90 @@ const posts: Post[] = [
       "leads contacted in under 90 seconds close at 4.2x the rate of leads contacted in 5 minutes. yet 78% of high-ticket operators still respond in over an hour.",
     replies: 53,
     views: "14.9k",
+    tags: ["leads", "ops", "speed"],
+  },
+  {
+    slug: "google-pmax-deep-dive",
+    title: "performance max: when it works, when to kill it, and what to feed it",
+    category: "paid media",
+    author: "omar haddad",
+    excerpt:
+      "pmax is a black box that rewards good inputs. we break down the asset structure, audience signals, and exclusions driving 5x roas in roofing and med-spa.",
+    replies: 38,
+    views: "10.1k",
+    tags: ["google", "pmax", "roas"],
+  },
+  {
+    slug: "email-revival",
+    title: "email is having a moment again — here's the new send cadence that's working",
+    category: "growth",
+    author: "mei tanaka",
+    excerpt:
+      "with attribution windows shrinking, owned audiences matter more than ever. this 3-2-1 cadence is driving 32% of revenue for our luxury clients.",
+    replies: 29,
+    views: "8.4k",
+    tags: ["email", "retention", "owned"],
+  },
+  {
+    slug: "brand-vs-perf",
+    title: "the brand vs performance war is over — both sides lost",
+    category: "strategy",
+    author: "diego morales",
+    excerpt:
+      "the winners aren't picking sides. they're building creative systems where every brand asset is also a performance asset.",
+    replies: 64,
+    views: "19.6k",
+    tags: ["brand", "performance", "creative"],
+  },
+  {
+    slug: "landing-page-density",
+    title: "high-density landing pages are out-converting minimalist ones 2:1",
+    category: "creative",
+    author: "amara okafor",
+    excerpt:
+      "the swiss-minimal landing trend hit a wall. dense, info-rich pages with clear price anchoring are winning for considered purchases.",
+    replies: 47,
+    views: "13.2k",
+    tags: ["cro", "landing", "pricing"],
   },
 ];
 
 const categories = ["all", "paid media", "creative", "seo", "strategy", "social", "growth", "operations"];
+const PAGE_SIZE = 5;
 
 const Forum = () => {
+  const [category, setCategory] = useState("all");
+  const [query, setQuery] = useState("");
+  const [activeTag, setActiveTag] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
+
+  const allTags = useMemo(() => {
+    const set = new Set<string>();
+    posts.forEach((p) => p.tags.forEach((t) => set.add(t)));
+    return Array.from(set).sort();
+  }, []);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return posts.filter((p) => {
+      if (category !== "all" && p.category !== category) return false;
+      if (activeTag && !p.tags.includes(activeTag)) return false;
+      if (!q) return true;
+      return (
+        p.title.toLowerCase().includes(q) ||
+        p.excerpt.toLowerCase().includes(q) ||
+        p.author.toLowerCase().includes(q) ||
+        p.tags.some((t) => t.includes(q))
+      );
+    });
+  }, [category, query, activeTag]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const visible = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+
+  const resetPage = () => setPage(1);
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
@@ -130,25 +217,85 @@ const Forum = () => {
             the <em className="italic text-primary">forum</em>
           </motion.h1>
 
-          <p className="text-base md:text-lg text-foreground/70 max-w-2xl mb-12">
+          <p className="text-base md:text-lg text-foreground/70 max-w-2xl mb-10">
             field notes from the revenhaus team on{" "}
             <strong className="font-bold text-foreground">paid media, creative, seo, and growth strategy</strong> —
             updated weekly with what's actually working for high-ticket brands.
           </p>
 
-          <div className="flex flex-wrap gap-2 mb-10">
+          {/* Search */}
+          <div className="relative max-w-xl mb-8">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-foreground/40" />
+            <input
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                resetPage();
+              }}
+              placeholder="search posts, authors, tags..."
+              className="w-full bg-transparent border border-foreground/15 rounded-full pl-11 pr-5 py-3 text-sm lowercase placeholder:text-foreground/40 focus:outline-none focus:border-primary transition-colors"
+            />
+          </div>
+
+          {/* Categories */}
+          <div className="flex flex-wrap gap-2 mb-5">
             {categories.map((c) => (
               <button
                 key={c}
-                className="font-mono-display text-[11px] md:text-xs lowercase tracking-spaced px-3 py-1.5 md:px-4 md:py-2 rounded-full border border-foreground/15 hover:border-primary hover:text-primary transition-colors"
+                onClick={() => {
+                  setCategory(c);
+                  resetPage();
+                }}
+                className={`font-mono-display text-[11px] md:text-xs lowercase tracking-spaced px-3 py-1.5 md:px-4 md:py-2 rounded-full border transition-colors ${
+                  category === c
+                    ? "bg-foreground text-background border-foreground"
+                    : "border-foreground/15 hover:border-primary hover:text-primary"
+                }`}
               >
                 {c}
               </button>
             ))}
           </div>
 
+          {/* Tags */}
+          <div className="flex flex-wrap gap-2 mb-10">
+            <span className="font-mono-display text-[10px] md:text-[11px] lowercase tracking-spaced text-foreground/50 self-center mr-1">
+              [ tags ]
+            </span>
+            {allTags.map((t) => (
+              <button
+                key={t}
+                onClick={() => {
+                  setActiveTag(activeTag === t ? null : t);
+                  resetPage();
+                }}
+                className={`font-mono-display text-[10px] md:text-[11px] lowercase tracking-spaced px-2.5 py-1 rounded-md border transition-colors ${
+                  activeTag === t
+                    ? "bg-primary text-primary-foreground border-primary"
+                    : "border-foreground/15 text-foreground/70 hover:border-foreground/50"
+                }`}
+              >
+                #{t}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center justify-between mb-6 font-mono-display text-[10px] md:text-xs lowercase tracking-spaced text-foreground/60">
+            <span>
+              [ {filtered.length} post{filtered.length === 1 ? "" : "s"} ]
+            </span>
+            <span>
+              [ page {currentPage} of {totalPages} ]
+            </span>
+          </div>
+
           <div className="space-y-3">
-            {posts.map((p, i) => (
+            {visible.length === 0 && (
+              <div className="border border-dashed border-foreground/20 rounded-2xl p-10 text-center text-foreground/60 lowercase">
+                no posts match those filters.
+              </div>
+            )}
+            {visible.map((p, i) => (
               <motion.article
                 key={p.slug}
                 initial={{ opacity: 0, y: 20 }}
@@ -173,6 +320,21 @@ const Forum = () => {
                   {p.title}
                 </h2>
                 <p className="text-sm md:text-base text-foreground/70 leading-relaxed mb-4">{p.excerpt}</p>
+                <div className="flex flex-wrap items-center gap-2 mb-4">
+                  {p.tags.map((t) => (
+                    <button
+                      key={t}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setActiveTag(activeTag === t ? null : t);
+                        resetPage();
+                      }}
+                      className="font-mono-display text-[10px] lowercase tracking-spaced text-foreground/60 hover:text-primary"
+                    >
+                      #{t}
+                    </button>
+                  ))}
+                </div>
                 <div className="flex items-center gap-5 font-mono-display text-[10px] md:text-xs lowercase tracking-spaced text-foreground/50">
                   <span className="inline-flex items-center gap-1.5">
                     <MessageCircle className="w-3 h-3" /> {p.replies} replies
@@ -184,6 +346,42 @@ const Forum = () => {
               </motion.article>
             ))}
           </div>
+
+          {/* Pagination */}
+          {totalPages > 1 && (
+            <div className="mt-10 flex items-center justify-center gap-2 flex-wrap">
+              <button
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                disabled={currentPage === 1}
+                className="font-mono-display text-[11px] lowercase tracking-spaced px-4 py-2 rounded-full border border-foreground/15 disabled:opacity-40 hover:border-primary hover:text-primary transition-colors"
+              >
+                prev
+              </button>
+              {Array.from({ length: totalPages }).map((_, i) => {
+                const n = i + 1;
+                return (
+                  <button
+                    key={n}
+                    onClick={() => setPage(n)}
+                    className={`font-mono-display text-[11px] lowercase tracking-spaced w-9 h-9 rounded-full border transition-colors ${
+                      n === currentPage
+                        ? "bg-foreground text-background border-foreground"
+                        : "border-foreground/15 hover:border-primary hover:text-primary"
+                    }`}
+                  >
+                    {n}
+                  </button>
+                );
+              })}
+              <button
+                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                disabled={currentPage === totalPages}
+                className="font-mono-display text-[11px] lowercase tracking-spaced px-4 py-2 rounded-full border border-foreground/15 disabled:opacity-40 hover:border-primary hover:text-primary transition-colors"
+              >
+                next
+              </button>
+            </div>
+          )}
 
           <div className="mt-16 border border-foreground/15 rounded-2xl p-8 md:p-12 text-center">
             <p className="font-mono-display text-[10px] md:text-xs lowercase tracking-spaced text-foreground/60 mb-3">
