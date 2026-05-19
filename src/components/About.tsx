@@ -25,11 +25,11 @@ const About = () => {
             className="lg:col-span-7"
           >
             <h2 className="font-display text-[10vw] lg:text-[6vw] leading-[0.95] lowercase text-foreground tracking-tight">
-              we offer
+              a <strong className="font-bold not-italic">decade</strong> of building
               <br />
-              <span className="italic text-primary">only personalized</span>
+              <span className="italic text-primary">personalized</span> growth
               <br />
-              approaches
+              for premium brands
             </h2>
           </motion.div>
 
@@ -41,12 +41,14 @@ const About = () => {
             className="lg:col-span-5 lg:pt-12 space-y-8"
           >
             <p className="text-lg text-foreground/80 leading-relaxed">
-              numbers speak for themselves. we partner with founders, agencies, and
-              high-ticket brands ready to grow with intent — never with templates.
+              <strong className="font-bold text-foreground">established in 2015</strong>, revenhaus partners with
+              founders, agencies, and high-ticket operators ready to scale with intent. our team has placed over
+              $80m in paid media across home services, medical aesthetics, luxury auto, hospitality, and
+              professional services.
             </p>
             <p className="text-base text-foreground/60 leading-relaxed">
-              every engagement is custom-built around your audience, your offer, and
-              your math. no recycled playbooks. no fluff.
+              every engagement is custom-built around your audience, your offer, and your math.
+              no recycled playbooks. no templates. no fluff.
             </p>
           </motion.div>
         </div>

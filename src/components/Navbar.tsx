@@ -1,13 +1,19 @@
 import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const navigate = useNavigate();
 
   const scrollToSection = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    if (window.location.pathname !== "/") {
+      navigate("/#" + id);
+    } else {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    }
     setIsOpen(false);
   };
 
@@ -46,6 +52,12 @@ const Navbar = () => {
               {item.label}
             </button>
           ))}
+          <Link
+            to="/forum"
+            className="text-sm lowercase text-foreground/70 hover:text-foreground transition-colors font-mono-display tracking-spaced"
+          >
+            forum
+          </Link>
         </div>
 
         <div className="flex items-center gap-3">
