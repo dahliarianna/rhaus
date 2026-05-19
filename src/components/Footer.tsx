@@ -108,12 +108,18 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Giant wordmark */}
-        <div className="overflow-hidden border-t border-background/15 pt-10">
-          <div className="font-display text-[22vw] leading-none lowercase tracking-tighter text-background/95 flex items-center justify-between">
-            {"revenhaus".split("").map((c, i) => (
-              <span key={i}>{c}</span>
-            ))}
+        {/* Giant wordmark — scrolling */}
+        <div className="border-t border-background/15 pt-10">
+          <div className="overflow-hidden">
+            <div
+              className="flex whitespace-nowrap animate-[marquee_30s_linear_infinite] font-display text-[22vw] leading-none lowercase tracking-tighter text-background/95"
+              style={{ willChange: "transform" }}
+            >
+              <span className="pr-[0.15em]">revenhaus<span className="text-primary">.</span></span>
+              <span className="pr-[0.15em]">revenhaus<span className="text-primary">.</span></span>
+              <span className="pr-[0.15em]">revenhaus<span className="text-primary">.</span></span>
+              <span className="pr-[0.15em]">revenhaus<span className="text-primary">.</span></span>
+            </div>
           </div>
         </div>
 

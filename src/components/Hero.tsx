@@ -142,6 +142,7 @@ const Hero = () => {
         className="mt-20 md:mt-32 relative"
       >
         <RevenhausMarquee />
+      </motion.div>
     </section>
   );
 };
