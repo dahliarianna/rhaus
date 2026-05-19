@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import FloatingShapes from "./FloatingShapes";
+
 import RevenhausMarquee from "./RevenhausMarquee";
 
 const Hero = () => {
@@ -10,7 +10,7 @@ const Hero = () => {
 
   return (
     <section className="relative min-h-screen pt-28 pb-16 overflow-hidden paper-texture">
-      <FloatingShapes />
+      
       <div className="container mx-auto px-5 md:px-6 relative">
         <motion.div
           initial={{ opacity: 0 }}

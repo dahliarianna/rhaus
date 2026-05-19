@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import FloatingShapes from "./FloatingShapes";
+
 
 
 const About = () => {
@@ -12,7 +12,7 @@ const About = () => {
 
   return (
     <section id="about" className="py-24 md:py-40 bg-background relative overflow-hidden">
-      <FloatingShapes />
+      
       <div className="container mx-auto px-6 relative">
         <div className="flex items-center gap-3 mb-12 font-mono-display text-xs lowercase tracking-spaced text-foreground/60">
           <span className="w-2 h-2 rounded-full bg-primary" />
