@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import FloatingShapes from "./FloatingShapes";
+import RevenhausMarquee from "./RevenhausMarquee";
 
 const Hero = () => {
   const scrollToContact = () => {
@@ -8,6 +10,7 @@ const Hero = () => {
 
   return (
     <section className="relative min-h-screen pt-28 pb-16 overflow-hidden paper-texture">
+      <FloatingShapes />
       <div className="container mx-auto px-5 md:px-6 relative">
         <motion.div
           initial={{ opacity: 0 }}
@@ -30,7 +33,12 @@ const Hero = () => {
           </motion.p>
 
           <h1 className="font-display text-[14vw] sm:text-[10vw] lg:text-[8vw] leading-[0.95] tracking-tight text-foreground lowercase">
-            {["there's no", "bad business,", "there's bad", "marketing."].map((line, i) => (
+            {[
+              { text: "there's no", emphasis: null },
+              { text: "bad business,", emphasis: "BUSINESS" },
+              { text: "there's bad", emphasis: "BAD" },
+              { text: "marketing.", emphasis: "MARKETING" },
+            ].map((line, i) => (
               <span key={i} className="block overflow-hidden">
                 <motion.span
                   initial={{ y: "100%" }}
@@ -38,12 +46,21 @@ const Hero = () => {
                   transition={{ duration: 0.9, delay: 2.4 + i * 0.12, ease: [0.16, 1, 0.3, 1] }}
                   className="inline-block"
                 >
-                  {i === 2 ? (
+                  {line.emphasis === "BAD" ? (
                     <>
-                      there's <em className="italic text-primary">bad</em>
+                      there's{" "}
+                      <em className="italic text-primary not-italic font-bold uppercase text-[1.35em] tracking-tighter">
+                        bad
+                      </em>
+                    </>
+                  ) : line.emphasis === "MARKETING" ? (
+                    <span className="font-bold uppercase tracking-tighter text-[1.15em]">marketing.</span>
+                  ) : line.emphasis === "BUSINESS" ? (
+                    <>
+                      bad <span className="font-bold uppercase tracking-tighter text-[1.15em]">business</span>,
                     </>
                   ) : (
-                    line
+                    line.text
                   )}
                 </motion.span>
               </span>
