@@ -1,72 +1,200 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Linkedin, Instagram, Twitter, ArrowUpRight } from "lucide-react";
 
 const Footer = () => {
   const year = new Date().getFullYear();
   const [showTerms, setShowTerms] = useState(false);
 
+  const scrollTo = (id: string) => {
+    if (window.location.pathname === "/") {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      window.location.href = `/#${id}`;
+    }
+  };
+
+  const whoWeServe = [
+    "Consumer Goods",
+    "Entertainment",
+    "Financial Services",
+    "Healthcare",
+    "Legal",
+    "Nonprofit",
+    "SaaS & Startups",
+    "Luxury Beauty",
+    "Home Services",
+    "Medical Aesthetics",
+    "Premium Dental",
+    "Exotic Auto",
+    "Hospitality",
+    "Real Estate",
+  ];
+
+  const services = [
+    { label: "Media Ads", id: "services" },
+    { label: "Social Media", id: "services" },
+    { label: "SEO & Content", id: "services" },
+    { label: "Web Design", id: "services" },
+    { label: "Brand Strategy", id: "services" },
+    { label: "Video & Production", id: "services" },
+    { label: "Growth Analytics", id: "services" },
+    { label: "Marketing Ops", id: "services" },
+    { label: "Consulting", id: "services" },
+    { label: "Financing", id: "services" },
+    { label: "PR & Influence", id: "services" },
+    { label: "Full Service", id: "services" },
+  ];
+
+  const company = [
+    { label: "About Us", id: "about" },
+    { label: "Services", id: "services" },
+    { label: "Results", id: "case-studies" },
+    { label: "Contact", id: "contact" },
+    { label: "Careers", href: "#contact" },
+  ];
+
+  const resources = [
+    { label: "Insights", href: "/forum" },
+    { label: "Case Studies", id: "case-studies" },
+    { label: "FAQ", id: "faq" },
+    { label: "Process", id: "process" },
+    { label: "Testimonials", id: "testimonials" },
+  ];
+
   return (
     <footer className="bg-foreground text-background pt-20 pb-10">
       <div className="container mx-auto px-6">
-        <div className="grid lg:grid-cols-12 gap-10 mb-16">
-          <div className="lg:col-span-6">
-            <div className="flex items-center gap-2 mb-8">
-              <span className="w-3 h-3 rounded-full bg-primary" />
-              <span className="font-display text-3xl lowercase">revenhaus</span>
-            </div>
-            <h3 className="font-display text-5xl md:text-7xl lowercase leading-[0.95] mb-8">
-              ready to <em className="italic text-primary">illuminate</em>
-              <br />
-              your brand?
-            </h3>
-            <a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-              }}
-              className="group inline-flex items-center gap-3 bg-primary text-primary-foreground px-7 py-4 rounded-full lowercase text-sm hover:bg-background hover:text-foreground transition-colors"
-            >
-              get started
-              <ArrowUpRight className="w-4 h-4 group-hover:rotate-45 transition-transform" />
-            </a>
+        {/* CTA header */}
+        <div className="mb-16">
+          <div className="flex items-center gap-2 mb-8">
+            <span className="w-3 h-3 rounded-full bg-primary" />
+            <span className="font-display text-3xl lowercase">revenhaus</span>
           </div>
+          <h3 className="font-display text-5xl md:text-7xl lowercase leading-[0.95] mb-8">
+            ready to <em className="italic text-primary">illuminate</em>
+            <br />
+            your brand?
+          </h3>
+          <a
+            href="/#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollTo("contact");
+            }}
+            className="group inline-flex items-center gap-3 bg-primary text-primary-foreground px-7 py-4 rounded-full lowercase text-sm hover:bg-background hover:text-foreground transition-colors"
+          >
+            get started
+            <ArrowUpRight className="w-4 h-4 group-hover:rotate-45 transition-transform" />
+          </a>
+        </div>
 
-          <div className="lg:col-span-2">
+        {/* Multi-column link grid */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-10 mb-20">
+          {/* Who We Serve */}
+          <div className="col-span-2 md:col-span-3 lg:col-span-2">
             <h4 className="font-mono-display text-xs lowercase tracking-spaced text-background/60 mb-5">
-              [ navigate ]
+              [ who we serve ]
             </h4>
-            <ul className="space-y-3">
-              {[
-                { label: "about", id: "about" },
-                { label: "services", id: "services" },
-                { label: "cases", id: "case-studies" },
-              ].map((l) => (
-                <li key={l.id}>
-                  <a
-                    href={`#${l.id}`}
-                    className="lowercase text-background/80 hover:text-primary transition-colors"
-                  >
-                    {l.label}
-                  </a>
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5">
+              {whoWeServe.map((item) => (
+                <li key={item} className="lowercase text-background/80 text-sm">
+                  {item}
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="lg:col-span-2">
+          {/* Services */}
+          <div>
+            <h4 className="font-mono-display text-xs lowercase tracking-spaced text-background/60 mb-5">
+              [ services ]
+            </h4>
+            <ul className="space-y-2.5">
+              {services.map((s) => (
+                <li key={s.label}>
+                  <button
+                    onClick={() => scrollTo(s.id)}
+                    className="lowercase text-background/80 hover:text-primary transition-colors text-sm"
+                  >
+                    {s.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Company */}
+          <div>
+            <h4 className="font-mono-display text-xs lowercase tracking-spaced text-background/60 mb-5">
+              [ company ]
+            </h4>
+            <ul className="space-y-2.5">
+              {company.map((c) => (
+                <li key={c.label}>
+                  {c.id ? (
+                    <button
+                      onClick={() => scrollTo(c.id)}
+                      className="lowercase text-background/80 hover:text-primary transition-colors text-sm"
+                    >
+                      {c.label}
+                    </button>
+                  ) : (
+                    <a
+                      href={c.href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        scrollTo("contact");
+                      }}
+                      className="lowercase text-background/80 hover:text-primary transition-colors text-sm"
+                    >
+                      {c.label}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Resources */}
+          <div>
+            <h4 className="font-mono-display text-xs lowercase tracking-spaced text-background/60 mb-5">
+              [ resources ]
+            </h4>
+            <ul className="space-y-2.5">
+              {resources.map((r) => (
+                <li key={r.label}>
+                  {r.href ? (
+                    <Link
+                      to={r.href}
+                      className="lowercase text-background/80 hover:text-primary transition-colors text-sm"
+                    >
+                      {r.label}
+                    </Link>
+                  ) : (
+                    <button
+                      onClick={() => scrollTo(r.id!)}
+                      className="lowercase text-background/80 hover:text-primary transition-colors text-sm"
+                    >
+                      {r.label}
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div>
             <h4 className="font-mono-display text-xs lowercase tracking-spaced text-background/60 mb-5">
               [ contact ]
             </h4>
-            <ul className="space-y-3 text-background/80 lowercase">
+            <ul className="space-y-2.5 text-background/80 lowercase text-sm mb-6">
               <li>hello@revenhaus.com</li>
               <li>+1 (555) 123-4567</li>
               <li>houston, tx</li>
             </ul>
-          </div>
-
-          <div className="lg:col-span-2">
-            <h4 className="font-mono-display text-xs lowercase tracking-spaced text-background/60 mb-5">
+            <h4 className="font-mono-display text-xs lowercase tracking-spaced text-background/60 mb-3">
               [ follow ]
             </h4>
             <div className="flex gap-3">
