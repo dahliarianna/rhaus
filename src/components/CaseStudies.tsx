@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { caseStudies } from "@/data/caseStudies";
+import strategyFlatlay from "@/assets/strategy-flatlay.jpg";
 
 const filterDefs = [
   { code: "All", label: "all" },
@@ -39,10 +40,30 @@ const CaseStudies = () => {
         >
           selected <em className="italic text-primary">work</em>
         </motion.h2>
-        <p className="text-base md:text-lg text-foreground/70 max-w-2xl mb-10 md:mb-16">
-          <strong className="font-bold text-foreground">high-ticket operators</strong> — nail spas, roofers, cake ateliers,
-          med spas, dental groups, real estate teams, luxury auto. tap any row to read the full story.
-        </p>
+        <div className="grid md:grid-cols-12 gap-8 md:gap-10 mb-10 md:mb-16 items-end">
+          <p className="md:col-span-6 text-base md:text-lg text-foreground/70 max-w-2xl">
+            <strong className="font-bold text-foreground">high-ticket operators</strong> — nail spas, roofers, cake ateliers,
+            med spas, dental groups, real estate teams, luxury auto. tap any row to read the full story.
+          </p>
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="md:col-span-6 relative aspect-[16/10] overflow-hidden rounded-2xl border border-foreground/10"
+          >
+            <img
+              src={strategyFlatlay}
+              alt="campaign performance analytics and strategy decks"
+              loading="lazy"
+              width={1600}
+              height={1200}
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+            <div className="absolute bottom-4 left-4 font-mono-display text-[10px] lowercase tracking-spaced text-white bg-black/50 backdrop-blur px-3 py-1.5 rounded-full">
+              [ data → decisions → revenue ]
+            </div>
+          </motion.div>
+        </div>
 
         <div className="flex flex-wrap gap-2 md:gap-3 mb-10">
           {filters.map((f) => {
