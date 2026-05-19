@@ -1,4 +1,8 @@
 import { motion } from "framer-motion";
+import studioWorkspace from "@/assets/studio-workspace.jpg";
+import houstonSkyline from "@/assets/houston-skyline.jpg";
+
+
 
 
 
@@ -54,6 +58,48 @@ const About = () => {
               every engagement is custom-built around your audience, your offer, and your math.
               no recycled playbooks. no templates. no fluff.
             </p>
+          </motion.div>
+        </div>
+
+        {/* Editorial image pair */}
+        <div className="grid md:grid-cols-12 gap-4 md:gap-6 mt-16 md:mt-24">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="md:col-span-7 relative aspect-[4/3] overflow-hidden rounded-2xl border border-foreground/10"
+          >
+            <img
+              src={studioWorkspace}
+              alt="revenhaus marketing studio team working in houston"
+              loading="lazy"
+              width={1280}
+              height={1600}
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+            <div className="absolute bottom-4 left-4 md:bottom-6 md:left-6 font-mono-display text-[10px] md:text-xs lowercase tracking-spaced text-white bg-black/50 backdrop-blur px-3 py-1.5 rounded-full">
+              [ inside the studio · houston, tx ]
+            </div>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.15 }}
+            className="md:col-span-5 relative aspect-[4/3] overflow-hidden rounded-2xl border border-foreground/10"
+          >
+            <img
+              src={houstonSkyline}
+              alt="houston skyline at dusk"
+              loading="lazy"
+              width={1600}
+              height={1000}
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+            <div className="absolute bottom-4 left-4 md:bottom-6 md:left-6 font-mono-display text-[10px] md:text-xs lowercase tracking-spaced text-white bg-black/50 backdrop-blur px-3 py-1.5 rounded-full">
+              [ home base ]
+            </div>
           </motion.div>
         </div>
 

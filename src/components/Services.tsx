@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import paperTexture from "@/assets/paper-texture.jpg";
+import campaignShoot from "@/assets/campaign-shoot.jpg";
 
 const services = [
   { code: "GD", name: "graphic design", count: 42, desc: "identity systems, art direction, print." },
@@ -42,10 +43,30 @@ const Services = () => {
         >
           what we do<span className="text-primary">.</span>
         </motion.h2>
-        <p className="text-base md:text-lg text-foreground/70 max-w-2xl mb-12 md:mb-20">
-          a full-service growth partner — from brand and creative to media, ops,
-          consulting, and even financing your next scale-up.
-        </p>
+        <div className="grid md:grid-cols-12 gap-8 md:gap-10 mb-12 md:mb-20 items-end">
+          <p className="md:col-span-7 text-base md:text-lg text-foreground/70 max-w-2xl">
+            a full-service growth partner — from brand and creative to media, ops,
+            consulting, and even financing your next scale-up.
+          </p>
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="md:col-span-5 relative aspect-[4/5] md:aspect-[3/4] overflow-hidden rounded-2xl border border-foreground/10"
+          >
+            <img
+              src={campaignShoot}
+              alt="revenhaus creative campaign production"
+              loading="lazy"
+              width={1280}
+              height={1600}
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+            <div className="absolute bottom-4 left-4 font-mono-display text-[10px] lowercase tracking-spaced text-white bg-black/50 backdrop-blur px-3 py-1.5 rounded-full">
+              [ creative · production · media ]
+            </div>
+          </motion.div>
+        </div>
 
         <div className="border-t border-foreground/15">
           {services.map((s, i) => (
