@@ -20,16 +20,16 @@ export const caseStudies: CaseStudy[] = [
     category: ["SMM", "MA", "WD"],
     metric: "+520% bookings",
     challenge:
-      "a 3-location luxury nail studio was dependent on walk-ins, with a website that converted under 1% of visitors and no organized social presence.",
+      "A 3-location luxury nail studio was dependent on walk-ins, with a website that converted under 1% of visitors and no organized social presence.",
     approach: [
-      "rebuilt the booking flow into a single-step funnel with deposit capture",
-      "launched a meta + tiktok creative engine producing 12 ugc cuts per week",
-      "ran retargeting around lifestyle moments — weddings, birthdays, brunch",
+      "Rebuilt the booking flow into a single-step funnel with deposit capture",
+      "Launched a meta + tiktok creative engine producing 12 ugc cuts per week",
+      "Ran retargeting around lifestyle moments — weddings, birthdays, brunch",
     ],
     outcome:
-      "in 90 days, online bookings grew 520%, average ticket increased 38%, and the brand opened a 4th location funded entirely by ad-driven revenue.",
+      "In 90 days, online bookings grew 520%, average ticket increased 38%, and the brand opened a 4th location funded entirely by ad-driven revenue.",
     testimonial: {
-      quote: "we went from praying for walk-ins to a 3-week waitlist.",
+      quote: "We went from praying for walk-ins to a 3-week waitlist.",
       author: "owner, lumière",
     },
   },
@@ -41,16 +41,16 @@ export const caseStudies: CaseStudy[] = [
     category: ["MA", "MO", "SEO"],
     metric: "$8.4M pipeline",
     challenge:
-      "a regional roofing operator was paying $480 per lead through home-services aggregators with poor close rates.",
+      "A regional roofing operator was paying $480 per lead through home-services aggregators with poor close rates.",
     approach: [
-      "built a direct-response google + meta system with storm-event triggers",
-      "installed a crm + speed-to-lead automation hitting leads in under 90 seconds",
-      "launched a city-page seo strategy targeting 24 high-intent service queries",
+      "Built a direct-response google + meta system with storm-event triggers",
+      "Installed a crm + speed-to-lead automation hitting leads in under 90 seconds",
+      "Launched a city-page seo strategy targeting 24 high-intent service queries",
     ],
     outcome:
-      "lead cost dropped to $74, close rate doubled to 31%, and $8.4M in pipeline closed inside the first 12 months.",
+      "Lead cost dropped to $74, close rate doubled to 31%, and $8.4M in pipeline closed inside the first 12 months.",
     testimonial: {
-      quote: "they rebuilt our entire growth engine. we stopped buying leads.",
+      quote: "They rebuilt our entire growth engine. We stopped buying leads.",
       author: "ceo, ironclad",
     },
   },
@@ -62,16 +62,16 @@ export const caseStudies: CaseStudy[] = [
     category: ["GD", "WD", "SMM"],
     metric: "+340% orders",
     challenge:
-      "a couture cake designer had press features but no system to convert attention into $1,800+ orders.",
+      "A couture cake designer had press features but no system to convert attention into $1,800+ orders.",
     approach: [
-      "repositioned the brand from 'bakery' to 'edible couture' with a new identity",
-      "shipped a portfolio-led site with a curated inquiry form, not a cart",
-      "produced cinematic reels around weddings and editorial collaborations",
+      "Repositioned the brand from 'bakery' to 'edible couture' with a new identity",
+      "Shipped a portfolio-led site with a curated inquiry form, not a cart",
+      "Produced cinematic reels around weddings and editorial collaborations",
     ],
     outcome:
-      "monthly orders grew 340%, average order value climbed from $620 to $1,940, and the studio was booked out 5 months ahead.",
+      "Monthly orders grew 340%, average order value climbed from $620 to $1,940, and the studio was booked out 5 months ahead.",
     testimonial: {
-      quote: "they understood that selling luxury is about restraint, not noise.",
+      quote: "They understood that selling luxury is about restraint, not noise.",
       author: "founder, maison gâteau",
     },
   },
@@ -83,16 +83,16 @@ export const caseStudies: CaseStudy[] = [
     category: ["MA", "WD"],
     metric: "6.2x roas",
     challenge:
-      "a med spa group was spending $40k/mo on meta with a 1.4x roas and inconsistent show rates.",
+      "A med spa group was spending $40k/mo on meta with a 1.4x roas and inconsistent show rates.",
     approach: [
-      "rewrote the offer around a single hero treatment with a clear price anchor",
-      "built a 3-step booking funnel with deposit + automated reminders",
-      "isolated winning creative through a weekly iteration cadence",
+      "Rewrote the offer around a single hero treatment with a clear price anchor",
+      "Built a 3-step booking funnel with deposit + automated reminders",
+      "Isolated winning creative through a weekly iteration cadence",
     ],
     outcome:
-      "roas climbed to 6.2x within 75 days, no-show rate fell from 22% to 6%, and the group expanded into a second market.",
+      "Roas climbed to 6.2x within 75 days, no-show rate fell from 22% to 6%, and the group expanded into a second market.",
     testimonial: {
-      quote: "the spend tripled, but profit per appointment quadrupled.",
+      quote: "The spend tripled, but profit per appointment quadrupled.",
       author: "director of growth, elite",
     },
   },
@@ -104,16 +104,16 @@ export const caseStudies: CaseStudy[] = [
     category: ["GD", "MA"],
     metric: "+280% new patients",
     challenge:
-      "a high-end cosmetic dental practice felt like every other dentist online — generic, clinical, forgettable.",
+      "A high-end cosmetic dental practice felt like every other dentist online — generic, clinical, forgettable.",
     approach: [
-      "developed a black-and-gold visual system that read more hotel than clinic",
-      "ran a hyper-targeted local ad strategy with treatment-specific creative",
-      "rebuilt the consult booking experience around concierge expectations",
+      "Developed a black-and-gold visual system that read more hotel than clinic",
+      "Ran a hyper-targeted local ad strategy with treatment-specific creative",
+      "Rebuilt the consult booking experience around concierge expectations",
     ],
     outcome:
-      "new patient volume grew 280%, average treatment plan rose 41%, and the practice now operates with a 6-week consult waitlist.",
+      "New patient volume grew 280%, average treatment plan rose 41%, and the practice now operates with a 6-week consult waitlist.",
     testimonial: {
-      quote: "patients walk in already sold. that's a different kind of agency.",
+      quote: "Patients walk in already sold. That's a different kind of agency.",
       author: "lead dentist, noir",
     },
   },
@@ -125,16 +125,16 @@ export const caseStudies: CaseStudy[] = [
     category: ["VP", "MA"],
     metric: "$12M in sales",
     challenge:
-      "an independent exotic dealership relied on referrals and walk-ins from a small affluent pool.",
+      "An independent exotic dealership relied on referrals and walk-ins from a small affluent pool.",
     approach: [
-      "produced cinematic vehicle films treated as standalone short content",
-      "built a private-buyer waitlist with sms-first nurture",
-      "ran allow-listed creator content with collectors and motorsport accounts",
+      "Produced cinematic vehicle films treated as standalone short content",
+      "Built a private-buyer waitlist with sms-first nurture",
+      "Ran allow-listed creator content with collectors and motorsport accounts",
     ],
     outcome:
       "$12M in attributed sales over 9 months, with 38% of buyers coming from outside the dealer's home state.",
     testimonial: {
-      quote: "they treated our inventory like art. buyers responded.",
+      quote: "They treated our inventory like art. Buyers responded.",
       author: "owner, atlas",
     },
   },

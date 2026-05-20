@@ -18,7 +18,7 @@ const Hero = () => {
           transition={{ duration: 0.8, delay: 2.5 }}
           className="flex items-center justify-between text-[10px] md:text-xs font-mono-display tracking-spaced lowercase text-foreground/60 mb-10 md:mb-12"
         >
-          <span>[ marketing studio · est. 2015 ]</span>
+          <span>[ marketing studio · est. 2020 ]</span>
           <span className="hidden sm:block">[ houston, tx · global ]</span>
         </motion.div>
 
@@ -76,7 +76,7 @@ const Hero = () => {
         >
           <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
           <span className="font-mono-display text-[10px] md:text-xs lowercase tracking-spaced text-primary">
-            guaranteed results in 90 days — or we work for free
+            guaranteed results in — or we work for free
           </span>
         </motion.div>
 
@@ -90,7 +90,7 @@ const Hero = () => {
             <p className="text-base md:text-lg text-foreground/80 leading-relaxed">
               <span className="font-display italic text-foreground">[ revenhaus ]</span> is a{" "}
               <strong className="font-bold text-foreground">premium marketing studio for high-ticket brands</strong>.
-              since 2015 we've helped founders, agencies, and operators turn paid attention into measurable revenue
+              Since 2020 we've helped founders, agencies, and operators turn paid attention into measurable revenue
               through performance media, brand strategy, content, financing, and consulting.
             </p>
           </motion.div>

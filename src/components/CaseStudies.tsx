@@ -42,8 +42,8 @@ const CaseStudies = () => {
         </motion.h2>
         <div className="grid md:grid-cols-12 gap-8 md:gap-10 mb-10 md:mb-16 items-end">
           <p className="md:col-span-6 text-base md:text-lg text-foreground/70 max-w-2xl">
-            <strong className="font-bold text-foreground">high-ticket operators</strong> — nail spas, roofers, cake ateliers,
-            med spas, dental groups, real estate teams, luxury auto. tap any row to read the full story.
+            <strong className="font-bold text-foreground">High-ticket operators</strong> — nail spas, roofers, cake ateliers,
+            med spas, dental groups, real estate teams, luxury auto. Tap any row to read the full story.
           </p>
           <motion.div
             initial={{ opacity: 0, y: 30 }}

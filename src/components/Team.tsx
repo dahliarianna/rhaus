@@ -10,14 +10,14 @@ import t7 from "@/assets/team-7.jpg";
 import t8 from "@/assets/team-8.jpg";
 
 const members = [
-  { name: "dary kadyrova", role: "founder & ceo", img: t1, bio: "12 years scaling dtc & high-ticket service brands. ex-mckinsey." },
-  { name: "amara okafor", role: "head of growth", img: t2, bio: "performance lead who has placed over $80m in paid media." },
-  { name: "diego morales", role: "creative director", img: t3, bio: "art-directed campaigns for hospitality, auto, and fashion houses." },
-  { name: "mei tanaka", role: "head of strategy", img: t4, bio: "positioning specialist for premium offers and category leaders." },
+  { name: "dary kadyrova", role: "founder & ceo", img: t1, bio: "12 years scaling dtc & high-ticket service brands. Ex-McKinsey." },
+  { name: "amara okafor", role: "head of growth", img: t2, bio: "Performance lead who has placed over $80M in paid media." },
+  { name: "diego morales", role: "creative director", img: t3, bio: "Art-directed campaigns for hospitality, auto, and fashion houses." },
+  { name: "mei tanaka", role: "head of strategy", img: t4, bio: "Positioning specialist for premium offers and category leaders." },
   { name: "james bennett", role: "media director", img: t5, bio: "20 years buying media — google, meta, ctv, programmatic." },
-  { name: "priya sharma", role: "client partner", img: t6, bio: "runs day-to-day with our flagship clients. obsessed with retention." },
-  { name: "omar haddad", role: "lead designer", img: t7, bio: "identity, web, and motion. shipped 60+ launches in 5 years." },
-  { name: "sofia laurent", role: "ops & finance", img: t8, bio: "keeps the trains running. former cfo at a 9-figure agency." },
+  { name: "priya sharma", role: "client partner", img: t6, bio: "Runs day-to-day with our flagship clients. Obsessed with retention." },
+  { name: "omar haddad", role: "lead designer", img: t7, bio: "Identity, web, and motion. Shipped 60+ launches in 5 years." },
+  { name: "sofia laurent", role: "ops & finance", img: t8, bio: "Keeps the trains running. Former CFO at a 9-figure agency." },
 ];
 
 const Team = () => {
@@ -38,7 +38,7 @@ const Team = () => {
           meet the <em className="italic text-primary">people</em>
         </motion.h2>
         <p className="text-base md:text-lg text-foreground/70 max-w-2xl mb-12 md:mb-20">
-          a senior team of <strong className="font-bold text-foreground">operators, designers, and media buyers</strong> — each with 8+ years
+          A senior team of <strong className="font-bold text-foreground">operators, designers, and media buyers</strong> — each with 8+ years
           scaling high-ticket brands.
         </p>
 

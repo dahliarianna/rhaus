@@ -21,12 +21,12 @@ interface Card {
 
 const cards: Card[] = [
   { type: "image", title: "cooperative culture", date: "08.07.24", image: teamGroup },
-  { type: "text", title: "we create worldwide", body: "from houston to tokyo — we partner with brands across 14+ countries." },
-  { type: "text", title: "we play the long game", body: "we don't chase trends. we build compounding systems that work in 5 years." },
+  { type: "text", title: "We create worldwide", body: "From houston to tokyo — we partner with brands across 14+ countries." },
+  { type: "text", title: "We play the long game", body: "We don't chase trends. We build compounding systems that work in 5 years." },
   { type: "image", title: "movie day", date: "12.08.24", image: movieDay },
-  { type: "text", title: "we are always near", body: "weekly syncs, shared dashboards, and a slack channel that actually answers." },
+  { type: "text", title: "We are always near", body: "Weekly syncs, shared dashboards, and a slack channel that actually answers." },
   { type: "image", title: "picnic", date: "24.09.24", image: picnic },
-  { type: "text", title: "comprehensive approach", body: "strategy, creative, media, and ops — under one roof, on one timeline." },
+  { type: "text", title: "Comprehensive approach", body: "Strategy, creative, media, and ops — under one roof, on one timeline." },
 ];
 
 const Process = () => {

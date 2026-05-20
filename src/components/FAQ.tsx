@@ -3,11 +3,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Minus } from "lucide-react";
 
 const faqs = [
-  { q: "how do you price engagements?", a: "every engagement is custom. most retainers start at $8k/mo for ongoing work, and projects start at $15k. we'll quote you only after a discovery call." },
-  { q: "what industries do you specialize in?", a: "high-ticket services, luxury brands, financial services, real estate, and premium e-commerce." },
-  { q: "do you guarantee results?", a: "we guarantee process and partnership. results we forecast based on data — and we hit them, but we won't promise numbers no one can." },
-  { q: "how long until i see results?", a: "expect early signal in 30 days, traction in 60–90, and compounding growth from month four." },
-  { q: "do you work internationally?", a: "yes — we have clients across north america, europe, and asia. we're a remote-first studio." },
+  { q: "How do you price engagements?", a: "Most agencies charge more for less. Our Starter package begins at $2,000/month and already includes paid ads + social media management — services many agencies charge separately for. Higher tiers add content, email marketing, AI automations, and CRM systems built to drive real growth. Since every business is different, pricing and scope are best discussed through a consultation tailored to your goals." },
+  { q: "What industries do you specialize in?", a: "We specialize in high-ticket services, luxury brands, financial services, real estate, and premium e-commerce, with a strong focus on startups and scaling businesses." },
+  { q: "Do you guarantee results?", a: "We guarantee process and partnership. Results we forecast based on data — and we hit them, but we won't promise numbers no one can." },
+  { q: "How long until I see results?", a: "Expect early signal in 30 days, traction in 60–90, and compounding growth from month four." },
+  { q: "Do you work internationally?", a: "Yes — we have clients across north america, europe, and asia. We're a remote-first studio." },
 ];
 
 const FAQ = () => {

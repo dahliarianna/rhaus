@@ -45,7 +45,7 @@ const Services = () => {
         </motion.h2>
         <div className="grid md:grid-cols-12 gap-8 md:gap-10 mb-12 md:mb-20 items-end">
           <p className="md:col-span-7 text-base md:text-lg text-foreground/70 max-w-2xl">
-            a full-service growth partner — from brand and creative to media, ops,
+            A full-service growth partner — from brand and creative to media, ops,
             consulting, and even financing your next scale-up.
           </p>
           <motion.div

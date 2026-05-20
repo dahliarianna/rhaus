@@ -255,14 +255,14 @@ const Footer = () => {
         {showTerms && (
           <div className="mb-10 border border-background/15 rounded-xl p-6 md:p-8 text-background/70 text-sm leading-relaxed space-y-4">
             <h4 className="font-display text-xl lowercase text-background mb-4">terms & conditions</h4>
-            <p>by engaging revenhaus for marketing services, the client agrees to the following terms.</p>
-            <p>all fees are outlined in the signed proposal. payment is due according to the schedule provided.</p>
-            <p>the client agrees to provide necessary assets, access, and feedback in a timely manner.</p>
-            <p>revenhaus reserves the right to pause work if payment is more than 14 days overdue.</p>
-            <p>either party may terminate with 30 days written notice.</p>
-            <p className="text-background/40">
+            <p>By engaging Revenhaus for marketing services, the client agrees to the following terms.</p>
+            <p>All fees are outlined in the signed proposal. Payment is due according to the schedule provided.</p>
+            <p>The client agrees to provide necessary assets, access, and feedback in a timely manner.</p>
+            <p>Revenhaus reserves the right to pause work if payment is more than 14 days overdue.</p>
+            <p>Either party may terminate with 30 days written notice.</p>
+            {/* <p className="text-background/40">
               guarantee results in 90 days or we work for free for 1 month.
-            </p>
+            </p> */}
           </div>
         )}
 

@@ -12,7 +12,7 @@ const Contact = () => {
     setSubmitting(true);
     setTimeout(() => {
       setSubmitting(false);
-      toast({ title: "message sent", description: "we'll be in touch within 24 hours." });
+      toast({ title: "Message sent", description: "We'll be in touch within 24 hours." });
       (e.target as HTMLFormElement).reset();
     }, 900);
   };
@@ -62,7 +62,7 @@ const Contact = () => {
               </span>
             </div>
             <p className="text-lg text-foreground/80 leading-relaxed">
-              tell us about your brand. we'll come back within 24 hours with a thought,
+              Tell us about your brand. We'll come back within 24 hours with a thought,
               a question, or a calendar link.
             </p>
 

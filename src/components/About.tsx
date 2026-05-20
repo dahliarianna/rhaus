@@ -8,9 +8,9 @@ import houstonSkyline from "@/assets/houston-skyline.jpg";
 
 const About = () => {
   const stats = [
-    { value: "$300M+", label: "[ client profit ]" },
+    { value: "$100M+", label: "[ client profit ]" },
     { value: "410%", label: "[ avg roas ]" },
-    { value: "750+", label: "[ completed works ]" },
+    { value: "250+", label: "[ completed works ]" },
     { value: "100%", label: "[ results guaranteed ]" },
   ];
 
@@ -49,14 +49,14 @@ const About = () => {
             className="lg:col-span-5 lg:pt-12 space-y-8"
           >
             <p className="text-lg text-foreground/80 leading-relaxed">
-              <strong className="font-bold text-foreground">established in 2015</strong>, revenhaus partners with
-              founders, agencies, and high-ticket operators ready to scale with intent. our team has placed over
-              $80m in paid media across home services, medical aesthetics, luxury auto, hospitality, and
+              <strong className="font-bold text-foreground">Established in 2020</strong>, Revenhaus partners with
+              founders, agencies, and high-ticket operators ready to scale with intent. Our team has placed over
+              $80M in paid media across home services, medical aesthetics, luxury auto, hospitality, and
               professional services.
             </p>
             <p className="text-base text-foreground/60 leading-relaxed">
-              every engagement is custom-built around your audience, your offer, and your math.
-              no recycled playbooks. no templates. no fluff.
+              Every engagement is custom-built around your audience, your offer, and your math.
+              No recycled playbooks. No templates. No fluff.
             </p>
           </motion.div>
         </div>
