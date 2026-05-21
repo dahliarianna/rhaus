@@ -327,6 +327,7 @@ const Forum = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.04 }}
+                onClick={() => window.open(p.sourceUrl, "_blank", "noopener,noreferrer")}
                 className="group border border-foreground/15 rounded-2xl p-5 md:p-7 hover:border-primary transition-colors cursor-pointer"
               >
                 <div className="flex items-center gap-3 mb-3 flex-wrap">
@@ -342,9 +343,17 @@ const Forum = () => {
                     by {p.author}
                   </span>
                 </div>
-                <h2 className="font-display text-xl md:text-3xl lowercase text-foreground leading-tight mb-3 group-hover:text-primary transition-colors">
-                  {p.title}
-                </h2>
+                <a
+                  href={p.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="block"
+                >
+                  <h2 className="font-display text-xl md:text-3xl lowercase text-foreground leading-tight mb-3 group-hover:text-primary transition-colors">
+                    {p.title}
+                  </h2>
+                </a>
                 <p className="text-sm md:text-base text-foreground/70 leading-relaxed mb-4">{p.excerpt}</p>
                 <div className="flex flex-wrap items-center gap-2 mb-4">
                   {p.tags.map((t) => (
@@ -361,13 +370,24 @@ const Forum = () => {
                     </button>
                   ))}
                 </div>
-                <div className="flex items-center gap-5 font-mono-display text-[10px] md:text-xs lowercase tracking-spaced text-foreground/50">
-                  <span className="inline-flex items-center gap-1.5">
-                    <MessageCircle className="w-3 h-3" /> {p.replies} replies
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Eye className="w-3 h-3" /> {p.views} views
-                  </span>
+                <div className="flex items-center justify-between gap-4 flex-wrap">
+                  <div className="flex items-center gap-5 font-mono-display text-[10px] md:text-xs lowercase tracking-spaced text-foreground/50">
+                    <span className="inline-flex items-center gap-1.5">
+                      <MessageCircle className="w-3 h-3" /> {p.replies} replies
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Eye className="w-3 h-3" /> {p.views} views
+                    </span>
+                  </div>
+                  <a
+                    href={p.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex items-center gap-1.5 font-mono-display text-[10px] md:text-xs lowercase tracking-spaced text-primary hover:underline"
+                  >
+                    <ExternalLink className="w-3 h-3" /> {p.sourceLabel}
+                  </a>
                 </div>
               </motion.article>
             ))}
