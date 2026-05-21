@@ -218,8 +218,8 @@ const Footer = () => {
               <div className="font-mono-display text-xs lowercase tracking-spaced text-primary mb-3">
                 [ our promise ]
               </div>
-              <p className="font-display text-3xl md:text-5xl lowercase text-background leading-tight">
-                guarantee results or <em className="italic text-primary">we work for free</em>
+              <p className="font-display text-3xl md:text-5xl text-background leading-tight">
+                Guarantee results or <em className="italic text-primary">we work for free</em>
               </p>
             </div>
             <a

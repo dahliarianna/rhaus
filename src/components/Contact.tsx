@@ -66,8 +66,8 @@ const Contact = () => {
           <div className="lg:col-span-5 space-y-10">
             <div className="inline-flex items-center gap-3 bg-primary/10 border border-primary/30 rounded-full px-5 py-2.5">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              <span className="font-mono-display text-xs lowercase tracking-spaced text-primary">
-                guarantee results or we work for free
+              <span className="font-mono-display text-xs tracking-spaced text-primary">
+                Guarantee results or we work for free
               </span>
             </div>
             <p className="text-lg text-foreground/80 leading-relaxed">

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import studioWorkspace from "@/assets/allhandshorizontal.jpg";
+import fashionBrand from "@/assets/fashionbrand.jpg";
 import roofer from "@/assets/roofer.jpg";
 
 
@@ -62,17 +62,19 @@ const About = () => {
         </div>
 
         {/* Editorial image pair */}
-<div className="grid md:grid-cols-12 gap-4 md:gap-6 mt-16 md:mt-24 items-start">
-  
+
+
+<div className="grid grid-cols-1 md:grid-cols-12 gap-6 mt-16 md:mt-24 items-start">
   {/* LEFT IMAGE */}
   <motion.div
     initial={{ opacity: 0, y: 30 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     transition={{ duration: 0.8 }}
-className="md:col-span-7 relative aspect-[4/2.8] overflow-hidden rounded-2xl border border-foreground/10"  >
+    className="w-full max-w-[520px] mx-auto md:max-w-none md:mx-0 md:col-span-7 relative aspect-[4/2.8] overflow-hidden rounded-2xl border border-foreground/10"
+  >
     <img
-      src={studioWorkspace}
+      src={fashionBrand}
       alt="revenhaus marketing studio team working in houston"
       loading="lazy"
       width={1080}
@@ -81,7 +83,7 @@ className="md:col-span-7 relative aspect-[4/2.8] overflow-hidden rounded-2xl bor
     />
 
     <div className="absolute bottom-4 left-4 md:bottom-6 md:left-6 font-mono-display text-[10px] md:text-xs lowercase tracking-spaced text-white bg-black/50 backdrop-blur px-3 py-1.5 rounded-full">
-      [ all in one ]
+      [ fashion brand ]
     </div>
   </motion.div>
 
@@ -91,12 +93,12 @@ className="md:col-span-7 relative aspect-[4/2.8] overflow-hidden rounded-2xl bor
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     transition={{ duration: 0.8, delay: 0.15 }}
-    className="md:col-span-4 flex flex-col"
+    className="w-full max-w-[520px] mx-auto md:max-w-none md:mx-0 md:col-span-5 flex flex-col"
   >
     <div className="relative aspect-[4/2.8] overflow-hidden rounded-2xl border border-foreground/10">
       <img
         src={roofer}
-        alt="houston skyline at dusk"
+        alt="contractor working on site"
         loading="lazy"
         width={1600}
         height={1000}
@@ -104,15 +106,14 @@ className="md:col-span-7 relative aspect-[4/2.8] overflow-hidden rounded-2xl bor
       />
 
       <div className="absolute bottom-4 left-4 md:bottom-6 md:left-6 font-mono-display text-[10px] md:text-xs lowercase tracking-spaced text-white bg-black/50 backdrop-blur px-3 py-1.5 rounded-full">
-        [ home base ]
+        [ contractors ]
       </div>
     </div>
 
-    <p className="mt-4 text-sm md:text-base text-foreground/70 leading-relaxed text-right italic">
-      You already do enough - let us handle the marketing.
+    <p className="mt-5 text-2xl md:text-4xl font-bold leading-tight tracking-tight text-right text-foreground">
+      You focus on the work. We’ll focus on the growth.
     </p>
   </motion.div>
-
 </div>
 
 

@@ -11,7 +11,7 @@ const faqs = [
 ];
 
 const FAQ = () => {
-  const [open, setOpen] = useState<number | null>(0);
+  const [open, setOpen] = useState<number | null>();
 
   return (
     <section id="faq" className="py-24 md:py-40 bg-background">
