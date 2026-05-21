@@ -14,7 +14,7 @@ const FAQ = () => {
   const [open, setOpen] = useState<number | null>();
 
   return (
-    <section id="faq" className="py-24 md:py-40 bg-background">
+    <section id="faq" className="py-14 md:py-24 bg-background">
       <div className="container mx-auto px-6 max-w-5xl">
         <div className="flex items-center gap-3 mb-8 font-mono-display text-xs lowercase tracking-spaced text-foreground/60">
           <span className="w-2 h-2 rounded-full bg-primary" />
@@ -25,7 +25,7 @@ const FAQ = () => {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="font-display text-[12vw] lg:text-[7vw] leading-[0.95] lowercase text-foreground tracking-tight mb-16"
+          className="font-display text-[12vw] lg:text-[7vw] leading-[0.95] lowercase text-foreground tracking-tight mb-10"
         >
           good <em className="italic text-primary">questions</em>
         </motion.h2>

@@ -25,11 +25,11 @@ const CaseStudies = () => {
   const filtered = active === "All" ? caseStudies : caseStudies.filter((p) => p.category.includes(active));
 
   return (
-    <section id="case-studies" className="py-20 md:py-40 bg-background">
+    <section id="case-studies" className="py-14 md:py-24 bg-background">
       <div className="container mx-auto px-5 md:px-6">
         <div className="flex items-center gap-3 mb-6 md:mb-8 font-mono-display text-[10px] md:text-xs lowercase tracking-spaced text-foreground/60">
           <span className="w-2 h-2 rounded-full bg-primary" />
-          <span>[ selected work ]</span>
+          <span>[ our work ]</span>
         </div>
 
         <motion.h2
@@ -40,7 +40,7 @@ const CaseStudies = () => {
         >
           selected <em className="italic text-primary">work</em>
         </motion.h2>
-        <div className="grid md:grid-cols-12 gap-8 md:gap-10 mb-10 md:mb-16 items-end">
+        <div className="grid md:grid-cols-12 gap-8 md:gap-10 mb-8 md:mb-12 items-end">
           <p className="md:col-span-6 text-base md:text-lg text-foreground/70 max-w-2xl">
             <strong className="font-bold text-foreground">High-ticket operators</strong> — nail spas, roofers, cake ateliers,
             med spas, dental groups, real estate teams, luxury auto. Tap any row to read the full story.
@@ -203,7 +203,7 @@ const CaseStudies = () => {
           </AnimatePresence>
         </div>
 
-        <div className="mt-16 md:mt-20 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="mt-10 md:mt-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <p className="font-display italic text-3xl md:text-5xl lowercase text-foreground">
             found yourself among projects?
           </p>

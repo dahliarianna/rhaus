@@ -9,7 +9,7 @@ const reviews = [
   },
   {
     quote:
-      "Every other agency talked. Revenhaus actually delivered results.”",
+      "Every other agency talked. Revenhaus actually delivered results.",
     name: "mike ng",
     role: "founder",
   },
@@ -23,7 +23,7 @@ const reviews = [
 
 const Testimonials = () => {
   return (
-    <section className="py-24 md:py-40 bg-background border-y border-foreground/10">
+    <section className="py-14 md:py-24 bg-background border-y border-foreground/10">
       <div className="container mx-auto px-6">
         <div className="flex items-center gap-3 mb-8 font-mono-display text-xs tracking-spaced text-foreground/60">
           <span className="w-2 h-2 rounded-full bg-primary" />
@@ -34,7 +34,7 @@ const Testimonials = () => {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="font-display text-[12vw] lg:text-[7vw] leading-[0.95] text-foreground tracking-tight mb-20"
+          className="font-display text-[12vw] lg:text-[7vw] leading-[0.95] text-foreground tracking-tight mb-10"
         >
           what clients <em className="italic text-primary">say</em>
         </motion.h2>

@@ -54,10 +54,10 @@ const Hero = () => {
                       </em>
                     </>
                   ) : line.emphasis === "MARKETING" ? (
-                    <span className="font-bold uppercase tracking-tighter text-[1.15em]">marketing.</span>
+                    <span className="font-bold uppercase tracking-tighter text-[1.1em]">marketing.</span>
                   ) : line.emphasis === "BUSINESS" ? (
                     <>
-                      bad <span className="font-bold uppercase tracking-tighter text-[1.15em]">business</span>,
+                      bad <span className="font-bold uppercase tracking-tighter text-[1.1em]">business</span>,
                     </>
                   ) : (
                     line.text
@@ -103,16 +103,16 @@ const Hero = () => {
           >
             <div className="space-y-1 font-mono-display text-[11px] md:text-xs lowercase tracking-spaced text-foreground/60">
               <div className="flex justify-between border-t border-foreground/20 py-2">
-                <span>illuminate</span>
-                <span>+</span>
+                <span>attention</span>
+                
               </div>
               <div className="flex justify-between border-t border-foreground/20 py-2">
                 <span>elevate</span>
-                <span>+</span>
+               
               </div>
               <div className="flex justify-between border-t border-b border-foreground/20 py-2">
                 <span>convert</span>
-                <span>+</span>
+               
               </div>
             </div>
           </motion.div>

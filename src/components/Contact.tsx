@@ -28,7 +28,7 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-24 md:py-40 bg-background">
+    <section id="contact" className="py-14 md:py-24 bg-background">
       <div className="container mx-auto px-6">
         <div className="flex items-center gap-3 mb-8 font-mono-display text-xs lowercase tracking-spaced text-foreground/60">
           <span className="w-2 h-2 rounded-full bg-primary" />
@@ -39,20 +39,22 @@ const Contact = () => {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="font-display text-[18vw] sm:text-[14vw] lg:text-[8vw] leading-[0.95] lowercase text-foreground tracking-tight mb-12 md:mb-20"
+          className="font-display text-[18vw] sm:text-[14vw] lg:text-[8vw] leading-[0.95] lowercase text-foreground tracking-tight mb-8 md:mb-14"
         >
           let's <em className="italic text-primary">talk</em>
         </motion.h2>
 
         {/* Calendly booking */}
-        <div className="mb-16 md:mb-24">
+        <div className="mb-10 md:mb-16">
           <div className="flex items-center gap-3 mb-4 font-mono-display text-xs lowercase tracking-spaced text-foreground/60">
             <span className="w-2 h-2 rounded-full bg-primary" />
             <span>[ book a call ]</span>
           </div>
-          <p className="font-display text-2xl md:text-4xl lowercase text-foreground mb-6">
-            pick a time that works — <em className="italic text-primary">no forms required</em>.
-          </p>
+          {/* <p className="font-display text-2xl md:text-4xl lowercase text-foreground mb-6">
+            pick a time that works  */}
+            {/* — <em className="italic text-primary">no forms required</em>. */}
+          {/* </p> */}
+          
           <div className="rounded-2xl overflow-hidden border border-foreground/15 bg-background">
             <div
               className="calendly-inline-widget"
@@ -61,20 +63,23 @@ const Contact = () => {
             />
           </div>
         </div>
-
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-20">
+             <div className="flex items-center gap-3 mb-4 font-mono-display text-xs lowercase tracking-spaced text-foreground/60">
+            <span className="w-2 h-2 rounded-full bg-primary" />
+          <span>[ or tell us about your brand ]</span>
+          </div>
+        <div className="mb-10 md:mb-16 rounded-2xl overflow-hidden border border-foreground/15 bg-background p-5">
           <div className="lg:col-span-5 space-y-10">
-            <div className="inline-flex items-center gap-3 bg-primary/10 border border-primary/30 rounded-full px-5 py-2.5">
+            {/* <div className="inline-flex items-center gap-3 bg-primary/10 border border-primary/30 rounded-full px-5 py-2.5">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
               <span className="font-mono-display text-xs tracking-spaced text-primary">
                 Guarantee results or we work for free
               </span>
-            </div>
-            <p className="text-lg text-foreground/80 leading-relaxed">
-              Tell us about your brand. We'll come back within 24 hours with a thought,
-              a question, or a calendar link.
-            </p>
-
+            </div> */}
+                      {/* <p className="font-display text-2xl md:text-4xl lowercase text-foreground mb-6">
+            Or tell us about your brand 
+          </p> */}
+         
+{/* 
             <div className="space-y-px bg-foreground/15 border border-foreground/15">
               {[
                 { label: "[ email ]", value: "support@revenhaus.co", href: "mailto:support@revenhaus.co" },
@@ -97,7 +102,7 @@ const Contact = () => {
                   <ArrowUpRight className="w-5 h-5 text-foreground/40 group-hover:text-primary group-hover:rotate-45 transition-all" />
                 </a>
               ))}
-            </div>
+            </div> */}
           </div>
 
           <form onSubmit={onSubmit} className="lg:col-span-7 space-y-6">

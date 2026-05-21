@@ -66,7 +66,7 @@ const Footer = () => {
     <footer className="bg-foreground text-background pt-20 pb-10">
       <div className="container mx-auto px-6">
         {/* CTA header */}
-        <div className="mb-16">
+        {/* <div className="mb-16">
           <div className="flex items-center gap-2 mb-8">
             <span className="w-3 h-3 rounded-full bg-primary" />
             <span className="font-display text-3xl lowercase">revenhaus</span>
@@ -87,7 +87,7 @@ const Footer = () => {
             get started
             <ArrowUpRight className="w-4 h-4 group-hover:rotate-45 transition-transform" />
           </a>
-        </div>
+        </div> */}
 
         {/* Multi-column link grid */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-10 mb-20">
@@ -211,30 +211,7 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Guarantee banner */}
-        <div className="mb-16 border border-background/20 rounded-2xl p-8 md:p-10">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div>
-              <div className="font-mono-display text-xs lowercase tracking-spaced text-primary mb-3">
-                [ our promise ]
-              </div>
-              <p className="font-display text-3xl md:text-5xl text-background leading-tight">
-                Guarantee results or <em className="italic text-primary">we work for free</em>
-              </p>
-            </div>
-            <a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-              }}
-              className="group inline-flex items-center gap-3 bg-background text-foreground px-7 py-4 rounded-full lowercase text-sm hover:bg-primary hover:text-primary-foreground transition-colors shrink-0"
-            >
-              claim your guarantee
-              <ArrowUpRight className="w-4 h-4 group-hover:rotate-45 transition-transform" />
-            </a>
-          </div>
-        </div>
+
 
         {/* Giant wordmark — scrolling */}
         <div className="border-t border-background/15 pt-10">
@@ -251,18 +228,207 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Hidden terms & conditions */}
+        {/* Terms & Conditions */}
         {showTerms && (
-          <div className="mb-10 border border-background/15 rounded-xl p-6 md:p-8 text-background/70 text-sm leading-relaxed space-y-4">
-            <h4 className="font-display text-xl lowercase text-background mb-4">terms & conditions</h4>
-            <p>By engaging Revenhaus for marketing services, the client agrees to the following terms.</p>
-            <p>All fees are outlined in the signed proposal. Payment is due according to the schedule provided.</p>
-            <p>The client agrees to provide necessary assets, access, and feedback in a timely manner.</p>
-            <p>Revenhaus reserves the right to pause work if payment is more than 14 days overdue.</p>
-            <p>Either party may terminate with 30 days written notice.</p>
-            {/* <p className="text-background/40">
-              guarantee results in 90 days or we work for free for 1 month.
-            </p> */}
+          <div className="mb-10 border border-background/15 rounded-2xl overflow-hidden">
+            {/* Header */}
+            <div className="border-b border-background/15 px-8 py-6 flex items-center justify-between">
+              <div>
+                <div className="font-mono-display text-xs lowercase tracking-spaced text-background/50 mb-1">
+                  [ legal ]
+                </div>
+                <h4 className="font-display text-2xl md:text-3xl lowercase text-background">
+                  terms & conditions
+                </h4>
+              </div>
+              <span className="font-mono-display text-xs lowercase tracking-spaced text-background/40">
+                effective may 2025
+              </span>
+            </div>
+
+            {/* Intro */}
+            <div className="px-8 py-6 border-b border-background/10 text-background/60 text-sm leading-relaxed">
+              Please read these Terms and Conditions carefully before engaging our services. By signing a service
+              agreement, submitting payment, or otherwise accessing our services, you acknowledge that you have
+              read, understood, and agree to be bound by these Terms in their entirety.
+            </div>
+
+            {/* Sections */}
+            <div className="divide-y divide-background/10">
+              {[
+                {
+                  num: "01",
+                  title: "Definitions",
+                  body: (
+                    <p>
+                      <strong className="text-background/80">"Company"</strong> refers to Revenhaus, its owners, employees, contractors, and assigns.{" "}
+                      <strong className="text-background/80">"Client"</strong> refers to any individual, business, or entity that engages the Company for services.{" "}
+                      <strong className="text-background/80">"Services"</strong> means all social media marketing, content creation, advertising management, strategy consulting, analytics reporting, and related digital marketing activities.{" "}
+                      <strong className="text-background/80">"Agreement"</strong> means these Terms together with any signed service proposal or statement of work.
+                    </p>
+                  ),
+                },
+                {
+                  num: "02",
+                  title: "Scope of Services",
+                  body: (
+                    <p>
+                      The Company provides social media marketing services including, but not limited to: account setup and optimization, content creation and scheduling, paid advertising campaign management, community management, influencer outreach, analytics and performance reporting, and strategic consulting.
+                      The specific deliverables, platforms, and timelines applicable to each Client will be set out in a separate service proposal or statement of work. The Company reserves the right to modify its service offerings at any time with reasonable notice to the Client.
+                    </p>
+                  ),
+                },
+                {
+                  num: "03",
+                  title: "No Guarantee of Results",
+                  highlight: true,
+                  body: (
+                    <div className="space-y-3">
+                      <p className="text-primary/90 font-mono-display text-xs tracking-spaced uppercase">Important Notice — Please Read Carefully</p>
+                      <p>
+                        Social media marketing involves inherent unpredictability. The Company makes no guarantee, warranty, or representation — express or implied — regarding specific outcomes, including but not limited to: follower growth, engagement rates, website traffic, lead generation, conversions, sales revenue, return on advertising spend (ROAS), or any other performance metric.
+                      </p>
+                      <p>
+                        Results depend on numerous factors outside the Company's control, including platform algorithm changes, market conditions, industry competition, Client product or service quality, audience responsiveness, budget levels, and broader economic conditions. Past performance achieved for other clients does not guarantee similar results.
+                      </p>
+                    </div>
+                  ),
+                },
+                {
+                  num: "04",
+                  title: "90-Day Performance Guarantee",
+                  body: (
+                    <div className="space-y-3">
+                      <p>
+                        Notwithstanding Section 3, the Company offers a conditional performance guarantee to eligible Clients who have completed a minimum continuous engagement of ninety (90) calendar days. If measurable improvement in agreed KPIs has not occurred, the Company will, at its sole discretion, provide one or more of the following:
+                      </p>
+                      <ul className="space-y-1.5 pl-4">
+                        {[
+                          "A complimentary additional 30-day service period at no charge",
+                          "A revised strategy and campaign overhaul at no additional cost",
+                          "A partial service credit applied toward future invoices",
+                        ].map((item) => (
+                          <li key={item} className="flex items-start gap-2">
+                            <span className="text-primary mt-0.5">—</span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="font-mono-display text-xs tracking-spaced text-background/50 uppercase">Eligibility Requirements</p>
+                      <p>
+                        To qualify, the Client must: (a) have been continuously enrolled for no fewer than 90 consecutive days; (b) have paid all invoices in full and on time; (c) have provided timely access to all required accounts and assets; (d) have approved content within agreed turnaround times; and (e) not have materially altered the agreed service scope.
+                      </p>
+                      <p className="font-mono-display text-xs tracking-spaced text-background/50 uppercase">Claim Process</p>
+                      <p>
+                        To invoke this guarantee, the Client must submit a written request within fourteen (14) days of completing the 90-day period, accompanied by documentation of agreed KPIs and actual performance data. Claims submitted outside this window will not be considered.
+                      </p>
+                    </div>
+                  ),
+                },
+                {
+                  num: "05",
+                  title: "Fees and Payment",
+                  body: (
+                    <p>
+                      Fees are set out in the applicable service proposal. Unless otherwise agreed in writing, invoices are due within fourteen (14) days of issuance. The Company reserves the right to suspend or terminate services in the event of non-payment. All fees are non-refundable except as expressly stated in these Terms. Advertising spend budgets paid to third-party platforms are separate from the Company's management fees. The Company reserves the right to adjust pricing with thirty (30) days' written notice.
+                    </p>
+                  ),
+                },
+                {
+                  num: "06",
+                  title: "Client Responsibilities",
+                  body: (
+                    <p>
+                      The Client agrees to: (a) provide accurate and complete information about their business; (b) grant timely access to all required accounts; (c) review and approve content within specified timeframes; (d) ensure all materials provided do not infringe third-party intellectual property rights; and (e) comply with all applicable laws and platform policies. Delays caused by the Client's failure to provide timely approvals or materials do not constitute a breach by the Company and do not entitle the Client to a refund or service credit.
+                    </p>
+                  ),
+                },
+                {
+                  num: "07",
+                  title: "Intellectual Property",
+                  body: (
+                    <p>
+                      Upon receipt of full payment, the Client is granted a non-exclusive, royalty-free license to use content created by the Company for the Client's social media channels. The Company retains the right to display such content in its portfolio and marketing materials. Pre-existing intellectual property belonging to either party remains the sole property of that party.
+                    </p>
+                  ),
+                },
+                {
+                  num: "08",
+                  title: "Confidentiality",
+                  body: (
+                    <p>
+                      Both parties agree to keep confidential any proprietary or sensitive information disclosed during the engagement, including business strategies, financial data, customer data, and campaign performance data. This obligation survives termination of the Agreement. The Company may share aggregated, anonymized performance data for benchmarking purposes, provided no Client-identifying information is disclosed.
+                    </p>
+                  ),
+                },
+                {
+                  num: "09",
+                  title: "Limitation of Liability",
+                  body: (
+                    <p>
+                      To the maximum extent permitted by applicable law, the Company's total cumulative liability shall not exceed the total fees paid by the Client in the three (3) months immediately preceding the claim. In no event shall the Company be liable for any indirect, incidental, special, consequential, or punitive damages, including loss of profits, revenue, business, or data.
+                    </p>
+                  ),
+                },
+                {
+                  num: "10",
+                  title: "Term and Termination",
+                  body: (
+                    <p>
+                      These Terms remain in effect for the duration of the service agreement. Either party may terminate with thirty (30) days' written notice. The Company may terminate immediately upon material breach by the Client, including non-payment. Upon termination, the Client remains liable for all fees due up to the effective termination date.
+                    </p>
+                  ),
+                },
+                {
+                  num: "11",
+                  title: "Governing Law and Disputes",
+                  body: (
+                    <p>
+                      These Terms shall be governed by the laws of the jurisdiction in which the Company is registered. Any disputes shall first be subject to good-faith negotiation. If unresolved within thirty (30) days, either party may seek resolution through binding arbitration or courts of competent jurisdiction.
+                    </p>
+                  ),
+                },
+                {
+                  num: "12",
+                  title: "Amendments",
+                  body: (
+                    <p>
+                      The Company reserves the right to update these Terms at any time. Clients will be notified of material changes at least fourteen (14) days prior to the changes taking effect. Continued use of services following notification constitutes acceptance of the revised Terms.
+                    </p>
+                  ),
+                },
+              ].map((section) => (
+                <div
+                  key={section.num}
+                  className={`px-8 py-5 ${section.highlight ? "bg-primary/5" : ""}`}
+                >
+                  <div className="flex gap-6">
+                    <span className="font-mono-display text-xs tracking-spaced text-background/30 pt-0.5 shrink-0">
+                      {section.num}
+                    </span>
+                    <div className="space-y-3">
+                      <h5 className="font-display text-base lowercase text-background">
+                        {section.title}
+                      </h5>
+                      <div className="text-sm text-background/60 leading-relaxed">
+                        {section.body}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Acceptance footer */}
+            <div className="border-t border-background/15 px-8 py-6 bg-background/5">
+              <p className="font-mono-display text-xs lowercase tracking-spaced text-background/50 leading-relaxed">
+                [ acceptance ] — By engaging the Company's services — whether by signing a service proposal, submitting payment, or providing written or electronic consent — the Client confirms that they have read, understood, and agree to be bound by these Terms and Conditions in full. For questions, please contact{" "}
+                <a href="mailto:support@revenhaus.co" className="text-primary hover:underline">
+                  support@revenhaus.co
+                </a>{" "}
+                before commencing services.
+              </p>
+            </div>
           </div>
         )}
 

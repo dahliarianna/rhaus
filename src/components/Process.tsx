@@ -7,9 +7,10 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import paperTexture from "@/assets/paper-texture.jpg";
-import teamGroup from "@/assets/team-group.jpg";
-import movieDay from "@/assets/movie-day.jpg";
-import picnic from "@/assets/picnic.jpg";
+import teamGroup from "@/assets/allhandshorizontal.jpg";
+import comprehensive from "@/assets/comprehensive.jpg"
+import fistBumps from "@/assets/fistbumps.jpg"
+
 
 interface Card {
   type: "image" | "text";
@@ -20,20 +21,25 @@ interface Card {
 }
 
 const cards: Card[] = [
-  { type: "image", title: "cooperative culture", date: "08.07.24", image: teamGroup },
-  { type: "text", title: "We create worldwide", body: "From houston to tokyo — we partner with brands across 14+ countries." },
-  { type: "text", title: "We play the long game", body: "We don't chase trends. We build compounding systems that work in 5 years." },
-  { type: "image", title: "movie day", date: "12.08.24", image: movieDay },
-  { type: "text", title: "We are always near", body: "Weekly syncs, shared dashboards, and a slack channel that actually answers." },
-  { type: "image", title: "picnic", date: "24.09.24", image: picnic },
-  { type: "text", title: "Comprehensive approach", body: "Strategy, creative, media, and ops — under one roof, on one timeline." },
+  { type: "image", title: "cooperative culture", date: "08.07.24", image: fistBumps },
+{
+  type: "text",
+  title: "We play the long game",
+  body: "We’re not interested in short-lived spikes or chasing whatever trend is popular this month. We focus on building strong foundations by positioning, creative systems, paid media, and operational structure that continue to compound over time. The goal isn’t just quick wins. It’s sustainable growth that still makes sense 5 years from now."
+},  { type: "image", title: "Comprehensive approach", date: "12.18.25", image: comprehensive },
+{
+  type: "text",
+  title: "We create worldwide",
+  body: "From Houston to Tokyo, we partner with brands across North America, Europe, Asia, and beyond. Different markets require different perspectives, but thoughtful strategy, strong creative, and clear positioning translate everywhere. Our approach stays collaborative, adaptable, and grounded no matter where our partners are based."
+},
+
 ];
 
 const Process = () => {
   return (
     <section
       id="process"
-      className="py-20 md:py-40 relative overflow-hidden"
+      className="py-14 md:py-24 relative overflow-hidden"
       style={{ backgroundImage: `url(${paperTexture})`, backgroundSize: "cover" }}
     >
       <div className="absolute inset-0 bg-background/80" />
@@ -47,7 +53,7 @@ const Process = () => {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="font-display text-[14vw] sm:text-[10vw] lg:text-[7vw] leading-[0.95] lowercase text-foreground tracking-tight mb-10 md:mb-16 max-w-5xl"
+          className="font-display text-[14vw] sm:text-[10vw] lg:text-[7vw] leading-[0.95] lowercase text-foreground tracking-tight mb-8 md:mb-12 max-w-5xl"
         >
           why we are <em className="italic text-primary">loved</em>
         </motion.h2>
@@ -79,7 +85,7 @@ const Process = () => {
                   ) : (
                     <div className="paper-texture h-full w-full p-6 md:p-8 flex flex-col justify-between">
                       <div className="font-mono-display text-[10px] tracking-spaced lowercase text-foreground/50">
-                        [ {String(i + 1).padStart(2, "0")} / 07 ]
+                        [ {String(i + 1).padStart(2, "0")} / 05 ]
                       </div>
                       <div>
                         <h3 className="font-display text-3xl md:text-4xl text-foreground lowercase mb-3 leading-tight">
@@ -105,7 +111,7 @@ const Process = () => {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="mt-16 md:mt-24 text-center"
+          className="mt-10 md:mt-16 text-center"
         >
           <p className="font-mono-display text-[10px] md:text-xs lowercase tracking-spaced text-foreground/60 mb-4">
             [ do you like this approach? ]
