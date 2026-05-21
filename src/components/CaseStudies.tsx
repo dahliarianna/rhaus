@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { caseStudies } from "@/data/caseStudies";
-import strategyFlatlay from "@/assets/strategy-flatlay.jpg";
+import strategyFlatlay from "@/assets/teamwork.jpg";
 
 const filterDefs = [
   { code: "All", label: "all" },

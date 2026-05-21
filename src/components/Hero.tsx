@@ -76,7 +76,7 @@ const Hero = () => {
         >
           <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
           <span className="font-mono-display text-[10px] md:text-xs lowercase tracking-spaced text-primary">
-            guaranteed results in — or we work for free
+            guaranteed results — or we work for free
           </span>
         </motion.div>
 

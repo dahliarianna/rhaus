@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
-import studioWorkspace from "@/assets/studio-workspace.jpg";
-import houstonSkyline from "@/assets/houston-skyline.jpg";
+import studioWorkspace from "@/assets/allhandshorizontal.jpg";
+import roofer from "@/assets/roofer.jpg";
 
 
 
@@ -62,46 +62,60 @@ const About = () => {
         </div>
 
         {/* Editorial image pair */}
-        <div className="grid md:grid-cols-12 gap-4 md:gap-6 mt-16 md:mt-24">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="md:col-span-7 relative aspect-[4/3] overflow-hidden rounded-2xl border border-foreground/10"
-          >
-            <img
-              src={studioWorkspace}
-              alt="revenhaus marketing studio team working in houston"
-              loading="lazy"
-              width={1280}
-              height={1600}
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-            <div className="absolute bottom-4 left-4 md:bottom-6 md:left-6 font-mono-display text-[10px] md:text-xs lowercase tracking-spaced text-white bg-black/50 backdrop-blur px-3 py-1.5 rounded-full">
-              [ inside the studio · houston, tx ]
-            </div>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.15 }}
-            className="md:col-span-5 relative aspect-[4/3] overflow-hidden rounded-2xl border border-foreground/10"
-          >
-            <img
-              src={houstonSkyline}
-              alt="houston skyline at dusk"
-              loading="lazy"
-              width={1600}
-              height={1000}
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-            <div className="absolute bottom-4 left-4 md:bottom-6 md:left-6 font-mono-display text-[10px] md:text-xs lowercase tracking-spaced text-white bg-black/50 backdrop-blur px-3 py-1.5 rounded-full">
-              [ home base ]
-            </div>
-          </motion.div>
-        </div>
+<div className="grid md:grid-cols-12 gap-4 md:gap-6 mt-16 md:mt-24 items-start">
+  
+  {/* LEFT IMAGE */}
+  <motion.div
+    initial={{ opacity: 0, y: 30 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.8 }}
+className="md:col-span-7 relative aspect-[4/2.8] overflow-hidden rounded-2xl border border-foreground/10"  >
+    <img
+      src={studioWorkspace}
+      alt="revenhaus marketing studio team working in houston"
+      loading="lazy"
+      width={1080}
+      height={1300}
+      className="absolute inset-0 w-full h-full object-cover grayscale hover:grayscale-0 transition duration-300"
+    />
+
+    <div className="absolute bottom-4 left-4 md:bottom-6 md:left-6 font-mono-display text-[10px] md:text-xs lowercase tracking-spaced text-white bg-black/50 backdrop-blur px-3 py-1.5 rounded-full">
+      [ all in one ]
+    </div>
+  </motion.div>
+
+  {/* RIGHT IMAGE + TEXT */}
+  <motion.div
+    initial={{ opacity: 0, y: 30 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.8, delay: 0.15 }}
+    className="md:col-span-4 flex flex-col"
+  >
+    <div className="relative aspect-[4/2.8] overflow-hidden rounded-2xl border border-foreground/10">
+      <img
+        src={roofer}
+        alt="houston skyline at dusk"
+        loading="lazy"
+        width={1600}
+        height={1000}
+        className="absolute inset-0 w-full h-full object-cover grayscale hover:grayscale-0 transition duration-300"
+      />
+
+      <div className="absolute bottom-4 left-4 md:bottom-6 md:left-6 font-mono-display text-[10px] md:text-xs lowercase tracking-spaced text-white bg-black/50 backdrop-blur px-3 py-1.5 rounded-full">
+        [ home base ]
+      </div>
+    </div>
+
+    <p className="mt-4 text-sm md:text-base text-foreground/70 leading-relaxed text-right italic">
+      You already do enough - let us handle the marketing.
+    </p>
+  </motion.div>
+
+</div>
+
+
 
         {/* Stats row */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-foreground/15 mt-20 border border-foreground/15">
@@ -114,7 +128,7 @@ const About = () => {
               transition={{ delay: 0.1 * i, duration: 0.6 }}
               className="bg-background p-8 md:p-12"
             >
-              <div className="font-display text-5xl sm:text-6xl md:text-8xl text-foreground lowercase mb-3 break-all">
+              <div className="font-display text-5xl sm:text-5xl md:text-6xl text-foreground lowercase mb-3 whitespace-nowrap">
                 {s.value}
               </div>
               <div className="font-mono-display text-xs lowercase tracking-spaced text-foreground/60">

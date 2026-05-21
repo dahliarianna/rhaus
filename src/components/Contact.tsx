@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
@@ -6,6 +6,16 @@ import { useToast } from "@/hooks/use-toast";
 const Contact = () => {
   const { toast } = useToast();
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = "https://assets.calendly.com/assets/external/widget.js";
+    script.async = true;
+    document.body.appendChild(script);
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -44,11 +54,10 @@ const Contact = () => {
             pick a time that works — <em className="italic text-primary">no forms required</em>.
           </p>
           <div className="rounded-2xl overflow-hidden border border-foreground/15 bg-background">
-            <iframe
-              src="https://calendly.com/revenhaus/intro?hide_landing_page_details=1&hide_gdpr_banner=1"
-              title="Book a call with Revenhaus"
-              className="w-full h-[680px] md:h-[720px]"
-              loading="lazy"
+            <div
+              className="calendly-inline-widget"
+              data-url="https://calendly.com/revenhaus/30min"
+              style={{ minWidth: "320px", height: "700px" }}
             />
           </div>
         </div>
@@ -68,8 +77,8 @@ const Contact = () => {
 
             <div className="space-y-px bg-foreground/15 border border-foreground/15">
               {[
-                { label: "[ email ]", value: "hello@revenhaus.com", href: "mailto:hello@revenhaus.com" },
-                { label: "[ phone ]", value: "+1 (555) 123-4567", href: "tel:+15551234567" },
+                { label: "[ email ]", value: "support@revenhaus.co", href: "mailto:support@revenhaus.co" },
+                { label: "[ phone ]", value: "+1 (281) 236-2660", href: "tel:+15551234567" },
                 { label: "[ studio ]", value: "houston, tx", href: "#" },
               ].map((item) => (
                 <a

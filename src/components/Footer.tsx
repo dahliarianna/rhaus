@@ -190,8 +190,8 @@ const Footer = () => {
               [ contact ]
             </h4>
             <ul className="space-y-2.5 text-background/80 lowercase text-sm mb-6">
-              <li>hello@revenhaus.com</li>
-              <li>+1 (555) 123-4567</li>
+              <li>support@revenhaus.co</li>
+              <li>+1 (281) 236-2660</li>
               <li>houston, tx</li>
             </ul>
             <h4 className="font-mono-display text-xs lowercase tracking-spaced text-background/60 mb-3">
