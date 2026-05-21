@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, MessageCircle, Eye, TrendingUp, Search } from "lucide-react";
+import { ArrowLeft, MessageCircle, Eye, TrendingUp, Search, ExternalLink } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -15,6 +15,8 @@ interface Post {
   views: string;
   tags: string[];
   trending?: boolean;
+  sourceUrl: string;
+  sourceLabel: string;
 }
 
 const posts: Post[] = [
@@ -29,6 +31,8 @@ const posts: Post[] = [
     views: "12.4k",
     tags: ["ai", "ugc", "ctr", "testing"],
     trending: true,
+    sourceUrl: "https://www.thinkwithgoogle.com/marketing-strategies/automation/generative-ai-marketing/",
+    sourceLabel: "think with google · generative ai in marketing",
   },
   {
     slug: "meta-bidding-shifts",
@@ -41,6 +45,8 @@ const posts: Post[] = [
     views: "28.1k",
     tags: ["meta", "advantage+", "cpm", "bidding"],
     trending: true,
+    sourceUrl: "https://www.facebook.com/business/help/advantage-plus-shopping-campaigns",
+    sourceLabel: "meta for business · advantage+ shopping",
   },
   {
     slug: "high-ticket-funnels",
@@ -52,6 +58,8 @@ const posts: Post[] = [
     replies: 62,
     views: "18.7k",
     tags: ["funnels", "high-ticket", "ltv"],
+    sourceUrl: "https://www.hubspot.com/state-of-marketing",
+    sourceLabel: "hubspot · state of marketing report",
   },
   {
     slug: "tiktok-shop-luxury",
@@ -63,6 +71,8 @@ const posts: Post[] = [
     replies: 34,
     views: "9.2k",
     tags: ["tiktok", "luxury", "brand"],
+    sourceUrl: "https://www.businessoffashion.com/articles/marketing-pr/tiktok-shop-luxury-brands/",
+    sourceLabel: "business of fashion · tiktok shop & luxury",
   },
   {
     slug: "seo-after-ai-overviews",
@@ -75,6 +85,8 @@ const posts: Post[] = [
     views: "21.3k",
     tags: ["seo", "ai", "intent", "organic"],
     trending: true,
+    sourceUrl: "https://searchengineland.com/google-ai-overviews-seo-guide-440463",
+    sourceLabel: "search engine land · ai overviews seo guide",
   },
   {
     slug: "guarantee-pricing",
@@ -86,6 +98,8 @@ const posts: Post[] = [
     replies: 58,
     views: "16.8k",
     tags: ["guarantee", "copy", "inbound"],
+    sourceUrl: "https://cxl.com/blog/risk-reversal/",
+    sourceLabel: "cxl · risk reversal & guarantees",
   },
   {
     slug: "creator-deals-2026",
@@ -97,6 +111,8 @@ const posts: Post[] = [
     replies: 41,
     views: "11.6k",
     tags: ["creators", "ugc", "allow-listing"],
+    sourceUrl: "https://www.facebook.com/business/help/2008198991121279",
+    sourceLabel: "meta · partnership ads (allow-listing)",
   },
   {
     slug: "lead-speed",
@@ -108,6 +124,8 @@ const posts: Post[] = [
     replies: 53,
     views: "14.9k",
     tags: ["leads", "ops", "speed"],
+    sourceUrl: "https://hbr.org/2011/03/the-short-life-of-online-sales-leads",
+    sourceLabel: "harvard business review · speed to lead",
   },
   {
     slug: "google-pmax-deep-dive",
@@ -119,6 +137,8 @@ const posts: Post[] = [
     replies: 38,
     views: "10.1k",
     tags: ["google", "pmax", "roas"],
+    sourceUrl: "https://support.google.com/google-ads/answer/10724817",
+    sourceLabel: "google ads · about performance max",
   },
   {
     slug: "email-revival",
@@ -130,6 +150,8 @@ const posts: Post[] = [
     replies: 29,
     views: "8.4k",
     tags: ["email", "retention", "owned"],
+    sourceUrl: "https://www.klaviyo.com/blog/email-marketing-benchmarks",
+    sourceLabel: "klaviyo · email benchmarks",
   },
   {
     slug: "brand-vs-perf",
@@ -141,6 +163,8 @@ const posts: Post[] = [
     replies: 64,
     views: "19.6k",
     tags: ["brand", "performance", "creative"],
+    sourceUrl: "https://www.marketingweek.com/les-binet-peter-field-long-short-term-marketing/",
+    sourceLabel: "marketing week · binet & field on brand + performance",
   },
   {
     slug: "landing-page-density",
@@ -152,6 +176,8 @@ const posts: Post[] = [
     replies: 47,
     views: "13.2k",
     tags: ["cro", "landing", "pricing"],
+    sourceUrl: "https://unbounce.com/conversion-benchmark-report/",
+    sourceLabel: "unbounce · conversion benchmark report",
   },
 ];
 
@@ -301,6 +327,7 @@ const Forum = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.04 }}
+                onClick={() => window.open(p.sourceUrl, "_blank", "noopener,noreferrer")}
                 className="group border border-foreground/15 rounded-2xl p-5 md:p-7 hover:border-primary transition-colors cursor-pointer"
               >
                 <div className="flex items-center gap-3 mb-3 flex-wrap">
@@ -316,9 +343,17 @@ const Forum = () => {
                     by {p.author}
                   </span>
                 </div>
-                <h2 className="font-display text-xl md:text-3xl lowercase text-foreground leading-tight mb-3 group-hover:text-primary transition-colors">
-                  {p.title}
-                </h2>
+                <a
+                  href={p.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="block"
+                >
+                  <h2 className="font-display text-xl md:text-3xl lowercase text-foreground leading-tight mb-3 group-hover:text-primary transition-colors">
+                    {p.title}
+                  </h2>
+                </a>
                 <p className="text-sm md:text-base text-foreground/70 leading-relaxed mb-4">{p.excerpt}</p>
                 <div className="flex flex-wrap items-center gap-2 mb-4">
                   {p.tags.map((t) => (
@@ -335,13 +370,24 @@ const Forum = () => {
                     </button>
                   ))}
                 </div>
-                <div className="flex items-center gap-5 font-mono-display text-[10px] md:text-xs lowercase tracking-spaced text-foreground/50">
-                  <span className="inline-flex items-center gap-1.5">
-                    <MessageCircle className="w-3 h-3" /> {p.replies} replies
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Eye className="w-3 h-3" /> {p.views} views
-                  </span>
+                <div className="flex items-center justify-between gap-4 flex-wrap">
+                  <div className="flex items-center gap-5 font-mono-display text-[10px] md:text-xs lowercase tracking-spaced text-foreground/50">
+                    <span className="inline-flex items-center gap-1.5">
+                      <MessageCircle className="w-3 h-3" /> {p.replies} replies
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Eye className="w-3 h-3" /> {p.views} views
+                    </span>
+                  </div>
+                  <a
+                    href={p.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex items-center gap-1.5 font-mono-display text-[10px] md:text-xs lowercase tracking-spaced text-primary hover:underline"
+                  >
+                    <ExternalLink className="w-3 h-3" /> {p.sourceLabel}
+                  </a>
                 </div>
               </motion.article>
             ))}
