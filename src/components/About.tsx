@@ -110,7 +110,7 @@ const About = () => {
       </div>
     </div>
 
-    <p className="mt-5 font-display text-[7vw] md:text-[4vw] leading-[0.95] lowercase tracking-tight text-foreground text-right">
+    <p className="mt-5 font-display text-[7vw] md:text-[4vw] leading-[0.95] lowercase tracking-tight text-foreground text-center">
       you build the <em className="italic text-primary">company</em>.
       <br />
       we build the{" "}
