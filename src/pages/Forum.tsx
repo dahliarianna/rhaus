@@ -15,6 +15,8 @@ interface Post {
   views: string;
   tags: string[];
   trending?: boolean;
+  sourceUrl: string;
+  sourceLabel: string;
 }
 
 const posts: Post[] = [
