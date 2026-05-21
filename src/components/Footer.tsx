@@ -194,7 +194,7 @@ const Footer = () => {
               <li>+1 (281) 236-2660</li>
               <li>houston, tx</li>
             </ul>
-            <h4 className="font-mono-display text-xs lowercase tracking-spaced text-background/60 mb-3">
+            {/* <h4 className="font-mono-display text-xs lowercase tracking-spaced text-background/60 mb-3">
               [ follow ]
             </h4>
             <div className="flex gap-3">
@@ -207,7 +207,7 @@ const Footer = () => {
                   <Icon className="w-4 h-4" />
                 </a>
               ))}
-            </div>
+            </div> */}
           </div>
         </div>
 

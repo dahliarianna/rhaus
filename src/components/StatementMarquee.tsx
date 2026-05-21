@@ -1,14 +1,27 @@
 import { motion } from "framer-motion";
 
-const items = [
-  "results guaranteed",
-  "paid media that pays back",
+const row1 = [
+  "scalable without losing identity",
+  "powered by attention",
+  "designed to scale",
   "brand-first, performance-minded",
-  "no templates. no fluff.",
 ];
 
-const Row = ({ reverse = false }: { reverse?: boolean }) => {
+const row2 = [
+  "content with direction",
+  "strategy over shortcuts",
+  "small team, global reach",
+];
+
+const Row = ({
+  items,
+  reverse = false,
+}: {
+  items: string[];
+  reverse?: boolean;
+}) => {
   const doubled = [...items, ...items];
+
   return (
     <div className="overflow-hidden">
       <motion.div
@@ -33,8 +46,8 @@ const Row = ({ reverse = false }: { reverse?: boolean }) => {
 const StatementMarquee = () => {
   return (
     <div className="py-8 md:py-10 border-y border-foreground/10 bg-background overflow-hidden space-y-4">
-      <Row />
-      <Row reverse />
+      <Row items={row1} />
+      <Row items={row2} reverse />
     </div>
   );
 };
