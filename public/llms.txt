@@ -1,0 +1,19 @@
+# Revenhaus
+
+> Revenhaus is a premium marketing studio for high-ticket service brands. Since 2020 we've helped founders and operators turn paid attention into measurable revenue through paid media, brand strategy, SEO, content, financing, and consulting. Guaranteed results — or we work for free.
+
+## Pages
+
+- [Home](/): Studio overview, services, process, and approach.
+- [Results](/results): Anonymized case studies across beauty, home services, medical aesthetics, healthcare, and automotive.
+- [Forum](/forum): Marketing trends, tactics, and industry discussion.
+- [Privacy](/privacy): Privacy policy.
+
+## Results
+
+- [Nail studio](/results/nail-salon): +180% bookings via paid social and booking flow.
+- [Roofing contractor](/results/roofing-company): 3.1x more leads through paid ads and CRM follow-up.
+- [Custom bakery](/results/bakery): +210% inquiries after rebrand and new site.
+- [Med spa](/results/medspa): 4.1x ROAS with new creative and deposit-gated booking.
+- [Dental practice](/results/dental-clinic): +140% new patients via brand refresh and local ads.
+- [Auto dealership](/results/luxury-auto): +95% qualified leads through short-form video.
