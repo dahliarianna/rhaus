@@ -117,7 +117,7 @@ const CaseStudyDetail = () => {
                   "{study.testimonial.quote}"
                 </p>
                 <footer className="font-mono-display text-[11px] lowercase tracking-spaced text-foreground/60 mt-4">
-                  — {study.testimonial.author}
+                  — {stripName(study.testimonial.author)}
                 </footer>
               </blockquote>
 
