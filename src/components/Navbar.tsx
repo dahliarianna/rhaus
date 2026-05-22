@@ -98,6 +98,13 @@ const Navbar = () => {
                   {item.label}
                 </button>
               ))}
+              <Link
+                to="/forum"
+                onClick={() => setIsOpen(false)}
+                className="text-left font-display text-4xl text-foreground hover:text-primary transition-colors py-3 border-b border-foreground/10 lowercase"
+              >
+                forum
+              </Link>
               <button
                 onClick={() => scrollToSection("contact")}
                 className="mt-6 inline-flex items-center justify-center gap-2 bg-foreground text-background px-6 py-4 rounded-full lowercase"
