@@ -5,6 +5,13 @@ import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { getCaseStudy, caseStudies } from "@/data/caseStudies";
+import { getAnonTitle } from "@/components/CaseStudies";
+
+const stripName = (author: string) => {
+  // turn "owner, lumière" into "owner"
+  const parts = author.split(",");
+  return parts[0]?.trim() || author;
+};
 
 const CaseStudyDetail = () => {
   const { slug } = useParams();
