@@ -3,6 +3,9 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string;
+const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
+
 const Contact = () => {
   const { toast } = useToast();
   const [submitting, setSubmitting] = useState(false);
@@ -17,14 +20,53 @@ const Contact = () => {
     };
   }, []);
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
-    setTimeout(() => {
-      setSubmitting(false);
+
+    const form = e.target as HTMLFormElement;
+    const data = {
+      firstName: (form.elements.namedItem("first") as HTMLInputElement).value,
+      lastName: (form.elements.namedItem("last") as HTMLInputElement).value,
+      email: (form.elements.namedItem("email") as HTMLInputElement).value,
+      company: (form.elements.namedItem("company") as HTMLInputElement).value,
+      message: (form.elements.namedItem("message") as HTMLTextAreaElement).value,
+    };
+
+    try {
+      const res = await fetch(
+        `${SUPABASE_URL}/functions/v1/send-contact-email`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_ANON_KEY,
+            "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+          },
+          body: JSON.stringify(data),
+        }
+      );
+
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => ({ error: "Unknown error" }));
+        throw new Error(errBody.error ?? "Request failed");
+      }
+
       toast({ title: "Message sent", description: "We'll be in touch within 24 hours." });
-      (e.target as HTMLFormElement).reset();
-    }, 900);
+      form.reset();
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Unknown error";
+      console.error("Form submit error:", message);
+      toast({
+        title: "Something went wrong",
+        description: message.includes("Resend")
+          ? message
+          : "Please try again or email us directly at support@revenhaus.co",
+        variant: "destructive",
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -58,8 +100,8 @@ const Contact = () => {
           <div className="rounded-2xl overflow-hidden border border-foreground/15 bg-background">
             <div
               className="calendly-inline-widget"
-              data-url="https://calendly.com/revenhaus/30min"
-              style={{ minWidth: "320px", height: "700px" }}
+              data-url="https://calendly.com/revenhaus/30min?hide_event_type_details=1&hide_gdpr_banner=1"
+              style={{ minWidth: "320px", height: "500px" }}
             />
           </div>
         </div>
@@ -117,6 +159,7 @@ const Contact = () => {
                 [ what do you want to build? ]
               </label>
               <textarea
+                name="message"
                 required
                 rows={5}
                 placeholder="tell us about your project..."
