@@ -5,6 +5,13 @@ import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { getCaseStudy, caseStudies } from "@/data/caseStudies";
+import { getAnonTitle } from "@/components/CaseStudies";
+
+const stripName = (author: string) => {
+  // turn "owner, lumière" into "owner"
+  const parts = author.split(",");
+  return parts[0]?.trim() || author;
+};
 
 const CaseStudyDetail = () => {
   const { slug } = useParams();
@@ -38,12 +45,12 @@ const CaseStudyDetail = () => {
             to="/#case-studies"
             className="inline-flex items-center gap-2 font-mono-display text-[11px] md:text-xs lowercase tracking-spaced text-foreground/60 hover:text-primary mb-10"
           >
-            <ArrowLeft className="w-4 h-4" /> back to selected work
+            <ArrowLeft className="w-4 h-4" /> back to results
           </Link>
 
           <div className="flex items-center gap-3 mb-6 font-mono-display text-[10px] md:text-xs lowercase tracking-spaced text-foreground/60">
             <span className="w-2 h-2 rounded-full bg-primary" />
-            <span>[ case study · {study.industry} ]</span>
+            <span>[ result · {study.industry} ]</span>
           </div>
 
           <motion.h1
@@ -51,7 +58,7 @@ const CaseStudyDetail = () => {
             animate={{ opacity: 1, y: 0 }}
             className="font-display text-[14vw] sm:text-[10vw] lg:text-[7vw] leading-[0.95] lowercase text-foreground tracking-tight mb-8"
           >
-            {study.name}
+            {getAnonTitle(study.slug, study.industry)}
           </motion.h1>
 
           <div className="grid md:grid-cols-3 gap-px bg-foreground/15 border border-foreground/15 rounded-xl overflow-hidden mb-16">
@@ -110,7 +117,7 @@ const CaseStudyDetail = () => {
                   "{study.testimonial.quote}"
                 </p>
                 <footer className="font-mono-display text-[11px] lowercase tracking-spaced text-foreground/60 mt-4">
-                  — {study.testimonial.author}
+                  — {stripName(study.testimonial.author)}
                 </footer>
               </blockquote>
 
@@ -139,7 +146,7 @@ const CaseStudyDetail = () => {
                     {o.metric}
                   </div>
                   <div className="font-display text-2xl lowercase text-foreground group-hover:italic transition-all">
-                    {o.name}
+                    {getAnonTitle(o.slug, o.industry)}
                   </div>
                 </Link>
               ))}

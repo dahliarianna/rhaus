@@ -20,7 +20,7 @@ const Navbar = () => {
   const navItems = [
     { label: "about", id: "about" },
     { label: "services", id: "services" },
-    { label: "case studies", id: "case-studies" },
+    { label: "results", id: "case-studies" },
     { label: "contact", id: "contact" },
   ];
 
