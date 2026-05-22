@@ -20,7 +20,7 @@ const Navbar = () => {
   const navItems = [
     { label: "about", id: "about" },
     { label: "services", id: "services" },
-    { label: "cases", id: "case-studies" },
+    { label: "case studies", id: "case-studies" },
     { label: "contact", id: "contact" },
   ];
 
@@ -42,7 +42,7 @@ const Navbar = () => {
           </span>
         </button>
 
-        <div className="hidden md:flex items-center gap-10">
+        {/* <div className="hidden md:flex items-center gap-10">
           {navItems.map((item) => (
             <button
               key={item.id}
@@ -58,7 +58,7 @@ const Navbar = () => {
           >
             forum
           </Link>
-        </div>
+        </div> */}
 
         <div className="flex items-center gap-3">
           <ThemeToggle />
