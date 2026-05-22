@@ -20,7 +20,6 @@ const Navbar = () => {
   const navItems = [
     { label: "about", id: "about" },
     { label: "services", id: "services" },
-    { label: "results", id: "case-studies" },
     { label: "contact", id: "contact" },
   ];
 
@@ -98,6 +97,13 @@ const Navbar = () => {
                   {item.label}
                 </button>
               ))}
+              <Link
+                to="/results"
+                onClick={() => setIsOpen(false)}
+                className="text-left font-display text-4xl text-foreground hover:text-primary transition-colors py-3 border-b border-foreground/10 lowercase"
+              >
+                results
+              </Link>
               <Link
                 to="/forum"
                 onClick={() => setIsOpen(false)}
