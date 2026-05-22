@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SEO from "@/components/SEO";
 import { getCaseStudy, caseStudies } from "@/data/caseStudies";
 import { getAnonTitle } from "@/components/CaseStudies";
 
@@ -42,10 +43,28 @@ const CaseStudyDetail = () => {
   }
 
   const others = caseStudies.filter((c) => c.slug !== study.slug).slice(0, 3);
+  const anonTitle = getAnonTitle(study.slug);
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: `${anonTitle} — ${study.metric}`,
+    description: study.outcome,
+    author: { "@type": "Organization", name: "Revenhaus" },
+    publisher: { "@type": "Organization", name: "Revenhaus" },
+    mainEntityOfPage: `https://revenhaus.co/results/${study.slug}`,
+  };
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title={`${anonTitle} — ${study.metric} | Revenhaus Results`}
+        description={study.outcome.slice(0, 155)}
+        path={`/results/${study.slug}`}
+        type="article"
+        jsonLd={articleSchema}
+      />
       <Navbar />
+
 
       <article className="pt-32 md:pt-40 pb-20">
         <div className="container mx-auto px-5 md:px-6">
