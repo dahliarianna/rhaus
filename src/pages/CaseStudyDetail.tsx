@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
@@ -15,7 +15,15 @@ const stripName = (author: string) => {
 
 const CaseStudyDetail = () => {
   const { slug } = useParams();
+  const navigate = useNavigate();
   const study = slug ? getCaseStudy(slug) : undefined;
+
+  const goToContact = () => {
+    navigate("/");
+    setTimeout(() => {
+      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+    }, 150);
+  };
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -121,15 +129,13 @@ const CaseStudyDetail = () => {
                 </footer>
               </blockquote>
 
-              <a
-                href="https://calendly.com/revenhaus/30min"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-3 bg-foreground text-background rounded-2xl p-6 hover:bg-primary hover:text-primary-foreground transition-colors"
+              <button
+                onClick={goToContact}
+                className="group flex items-center justify-between gap-3 bg-foreground text-background rounded-2xl p-6 hover:bg-primary hover:text-primary-foreground transition-colors w-full text-left"
               >
                 <span className="font-display text-2xl lowercase">your turn?</span>
                 <ArrowUpRight className="w-5 h-5 group-hover:rotate-45 transition-transform" />
-              </a>
+              </button>
             </aside>
           </div>
 
