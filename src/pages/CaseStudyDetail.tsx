@@ -45,7 +45,7 @@ const CaseStudyDetail = () => {
             to="/#case-studies"
             className="inline-flex items-center gap-2 font-mono-display text-[11px] md:text-xs lowercase tracking-spaced text-foreground/60 hover:text-primary mb-10"
           >
-            <ArrowLeft className="w-4 h-4" /> back to selected work
+            <ArrowLeft className="w-4 h-4" /> back to results
           </Link>
 
           <div className="flex items-center gap-3 mb-6 font-mono-display text-[10px] md:text-xs lowercase tracking-spaced text-foreground/60">
