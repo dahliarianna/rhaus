@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowUpRight, ArrowLeft } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -14,12 +14,12 @@ import autoImg from "@/assets/result-auto.jpg";
 import roofingImg from "@/assets/roofer.jpg";
 
 const imageBySlug: Record<string, string> = {
-  "lumiere-nail-spa": nailsImg,
-  "ironclad-roofing": roofingImg,
-  "maison-gateau": cakeImg,
-  "elite-med-spa": medspaImg,
-  "noir-dental-studio": dentalImg,
-  "atlas-luxury-auto": autoImg,
+  "nail-salon": nailsImg,
+  "roofing-company": roofingImg,
+  "bakery": cakeImg,
+  "medspa": medspaImg,
+  "dental-clinic": dentalImg,
+  "luxury-auto": autoImg,
 };
 
 const filterDefs = [
@@ -42,10 +42,18 @@ const filters = filterDefs.map((f) => ({
 
 const Results = () => {
   const [active, setActive] = useState("All");
+  const navigate = useNavigate();
   const filtered =
     active === "All"
       ? caseStudies
       : caseStudies.filter((p) => p.category.includes(active));
+
+  const goToContact = () => {
+    navigate("/");
+    setTimeout(() => {
+      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+    }, 100);
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -76,15 +84,15 @@ const Results = () => {
           </motion.h1>
 
           <p className="text-base md:text-xl text-foreground/70 max-w-2xl">
-            Real outcomes from operators across luxury, home services,
-            healthcare, hospitality and beyond. Client identities withheld — the
+            Real outcomes from businesses across beauty, home services,
+            healthcare, food, and automotive. Client identities withheld — the
             numbers speak for themselves.
           </p>
         </div>
       </section>
 
       {/* Filters */}
-      <section className="py-10 md:py-14 border-b border-foreground/10 sticky top-[68px] bg-background/85 backdrop-blur-md z-30">
+      <section className="py-8 md:py-10 border-b border-foreground/10 sticky top-[68px] bg-background/85 backdrop-blur-md z-30">
         <div className="container mx-auto px-5 md:px-6">
           <div className="flex flex-wrap gap-2 md:gap-3">
             {filters.map((f) => {
@@ -129,7 +137,7 @@ const Results = () => {
                   transition={{ delay: (i % 6) * 0.05 }}
                 >
                   <Link
-                    to={`/case-studies/${p.slug}`}
+                    to={`/results/${p.slug}`}
                     className="group flex flex-col h-full bg-card border border-foreground/15 rounded-2xl overflow-hidden hover:border-primary transition-colors"
                   >
                     {/* Image */}
@@ -150,11 +158,10 @@ const Results = () => {
                           {p.industry}
                         </span>
                       </div>
-                      <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
+                      <div className="absolute bottom-4 left-4">
                         <div className="font-display text-4xl md:text-5xl lowercase text-primary leading-none tracking-tight drop-shadow-lg">
                           {p.metric}
                         </div>
-                        <ArrowUpRight className="w-5 h-5 text-foreground/70 group-hover:text-primary group-hover:rotate-45 transition-all" />
                       </div>
                     </div>
 
@@ -193,13 +200,13 @@ const Results = () => {
             <p className="font-display italic text-3xl md:text-5xl lowercase text-foreground">
               want results like these?
             </p>
-            <Link
-              to="/#contact"
+            <button
+              onClick={goToContact}
               className="group inline-flex items-center gap-3 bg-foreground text-background px-7 py-4 rounded-full lowercase text-sm hover:bg-primary hover:text-primary-foreground transition-colors"
             >
               start your project
               <ArrowUpRight className="w-4 h-4 group-hover:rotate-45 transition-transform" />
-            </Link>
+            </button>
           </div>
         </div>
       </section>

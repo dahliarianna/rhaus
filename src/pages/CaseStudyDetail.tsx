@@ -42,7 +42,7 @@ const CaseStudyDetail = () => {
       <article className="pt-32 md:pt-40 pb-20">
         <div className="container mx-auto px-5 md:px-6">
           <Link
-            to="/#case-studies"
+            to="/results"
             className="inline-flex items-center gap-2 font-mono-display text-[11px] md:text-xs lowercase tracking-spaced text-foreground/60 hover:text-primary mb-10"
           >
             <ArrowLeft className="w-4 h-4" /> back to results
@@ -139,7 +139,7 @@ const CaseStudyDetail = () => {
               {others.map((o) => (
                 <Link
                   key={o.slug}
-                  to={`/case-studies/${o.slug}`}
+                  to={`/results/${o.slug}`}
                   className="group border border-foreground/15 rounded-xl p-5 hover:border-primary transition-colors"
                 >
                   <div className="font-mono-display text-[10px] lowercase tracking-spaced text-primary mb-2">

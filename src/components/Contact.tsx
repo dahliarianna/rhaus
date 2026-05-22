@@ -9,9 +9,6 @@ const SUPABASE_ANON_KEY = import.meta.env.VITE_APP_SUPABASE_KEY as string;
 const Contact = () => {
   const { toast } = useToast();
   const [submitting, setSubmitting] = useState(false);
-
-  console.log("SUPABASE URL:", SUPABASE_URL);
-console.log("SUPABASE KEY:", SUPABASE_ANON_KEY);
   useEffect(() => {
     const script = document.createElement("script");
     script.src = "https://assets.calendly.com/assets/external/widget.js";
@@ -161,7 +158,7 @@ console.log("SUPABASE KEY:", SUPABASE_ANON_KEY);
               <Field label="[ company ]" name="company" placeholder="your company" />
             </div>
             <div>
-              <label className="block font-mono-display text-xs lowercase tracking-spaced text-foreground/60 mb-3">
+              <label className="block font-mono-display text-xs lowercase tracking-spaced text-foreground/60 mb-3 whitespace-nowrap overflow-hidden text-ellipsis">
                 [ what do you want to build? ]
               </label>
               <textarea

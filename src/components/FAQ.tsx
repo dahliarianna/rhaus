@@ -4,8 +4,8 @@ import { Plus, Minus } from "lucide-react";
 
 const faqs = [
   { q: "How do you price engagements?", a: "Most agencies charge more for less. Our Starter package begins at $2,000/month and already includes paid ads + social media management — services many agencies charge separately for. Higher tiers add content, email marketing, AI automations, and CRM systems built to drive real growth. Since every business is different, pricing and scope are best discussed through a consultation tailored to your goals." },
-  { q: "What industries do you specialize in?", a: "We specialize in high-ticket services, luxury brands, financial services, real estate, and premium e-commerce, with a strong focus on startups and scaling businesses." },
-  { q: "Do you guarantee results?", a: "We guarantee process and partnership. Results we forecast based on data — and we hit them, but we won't promise numbers no one can." },
+  { q: "What industries do you specialize in?", a: "From startups building momentum to Fortune 500 brands expanding their reach, we partner with businesses across multiple industries to create scalable, growth-driven marketing strategies." },
+  { q: "Do you guarantee results?", a: "We stand behind our work. If you don’t see results within 90 days, we keep working until you do." },
   { q: "How long until I see results?", a: "Expect early signal in 30 days, traction in 60–90, and compounding growth from month four." },
   { q: "Do you work internationally?", a: "Yes — we have clients across north america, europe, and asia. We're a remote-first studio." },
 ];

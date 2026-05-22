@@ -6,12 +6,12 @@ import { caseStudies } from "@/data/caseStudies";
 
 // Anonymized niche-based titles (no company names)
 const anonTitleBySlug: Record<string, string> = {
-  "lumiere-nail-spa": "luxury nail studio",
-  "ironclad-roofing": "regional roofing operator",
-  "maison-gateau": "couture cake atelier",
-  "elite-med-spa": "medical aesthetics group",
-  "noir-dental-studio": "cosmetic dental practice",
-  "atlas-luxury-auto": "exotic auto dealership",
+  "nail-salon": "luxury nail studio",
+  "roofing-company": "regional roofing operator",
+  "bakery": "custom cake atelier",
+  "medspa": "medical aesthetics group",
+  "dental-clinic": "cosmetic dental practice",
+  "luxury-auto": "exotic auto dealership",
 };
 
 export const getAnonTitle = (slug: string, fallback: string) =>
@@ -104,7 +104,7 @@ const CaseStudies = () => {
                 transition={{ delay: (i % 6) * 0.05 }}
               >
                 <Link
-                  to={`/case-studies/${p.slug}`}
+                  to={`/results/${p.slug}`}
                   className="group flex flex-col h-full bg-card border border-foreground/15 rounded-2xl p-6 md:p-8 hover:border-primary hover:bg-foreground/[0.02] transition-colors"
                 >
                   {/* Industry tag */}

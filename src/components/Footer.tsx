@@ -55,7 +55,7 @@ const Footer = () => {
   ];
 
   const resources = [
-    { label: "Insights", href: "/forum" },
+    // { label: "Insights", href: "/forum" },
     { label: "Case Studies", id: "case-studies" },
     { label: "FAQ", id: "faq" },
     { label: "Process", id: "process" },
@@ -435,7 +435,7 @@ const Footer = () => {
         <div className="mt-10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono-display lowercase tracking-spaced text-background/50">
           <span>© {year} revenhaus. all rights reserved.</span>
           <div className="flex gap-6">
-            <a href="#" className="hover:text-background">privacy</a>
+            <Link to="/privacy" className="hover:text-background">privacy</Link>
             <button
               onClick={() => setShowTerms(!showTerms)}
               className="hover:text-background lowercase"
