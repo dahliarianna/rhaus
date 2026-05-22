@@ -54,13 +54,14 @@ const Footer = () => {
     { label: "Careers", href: "#contact" },
   ];
 
-  const resources = [
+  const resources: { label: string; id?: string; href?: string }[] = [
     // { label: "Insights", href: "/forum" },
     { label: "Case Studies", id: "case-studies" },
     { label: "FAQ", id: "faq" },
     { label: "Process", id: "process" },
     { label: "Testimonials", id: "testimonials" },
   ];
+
 
   return (
     <footer className="bg-foreground text-background pt-20 pb-10">
