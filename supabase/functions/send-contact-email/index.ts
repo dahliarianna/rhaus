@@ -12,7 +12,7 @@ serve(async (req) => {
   }
 
   try {
-    const { firstName, lastName, email, company, message } = await req.json();
+    const { firstName, lastName, email, phone, company, message } = await req.json();
 
     // Validate required fields
     if (!firstName || !lastName || !email || !message) {
@@ -34,7 +34,7 @@ serve(async (req) => {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: "Revenhaus Contact Form <form.revenhaus.co>",
+        from: "Revenhaus Contact Form <support@forms.revenhaus.co>",
         to: ["support@revenhaus.co"],
         reply_to: email,
         subject: `New inquiry from ${firstName} ${lastName}`,
@@ -52,6 +52,13 @@ serve(async (req) => {
                   <a href="mailto:${email}" style="color: #e85d26;">${email}</a>
                 </td>
               </tr>
+              ${phone ? `
+              <tr>
+                <td style="padding: 10px 0; border-bottom: 1px solid #e5e5e5; color: #666; width: 120px;">Phone</td>
+                <td style="padding: 10px 0; border-bottom: 1px solid #e5e5e5; color: #111;">
+                  <a href="tel:${phone}" style="color: #e85d26;">${phone}</a>
+                </td>
+              </tr>` : ""}
               ${company ? `
               <tr>
                 <td style="padding: 10px 0; border-bottom: 1px solid #e5e5e5; color: #666;">Company</td>

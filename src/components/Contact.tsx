@@ -29,6 +29,7 @@ const Contact = () => {
       firstName: (form.elements.namedItem("first") as HTMLInputElement).value,
       lastName: (form.elements.namedItem("last") as HTMLInputElement).value,
       email: (form.elements.namedItem("email") as HTMLInputElement).value,
+      phone: (form.elements.namedItem("phone") as HTMLInputElement).value,
       company: (form.elements.namedItem("company") as HTMLInputElement).value,
       message: (form.elements.namedItem("message") as HTMLTextAreaElement).value,
     };
@@ -153,7 +154,10 @@ const Contact = () => {
               <Field label="[ last name ]" name="last" required placeholder="doe" />
             </div>
             <Field label="[ email ]" name="email" type="email" required placeholder="john@brand.com" />
-            <Field label="[ company ]" name="company" placeholder="your company" />
+            <div className="grid sm:grid-cols-2 gap-6">
+              <Field label="[ phone ]" name="phone" type="tel" placeholder="+1 (000) 000-0000" />
+              <Field label="[ company ]" name="company" placeholder="your company" />
+            </div>
             <div>
               <label className="block font-mono-display text-xs lowercase tracking-spaced text-foreground/60 mb-3">
                 [ what do you want to build? ]
