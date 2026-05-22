@@ -50,7 +50,7 @@ const CaseStudyDetail = () => {
 
           <div className="flex items-center gap-3 mb-6 font-mono-display text-[10px] md:text-xs lowercase tracking-spaced text-foreground/60">
             <span className="w-2 h-2 rounded-full bg-primary" />
-            <span>[ case study · {study.industry} ]</span>
+            <span>[ result · {study.industry} ]</span>
           </div>
 
           <motion.h1
@@ -58,7 +58,7 @@ const CaseStudyDetail = () => {
             animate={{ opacity: 1, y: 0 }}
             className="font-display text-[14vw] sm:text-[10vw] lg:text-[7vw] leading-[0.95] lowercase text-foreground tracking-tight mb-8"
           >
-            {study.name}
+            {getAnonTitle(study.slug, study.industry)}
           </motion.h1>
 
           <div className="grid md:grid-cols-3 gap-px bg-foreground/15 border border-foreground/15 rounded-xl overflow-hidden mb-16">
