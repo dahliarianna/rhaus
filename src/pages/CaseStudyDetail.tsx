@@ -121,13 +121,15 @@ const CaseStudyDetail = () => {
                 </footer>
               </blockquote>
 
-              <Link
-                to="/#contact"
+              <a
+                href="https://calendly.com/revenhaus/30min"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group flex items-center justify-between gap-3 bg-foreground text-background rounded-2xl p-6 hover:bg-primary hover:text-primary-foreground transition-colors"
               >
                 <span className="font-display text-2xl lowercase">your turn?</span>
                 <ArrowUpRight className="w-5 h-5 group-hover:rotate-45 transition-transform" />
-              </Link>
+              </a>
             </aside>
           </div>
 
