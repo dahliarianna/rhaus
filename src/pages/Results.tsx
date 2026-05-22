@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, ArrowLeft } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SEO from "@/components/SEO";
 import { caseStudies } from "@/data/caseStudies";
 import { getAnonTitle } from "@/components/CaseStudies";
 import nailsImg from "@/assets/result-nails.jpg";
@@ -55,9 +56,24 @@ const Results = () => {
     }, 100);
   };
 
+  const collectionSchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Results — Revenhaus",
+    description: "Anonymized marketing case studies across beauty, home services, medical, healthcare, and automotive.",
+    url: "https://revenhaus.co/results",
+  };
+
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Results — Anonymized Case Studies | Revenhaus"
+        description="Real outcomes from anonymized client work — ROAS, lead growth, and revenue lifts across beauty, home services, medical, and automotive."
+        path="/results"
+        jsonLd={collectionSchema}
+      />
       <Navbar />
+
 
       {/* Hero */}
       <section className="pt-32 md:pt-40 pb-12 md:pb-20 border-b border-foreground/10">
