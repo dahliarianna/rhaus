@@ -123,7 +123,13 @@ const sections = [
 const Privacy = () => {
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Privacy Policy | Revenhaus"
+        description="How Revenhaus collects, uses, and protects your information when you visit our site or contact us."
+        path="/privacy"
+      />
       <Navbar />
+
 
       <article className="pt-32 md:pt-40 pb-20">
         <div className="container mx-auto px-5 md:px-6 max-w-4xl">

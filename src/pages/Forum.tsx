@@ -220,7 +220,13 @@ const Forum = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Forum — Marketing Trends & Tactics | Revenhaus"
+        description="Discussions on paid media, creative trends, AI in marketing, attribution, and what's working for high-ticket brands."
+        path="/forum"
+      />
       <Navbar />
+
 
       <main className="pt-32 md:pt-40 pb-20">
         <div className="container mx-auto px-5 md:px-6">
