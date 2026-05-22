@@ -8,6 +8,7 @@ import NotFound from "./pages/NotFound";
 import CaseStudyDetail from "./pages/CaseStudyDetail";
 import Results from "./pages/Results";
 import Forum from "./pages/Forum";
+import Unsubscribe from "./pages/Unsubscribe";
 import { ThemeProvider } from "./components/ThemeProvider";
 
 const queryClient = new QueryClient();
@@ -24,6 +25,7 @@ const App = () => (
           <Route path="/results" element={<Results />} />
           <Route path="/case-studies/:slug" element={<CaseStudyDetail />} />
           {/* <Route path="/forum" element={<Forum />} /> */}
+          <Route path="/unsubscribe" element={<Unsubscribe />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
