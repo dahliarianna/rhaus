@@ -149,6 +149,7 @@ const Contact = () => {
                 [ what do you want to build? ]
               </label>
               <textarea
+                name="message"
                 required
                 rows={5}
                 placeholder="tell us about your project..."
