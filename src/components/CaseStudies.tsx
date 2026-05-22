@@ -131,19 +131,17 @@ const CaseStudies = () => {
                   </p>
 
                   {/* Service tags */}
-                  <div className="mt-auto flex flex-wrap gap-1.5 pt-4 border-t border-foreground/10">
-                    {p.services.map((s) => (
-                      <span
-                        key={s}
-                        className="font-mono-display text-[10px] lowercase tracking-spaced text-foreground/55"
-                      >
-                        {s}
+                  <div className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 pt-4 border-t border-foreground/10">
+                    {p.services.map((s, idx) => (
+                      <span key={s} className="flex items-center gap-2">
+                        {idx > 0 && (
+                          <span className="text-foreground/25 text-[10px]">·</span>
+                        )}
+                        <span className="font-mono-display text-[10px] lowercase tracking-spaced text-foreground/55">
+                          {s}
+                        </span>
                       </span>
-                    )).reduce<React.ReactNode[]>((acc, el, idx) => {
-                      if (idx > 0) acc.push(<span key={`d${idx}`} className="text-foreground/25 text-[10px]">·</span>);
-                      acc.push(el);
-                      return acc;
-                    }, [])}
+                    ))}
                   </div>
                 </Link>
               </motion.div>
