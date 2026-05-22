@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
 
 const Contact = () => {
   const { toast } = useToast();
@@ -17,15 +18,46 @@ const Contact = () => {
     };
   }, []);
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const form = e.target as HTMLFormElement;
+    const fd = new FormData(form);
+    const firstName = String(fd.get("first") || "").trim();
+    const lastName = String(fd.get("last") || "").trim();
+    const email = String(fd.get("email") || "").trim();
+    const company = String(fd.get("company") || "").trim();
+    const message = String(fd.get("message") || "").trim();
+
+    if (!firstName || !lastName || !email || !message) {
+      toast({ title: "Missing info", description: "Please fill in the required fields.", variant: "destructive" });
+      return;
+    }
+
     setSubmitting(true);
-    setTimeout(() => {
-      setSubmitting(false);
+    try {
+      const idempotencyKey = `contact-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+      const { error } = await supabase.functions.invoke("send-transactional-email", {
+        body: {
+          templateName: "new-contact-submission",
+          recipientEmail: "support@revenhaus.co",
+          idempotencyKey,
+          templateData: { firstName, lastName, email, company, message },
+        },
+      });
+      if (error) throw error;
       toast({ title: "Message sent", description: "We'll be in touch within 24 hours." });
-      (e.target as HTMLFormElement).reset();
-    }, 900);
+      form.reset();
+    } catch (err: any) {
+      toast({
+        title: "Could not send",
+        description: err?.message || "Please try again or email support@revenhaus.co directly.",
+        variant: "destructive",
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
+
 
   return (
     <section id="contact" className="py-14 md:py-24 bg-background">
