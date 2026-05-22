@@ -146,7 +146,7 @@ const CaseStudyDetail = () => {
                     {o.metric}
                   </div>
                   <div className="font-display text-2xl lowercase text-foreground group-hover:italic transition-all">
-                    {o.name}
+                    {getAnonTitle(o.slug, o.industry)}
                   </div>
                 </Link>
               ))}
