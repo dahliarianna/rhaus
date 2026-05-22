@@ -43,7 +43,7 @@ const CaseStudyDetail = () => {
   }
 
   const others = caseStudies.filter((c) => c.slug !== study.slug).slice(0, 3);
-  const anonTitle = getAnonTitle(study.slug);
+  const anonTitle = getAnonTitle(study.slug, study.industry);
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
