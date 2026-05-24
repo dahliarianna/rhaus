@@ -216,22 +216,23 @@ const Briefs = () => {
 const Proposals = () => {
   const { user } = useAuth();
   const [proposals, setProposals] = useState<any[]>([]);
+  const [revealed, setRevealed] = useState<Record<string, any[]>>({});
 
   const load = () => {
     if (!user) return;
     supabase.from("proposals")
-      .select("*, proposal_influencers(*, influencer:influencer_user_id(*))")
+      .select("*, proposal_influencers(influencer_user_id)")
       .eq("brand_user_id", user.id).neq("status", "draft")
       .order("created_at", { ascending: false })
-      .then(async ({ data }) => {
-        if (!data) return setProposals([]);
-        // fetch influencer profile data
-        const userIds = data.flatMap(p => p.proposal_influencers.map((pi: any) => pi.influencer_user_id));
-        // can't read influencer_profiles directly per RLS — show what backend allows (admin-pushed snapshots in notes)
-        setProposals(data);
-      });
+      .then(({ data }) => setProposals(data ?? []));
   };
   useEffect(load, [user]);
+
+  const reveal = async (proposalId: string) => {
+    const { data, error } = await supabase.rpc("get_proposal_influencers", { _proposal_id: proposalId });
+    if (error) return toast.error(error.message);
+    setRevealed((r) => ({ ...r, [proposalId]: data ?? [] }));
+  };
 
   const respond = async (id: string, status: "approved" | "declined") => {
     const { error } = await supabase.from("proposals").update({ status }).eq("id", id);
@@ -245,30 +246,68 @@ const Proposals = () => {
       <h1 className="font-display text-3xl lowercase mb-6">proposals from the agency</h1>
       {proposals.length === 0 && <div className="text-foreground/50">No proposals yet. The agency will send curated influencer packages here.</div>}
       <div className="flex flex-col gap-4">
-        {proposals.map((p) => (
-          <div key={p.id} className="border border-foreground/10 rounded-xl p-6">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <div className="font-display text-xl">{p.title}</div>
-                <div className="text-sm text-foreground/60 mt-2 whitespace-pre-wrap">{p.notes}</div>
-                <div className="mt-3 text-xs text-foreground/50">
-                  {p.proposal_influencers?.length ?? 0} influencer{p.proposal_influencers?.length === 1 ? "" : "s"} curated
+        {proposals.map((p) => {
+          const cards = revealed[p.id];
+          const count = p.proposal_influencers?.length ?? 0;
+          return (
+            <div key={p.id} className="border border-foreground/10 rounded-xl p-6">
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex-1">
+                  <div className="font-display text-xl">{p.title}</div>
+                  <div className="text-sm text-foreground/60 mt-2 whitespace-pre-wrap">{p.notes}</div>
+                  <div className="mt-3 text-xs text-foreground/50">
+                    {count} influencer{count === 1 ? "" : "s"} curated
+                  </div>
                 </div>
+                <Status s={p.status} />
               </div>
-              <Status s={p.status} />
+
+              {!cards && count > 0 && (
+                <button onClick={() => reveal(p.id)} className="mt-4 text-sm text-primary lowercase">
+                  view curated influencers →
+                </button>
+              )}
+
+              {cards && (
+                <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {cards.map((c: any) => (
+                    <div key={c.user_id} className="border border-foreground/10 rounded-lg p-4 flex gap-3">
+                      <div className="w-14 h-14 rounded-full bg-foreground/10 overflow-hidden shrink-0">
+                        {c.photo_url && <img src={c.photo_url} alt="" className="w-full h-full object-cover" />}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="font-medium truncate">{c.display_name}</div>
+                        <div className="text-xs text-foreground/50 truncate">{c.location} · {c.follower_range}</div>
+                        <div className="text-xs text-foreground/60 mt-1 truncate">{(c.niches ?? []).join(", ")}</div>
+                        <div className="text-xs text-foreground/50 mt-1 flex gap-2 flex-wrap">
+                          {c.instagram_handle && <span>IG @{c.instagram_handle}</span>}
+                          {c.tiktok_handle && <span>TT @{c.tiktok_handle}</span>}
+                          {c.youtube_handle && <span>YT @{c.youtube_handle}</span>}
+                        </div>
+                        {c.agency_pitch && (
+                          <div className="text-xs text-foreground/70 mt-2 italic border-l-2 border-primary pl-2">
+                            "{c.agency_pitch}"
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {p.status === "sent" && (
+                <div className="flex gap-2 mt-4">
+                  <button onClick={() => respond(p.id, "approved")} className="bg-primary text-primary-foreground px-4 py-2 rounded-md text-sm lowercase flex items-center gap-1">
+                    <Check className="w-4 h-4" /> approve
+                  </button>
+                  <button onClick={() => respond(p.id, "declined")} className="border border-foreground/20 px-4 py-2 rounded-md text-sm lowercase flex items-center gap-1">
+                    <X className="w-4 h-4" /> decline
+                  </button>
+                </div>
+              )}
             </div>
-            {p.status === "sent" && (
-              <div className="flex gap-2 mt-4">
-                <button onClick={() => respond(p.id, "approved")} className="bg-primary text-primary-foreground px-4 py-2 rounded-md text-sm lowercase flex items-center gap-1">
-                  <Check className="w-4 h-4" /> approve
-                </button>
-                <button onClick={() => respond(p.id, "declined")} className="border border-foreground/20 px-4 py-2 rounded-md text-sm lowercase flex items-center gap-1">
-                  <X className="w-4 h-4" /> decline
-                </button>
-              </div>
-            )}
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
