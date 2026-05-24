@@ -1,43 +1,44 @@
-## Goal
+The backend checks show two concrete issues:
 
-When a visitor clicks a result card in the home page's "results" section and then taps the back arrow on the detail page, they should land back on the home page right where they clicked — no intro replay, no scroll to top. Clicks that originate from the dedicated `/results` page must keep working exactly as they do today.
+1. **No signup trigger exists right now**
+   - `information_schema.triggers` returns no trigger on `auth.users`.
+   - So `public.handle_new_user()` exists, but nothing calls it when a user signs up.
+   - This directly explains why brand/influencer signups are not creating rows in `user_roles`.
 
-## Approach
+2. **Auth emails are not going through the branded email hook**
+   - The custom domain is verified and ready.
+   - But recent auth emails are not showing in the app’s email queue/logs, which means the auth email hook is not currently being used for signup confirmation.
+   - That is why you are still seeing the default Supabase sender/template.
 
-Tag each entry into the detail page with where it came from, then read that tag on the way back.
+## Plan
 
-### 1. Home page cards — `src/components/CaseStudies.tsx`
-- Change the `<Link to={...}>` on each card to pass router state: `state={{ from: "home" }}`.
-- No visual changes.
+1. **Repair the user role creation trigger**
+   - Recreate `public.handle_new_user()` so it safely reads `raw_user_meta_data.role`.
+   - Attach `on_auth_user_created` as an `AFTER INSERT` trigger on `auth.users`.
+   - Keep roles restricted to `brand` and `influencer` for public signup, so users cannot self-register as `admin`.
+   - Add lightweight database logging inside the trigger so future failures are visible instead of silent.
 
-### 2. Results page cards — `src/pages/Results.tsx`
-- Leave as-is (they implicitly mean "from results"). No state needed.
+2. **Backfill missing roles for already-created users**
+   - Insert missing `user_roles` rows for existing auth users whose metadata contains `role = brand` or `role = influencer`.
+   - Keep your existing admin role intact.
+   - If a user has no role metadata, do not guess their role automatically.
 
-### 3. Detail page — `src/pages/CaseStudyDetail.tsx`
-- Read `location.state?.from` via `useLocation()`.
-- Replace the static `<Link to="/results">back to results</Link>` with a button that:
-  - If `from === "home"`: `navigate("/", { state: { skipIntro: true, scrollTo: "case-studies" } })`.
-  - Otherwise: `navigate("/results")` (current behavior).
-- Update the label conditionally: "back to home" vs "back to results".
-- Keep the "other work" cards pointing to `/results/:slug` (no state — clicking one of these from a detail page should behave like a fresh results browse).
+3. **Reconnect branded auth emails**
+   - Re-scaffold or repair the auth email hook configuration using the verified project email domain.
+   - Redeploy `auth-email-hook`.
+   - Confirm the hook starts writing auth email events into `email_send_log`.
 
-### 4. Skip the hello intro on return — `src/components/HelloIntro.tsx`
-- Read `useLocation().state?.skipIntro`. If true, initialize `show` to `false` so the intro never mounts.
-- First-time home visits are unaffected (no state present).
+4. **Check for project/backend mismatch**
+   - The app code/config currently shows signs of mismatched backend identifiers and nonstandard auth environment variable names.
+   - I’ll verify the app is talking to the same active backend where `user_roles` exists.
+   - If needed, I’ll restore the frontend Supabase client configuration to the standard Lovable Cloud variables instead of the old/custom `VITE_APP_*` variables.
 
-### 5. Restore scroll position — `src/App.tsx`
-- The current `ScrollToTop` always scrolls to `(0,0)` on route change. Update it to:
-  - If `location.state?.scrollTo` is a string, find that element by id and `scrollIntoView({ behavior: "instant", block: "start" })` (fallback to top if not found yet — use a short `requestAnimationFrame` to wait for the home page to mount).
-  - Otherwise, keep the existing `window.scrollTo(0, 0)` behavior.
-
-## Out of scope
-
-- The `/results` index page and its cards.
-- Any styling/layout changes on the detail page beyond the back link's label and target.
-- Persisting exact pixel scroll offset — scrolling to the `#case-studies` section anchor is enough and matches how the rest of the site navigates.
+5. **Validate with a real test path**
+   - After changes, test that a new influencer/brand signup creates a matching `user_roles` row.
+   - Check that confirmation emails are routed through the branded email system, not the default sender.
 
 ## Technical notes
 
-- React Router v6 `Link`/`navigate` both accept a `state` option that's available via `useLocation().state` on the next page.
-- `HelloIntro` only needs to check state once on mount; no need to listen for changes.
-- Using `behavior: "instant"` (or omitting `behavior`) avoids a jarring smooth-scroll animation on back-navigation.
+- Roles stay in `user_roles`, not profiles or user metadata, which keeps admin access protected.
+- Public signup remains limited to `brand` and `influencer`.
+- Admin assignment remains manual/admin-only.
