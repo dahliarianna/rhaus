@@ -9,24 +9,27 @@ import NotFound from "./pages/NotFound";
 import Results from "./pages/Results";
 import ResultDetail from "./pages/CaseStudyDetail";
 import { ThemeProvider } from "./components/ThemeProvider";
+import { ConnectAuthProvider } from "./contexts/ConnectAuth";
+import { ProtectedRoute } from "./components/connect/ProtectedRoute";
+import ConnectAuth from "./pages/connect/ConnectAuth";
+import ConnectIndex from "./pages/connect/ConnectIndex";
+import InfluencerPortal from "./pages/connect/InfluencerPortal";
+import BrandPortal from "./pages/connect/BrandPortal";
+import AdminPortal from "./pages/connect/AdminPortal";
 
 const queryClient = new QueryClient();
 
-// Scroll to top on every route change (or to a target section when provided)
 const ScrollToTop = () => {
   const location = useLocation();
   useEffect(() => {
+    if (location.pathname.startsWith("/connect")) return;
     const target = (location.state as { scrollTo?: string } | null)?.scrollTo;
     if (target) {
       const tryScroll = (attempt = 0) => {
         const el = document.getElementById(target);
-        if (el) {
-          el.scrollIntoView({ block: "start" });
-        } else if (attempt < 10) {
-          requestAnimationFrame(() => tryScroll(attempt + 1));
-        } else {
-          window.scrollTo(0, 0);
-        }
+        if (el) el.scrollIntoView({ block: "start" });
+        else if (attempt < 10) requestAnimationFrame(() => tryScroll(attempt + 1));
+        else window.scrollTo(0, 0);
       };
       tryScroll();
       return;
@@ -43,13 +46,29 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
-          <ScrollToTop />
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/results" element={<Results />} />
-            <Route path="/results/:slug" element={<ResultDetail />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+          <ConnectAuthProvider>
+            <ScrollToTop />
+            <Routes>
+              <Route path="/" element={<Index />} />
+              <Route path="/results" element={<Results />} />
+              <Route path="/results/:slug" element={<ResultDetail />} />
+
+              {/* Revenhaus Connect portal */}
+              <Route path="/connect/auth" element={<ConnectAuth />} />
+              <Route path="/connect" element={<ConnectIndex />} />
+              <Route element={<ProtectedRoute allow={["influencer"]} />}>
+                <Route path="/connect/influencer/*" element={<InfluencerPortal />} />
+              </Route>
+              <Route element={<ProtectedRoute allow={["brand"]} />}>
+                <Route path="/connect/brand/*" element={<BrandPortal />} />
+              </Route>
+              <Route element={<ProtectedRoute allow={["admin"]} />}>
+                <Route path="/connect/admin/*" element={<AdminPortal />} />
+              </Route>
+
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </ConnectAuthProvider>
         </BrowserRouter>
       </TooltipProvider>
     </ThemeProvider>
