@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Link, useParams, useNavigate } from "react-router-dom";
+import { Link, useParams, useNavigate, useLocation } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
@@ -17,7 +17,17 @@ const stripName = (author: string) => {
 const CaseStudyDetail = () => {
   const { slug } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
+  const cameFromHome = (location.state as { from?: string } | null)?.from === "home";
   const study = slug ? getCaseStudy(slug) : undefined;
+
+  const handleBack = () => {
+    if (cameFromHome) {
+      navigate("/", { state: { skipIntro: true, scrollTo: "case-studies" } });
+    } else {
+      navigate("/results");
+    }
+  };
 
   const goToContact = () => {
     navigate("/");
@@ -68,12 +78,12 @@ const CaseStudyDetail = () => {
 
       <article className="pt-32 md:pt-40 pb-20">
         <div className="container mx-auto px-5 md:px-6">
-          <Link
-            to="/results"
+          <button
+            onClick={handleBack}
             className="inline-flex items-center gap-2 font-mono-display text-[11px] md:text-xs lowercase tracking-spaced text-foreground/60 hover:text-primary mb-10"
           >
-            <ArrowLeft className="w-4 h-4" /> back to results
-          </Link>
+            <ArrowLeft className="w-4 h-4" /> {cameFromHome ? "back to home" : "back to results"}
+          </button>
 
           <div className="flex items-center gap-3 mb-6 font-mono-display text-[10px] md:text-xs lowercase tracking-spaced text-foreground/60">
             <span className="w-2 h-2 rounded-full bg-primary" />
