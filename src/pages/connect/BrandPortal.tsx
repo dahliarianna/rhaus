@@ -285,7 +285,7 @@ const Pricing = () => {
 
   const choose = async (id: string) => {
     if (!user) return;
-    const { error } = await supabase.from("brand_profiles").update({ subscription_tier: id }).eq("user_id", user.id);
+    const { error } = await supabase.from("brand_profiles").update({ subscription_tier: id as any }).eq("user_id", user.id);
     if (error) return toast.error(error.message);
     setCurrent(id);
     toast.success("Plan updated — billing is handled by the agency.");
