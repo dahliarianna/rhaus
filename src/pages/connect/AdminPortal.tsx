@@ -290,7 +290,7 @@ const Proposals = () => {
 const Kanban = () => {
   const COLS = ["planning", "outreach", "active", "wrap_up", "complete"] as const;
   const [items, setItems] = useState<any[]>([]);
-  const load = () => supabase.from("campaigns").select("*").order("created_at", { ascending: false }).then(({ data }) => setItems(data ?? []));
+  const load = () => { supabase.from("campaigns").select("*").order("created_at", { ascending: false }).then(({ data }) => setItems(data ?? [])); };
   useEffect(load, []);
 
   const move = async (id: string, status: string) => {
