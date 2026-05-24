@@ -508,6 +508,24 @@ export type Database = {
         Args: { payload: Json; queue_name: string }
         Returns: number
       }
+      get_proposal_influencers: {
+        Args: { _proposal_id: string }
+        Returns: {
+          agency_pitch: string
+          bio: string
+          display_name: string
+          engagement_rate: number
+          follower_range: string
+          instagram_handle: string
+          location: string
+          niches: string[]
+          photo_url: string
+          tiktok_handle: string
+          user_id: string
+          x_handle: string
+          youtube_handle: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
