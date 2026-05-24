@@ -14,6 +14,177 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_notes: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          note: string
+          target_type: string
+          target_user_id: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          note: string
+          target_type: string
+          target_user_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          note?: string
+          target_type?: string
+          target_user_id?: string
+        }
+        Relationships: []
+      }
+      brand_profiles: {
+        Row: {
+          budget_range: string | null
+          campaign_goals: string | null
+          company_name: string | null
+          created_at: string
+          id: string
+          industry: string | null
+          logo_url: string | null
+          preferred_tier: Database["public"]["Enums"]["influencer_tier"] | null
+          status: Database["public"]["Enums"]["approval_status"]
+          subscription_tier: Database["public"]["Enums"]["subscription_tier"]
+          target_audience: string | null
+          updated_at: string
+          user_id: string
+          website: string | null
+        }
+        Insert: {
+          budget_range?: string | null
+          campaign_goals?: string | null
+          company_name?: string | null
+          created_at?: string
+          id?: string
+          industry?: string | null
+          logo_url?: string | null
+          preferred_tier?: Database["public"]["Enums"]["influencer_tier"] | null
+          status?: Database["public"]["Enums"]["approval_status"]
+          subscription_tier?: Database["public"]["Enums"]["subscription_tier"]
+          target_audience?: string | null
+          updated_at?: string
+          user_id: string
+          website?: string | null
+        }
+        Update: {
+          budget_range?: string | null
+          campaign_goals?: string | null
+          company_name?: string | null
+          created_at?: string
+          id?: string
+          industry?: string | null
+          logo_url?: string | null
+          preferred_tier?: Database["public"]["Enums"]["influencer_tier"] | null
+          status?: Database["public"]["Enums"]["approval_status"]
+          subscription_tier?: Database["public"]["Enums"]["subscription_tier"]
+          target_audience?: string | null
+          updated_at?: string
+          user_id?: string
+          website?: string | null
+        }
+        Relationships: []
+      }
+      campaign_briefs: {
+        Row: {
+          brand_user_id: string
+          budget: string | null
+          created_at: string
+          description: string | null
+          goals: string | null
+          id: string
+          preferred_tier: Database["public"]["Enums"]["influencer_tier"] | null
+          status: Database["public"]["Enums"]["brief_status"]
+          target_audience: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          brand_user_id: string
+          budget?: string | null
+          created_at?: string
+          description?: string | null
+          goals?: string | null
+          id?: string
+          preferred_tier?: Database["public"]["Enums"]["influencer_tier"] | null
+          status?: Database["public"]["Enums"]["brief_status"]
+          target_audience?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          brand_user_id?: string
+          budget?: string | null
+          created_at?: string
+          description?: string | null
+          goals?: string | null
+          id?: string
+          preferred_tier?: Database["public"]["Enums"]["influencer_tier"] | null
+          status?: Database["public"]["Enums"]["brief_status"]
+          target_audience?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      campaigns: {
+        Row: {
+          brand_user_id: string
+          brief_id: string | null
+          created_at: string
+          id: string
+          kanban_status: Database["public"]["Enums"]["campaign_kanban"]
+          notes: string | null
+          proposal_id: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          brand_user_id: string
+          brief_id?: string | null
+          created_at?: string
+          id?: string
+          kanban_status?: Database["public"]["Enums"]["campaign_kanban"]
+          notes?: string | null
+          proposal_id?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          brand_user_id?: string
+          brief_id?: string | null
+          created_at?: string
+          id?: string
+          kanban_status?: Database["public"]["Enums"]["campaign_kanban"]
+          notes?: string | null
+          proposal_id?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "campaigns_brief_id_fkey"
+            columns: ["brief_id"]
+            isOneToOne: false
+            referencedRelation: "campaign_briefs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaigns_proposal_id_fkey"
+            columns: ["proposal_id"]
+            isOneToOne: false
+            referencedRelation: "proposals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       email_send_log: {
         Row: {
           created_at: string
@@ -101,6 +272,184 @@ export type Database = {
         }
         Relationships: []
       }
+      influencer_profiles: {
+        Row: {
+          age_group: string | null
+          audience_demographics: Json | null
+          availability: Database["public"]["Enums"]["availability_status"]
+          bio: string | null
+          collaboration_preferences: string | null
+          created_at: string
+          display_name: string | null
+          engagement_rate: number | null
+          follower_range: string | null
+          id: string
+          instagram_handle: string | null
+          location: string | null
+          media_kit_url: string | null
+          niches: string[] | null
+          photo_url: string | null
+          status: Database["public"]["Enums"]["approval_status"]
+          tiktok_handle: string | null
+          updated_at: string
+          user_id: string
+          x_handle: string | null
+          youtube_handle: string | null
+        }
+        Insert: {
+          age_group?: string | null
+          audience_demographics?: Json | null
+          availability?: Database["public"]["Enums"]["availability_status"]
+          bio?: string | null
+          collaboration_preferences?: string | null
+          created_at?: string
+          display_name?: string | null
+          engagement_rate?: number | null
+          follower_range?: string | null
+          id?: string
+          instagram_handle?: string | null
+          location?: string | null
+          media_kit_url?: string | null
+          niches?: string[] | null
+          photo_url?: string | null
+          status?: Database["public"]["Enums"]["approval_status"]
+          tiktok_handle?: string | null
+          updated_at?: string
+          user_id: string
+          x_handle?: string | null
+          youtube_handle?: string | null
+        }
+        Update: {
+          age_group?: string | null
+          audience_demographics?: Json | null
+          availability?: Database["public"]["Enums"]["availability_status"]
+          bio?: string | null
+          collaboration_preferences?: string | null
+          created_at?: string
+          display_name?: string | null
+          engagement_rate?: number | null
+          follower_range?: string | null
+          id?: string
+          instagram_handle?: string | null
+          location?: string | null
+          media_kit_url?: string | null
+          niches?: string[] | null
+          photo_url?: string | null
+          status?: Database["public"]["Enums"]["approval_status"]
+          tiktok_handle?: string | null
+          updated_at?: string
+          user_id?: string
+          x_handle?: string | null
+          youtube_handle?: string | null
+        }
+        Relationships: []
+      }
+      notifications: {
+        Row: {
+          created_at: string
+          id: string
+          link: string | null
+          message: string | null
+          read: boolean
+          title: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          link?: string | null
+          message?: string | null
+          read?: boolean
+          title: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          link?: string | null
+          message?: string | null
+          read?: boolean
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      proposal_influencers: {
+        Row: {
+          agency_pitch: string | null
+          created_at: string
+          id: string
+          influencer_user_id: string
+          proposal_id: string
+        }
+        Insert: {
+          agency_pitch?: string | null
+          created_at?: string
+          id?: string
+          influencer_user_id: string
+          proposal_id: string
+        }
+        Update: {
+          agency_pitch?: string | null
+          created_at?: string
+          id?: string
+          influencer_user_id?: string
+          proposal_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "proposal_influencers_proposal_id_fkey"
+            columns: ["proposal_id"]
+            isOneToOne: false
+            referencedRelation: "proposals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      proposals: {
+        Row: {
+          brand_user_id: string
+          brief_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          notes: string | null
+          status: Database["public"]["Enums"]["proposal_status"]
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          brand_user_id: string
+          brief_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          notes?: string | null
+          status?: Database["public"]["Enums"]["proposal_status"]
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          brand_user_id?: string
+          brief_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          notes?: string | null
+          status?: Database["public"]["Enums"]["proposal_status"]
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "proposals_brief_id_fkey"
+            columns: ["brief_id"]
+            isOneToOne: false
+            referencedRelation: "campaign_briefs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       suppressed_emails: {
         Row: {
           created_at: string
@@ -125,6 +474,27 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -137,6 +507,13 @@ export type Database = {
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
       }
       move_to_dlq: {
         Args: {
@@ -157,7 +534,24 @@ export type Database = {
       }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "brand" | "influencer" | "admin"
+      approval_status: "pending" | "approved" | "rejected"
+      availability_status: "open" | "busy"
+      brief_status:
+        | "received"
+        | "in_review"
+        | "proposal_sent"
+        | "in_progress"
+        | "complete"
+      campaign_kanban:
+        | "planning"
+        | "outreach"
+        | "active"
+        | "wrap_up"
+        | "complete"
+      influencer_tier: "nano" | "micro" | "macro" | "mega"
+      proposal_status: "draft" | "sent" | "approved" | "declined"
+      subscription_tier: "starter" | "growth" | "pro" | "elite"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -284,6 +678,27 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["brand", "influencer", "admin"],
+      approval_status: ["pending", "approved", "rejected"],
+      availability_status: ["open", "busy"],
+      brief_status: [
+        "received",
+        "in_review",
+        "proposal_sent",
+        "in_progress",
+        "complete",
+      ],
+      campaign_kanban: [
+        "planning",
+        "outreach",
+        "active",
+        "wrap_up",
+        "complete",
+      ],
+      influencer_tier: ["nano", "micro", "macro", "mega"],
+      proposal_status: ["draft", "sent", "approved", "declined"],
+      subscription_tier: ["starter", "growth", "pro", "elite"],
+    },
   },
 } as const
