@@ -105,6 +105,7 @@ const CaseStudies = () => {
               >
                 <Link
                   to={`/results/${p.slug}`}
+                  state={{ from: "home" }}
                   className="group flex flex-col h-full bg-card border border-foreground/15 rounded-2xl p-6 md:p-8 hover:border-primary hover:bg-foreground/[0.02] transition-colors"
                 >
                   {/* Industry tag */}

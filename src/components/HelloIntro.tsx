@@ -1,13 +1,17 @@
 import { useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 
 const HelloIntro = () => {
-  const [show, setShow] = useState(true);
+  const location = useLocation();
+  const skipIntro = (location.state as { skipIntro?: boolean } | null)?.skipIntro;
+  const [show, setShow] = useState(!skipIntro);
 
   useEffect(() => {
+    if (skipIntro) return;
     const t = setTimeout(() => setShow(false), 2400);
     return () => clearTimeout(t);
-  }, []);
+  }, [skipIntro]);
 
   return (
 <AnimatePresence>

@@ -12,12 +12,27 @@ import { ThemeProvider } from "./components/ThemeProvider";
 
 const queryClient = new QueryClient();
 
-// Scroll to top on every route change
+// Scroll to top on every route change (or to a target section when provided)
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const location = useLocation();
   useEffect(() => {
+    const target = (location.state as { scrollTo?: string } | null)?.scrollTo;
+    if (target) {
+      const tryScroll = (attempt = 0) => {
+        const el = document.getElementById(target);
+        if (el) {
+          el.scrollIntoView({ block: "start" });
+        } else if (attempt < 10) {
+          requestAnimationFrame(() => tryScroll(attempt + 1));
+        } else {
+          window.scrollTo(0, 0);
+        }
+      };
+      tryScroll();
+      return;
+    }
     window.scrollTo(0, 0);
-  }, [pathname]);
+  }, [location.pathname, location.state]);
   return null;
 };
 
