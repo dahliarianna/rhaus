@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Linkedin, Instagram, Twitter, ArrowUpRight } from "lucide-react";
 
 const Footer = () => {
   const year = new Date().getFullYear();
   const [showTerms, setShowTerms] = useState(false);
+  const [showPrivacy, setShowPrivacy] = useState(false);
 
   const scrollTo = (id: string) => {
     if (window.location.pathname === "/") {
@@ -229,6 +229,146 @@ const Footer = () => {
           </div>
         </div>
 
+        {/* Privacy Policy */}
+        {showPrivacy && (
+          <div className="mb-10 border border-background/15 rounded-2xl overflow-hidden">
+            {/* Header */}
+            <div className="border-b border-background/15 px-8 py-6 flex items-center justify-between">
+              <div>
+                <div className="font-mono-display text-xs lowercase tracking-spaced text-background/50 mb-1">
+                  [ legal ]
+                </div>
+                <h4 className="font-display text-2xl md:text-3xl lowercase text-background">
+                  privacy policy
+                </h4>
+              </div>
+              <span className="font-mono-display text-xs lowercase tracking-spaced text-background/40">
+                last updated may 21, 2026
+              </span>
+            </div>
+
+            {/* Intro */}
+            <div className="px-8 py-6 border-b border-background/10 text-background/60 text-sm leading-relaxed">
+              At Revenhaus, we are committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you visit revenhaus.co.
+            </div>
+
+            {/* Sections */}
+            <div className="divide-y divide-background/10">
+              {[
+                {
+                  num: "01",
+                  title: "Information We Collect",
+                  body: (
+                    <div className="space-y-2">
+                      <p><strong className="text-background/80">Personal Information:</strong> When you fill out a contact form, we collect your name and email address so we can respond to your inquiry.</p>
+                      <p><strong className="text-background/80">Usage Data:</strong> We automatically collect information about how you interact with our website — pages visited, time on site, browser type, and device info — via cookies and analytics tools.</p>
+                    </div>
+                  ),
+                },
+                {
+                  num: "02",
+                  title: "How We Use Your Information",
+                  body: (
+                    <ul className="space-y-1.5 pl-4">
+                      {[
+                        "Respond to your inquiries and communicate about our services",
+                        "Improve and optimize our website's performance and user experience",
+                        "Understand how visitors interact with our site through aggregated analytics",
+                      ].map((item) => (
+                        <li key={item} className="flex items-start gap-2">
+                          <span className="text-primary mt-0.5">—</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ),
+                },
+                {
+                  num: "03",
+                  title: "Cookies",
+                  body: (
+                    <p>Our website uses cookies — small text files stored on your device — to analyze site traffic and enhance your browsing experience. You can instruct your browser to refuse cookies, though some parts of the site may not function properly without them.</p>
+                  ),
+                },
+                {
+                  num: "04",
+                  title: "Data Sharing",
+                  body: (
+                    <p>We do not sell, trade, or transfer your personal information to any third parties. Your data stays with us and is used solely for the purposes described in this policy.</p>
+                  ),
+                },
+                {
+                  num: "05",
+                  title: "Data Security",
+                  body: (
+                    <p>We take reasonable precautions to protect your information from unauthorized access, disclosure, or misuse. However, no method of transmission over the internet is 100% secure, and we cannot guarantee absolute security.</p>
+                  ),
+                },
+                {
+                  num: "06",
+                  title: "Third-Party Links",
+                  body: (
+                    <p>Our website may contain links to external websites. We are not responsible for the privacy practices of those sites and encourage you to review their policies before submitting any personal information.</p>
+                  ),
+                },
+                {
+                  num: "07",
+                  title: "Your Rights",
+                  body: (
+                    <ul className="space-y-1.5 pl-4">
+                      {[
+                        "Request access to the personal information we hold about you",
+                        "Request that we correct or delete your personal information",
+                        "Opt out of future communications from us at any time",
+                      ].map((item) => (
+                        <li key={item} className="flex items-start gap-2">
+                          <span className="text-primary mt-0.5">—</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ),
+                },
+                {
+                  num: "08",
+                  title: "Changes to This Policy",
+                  body: (
+                    <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated date. We encourage you to review this policy periodically.</p>
+                  ),
+                },
+                {
+                  num: "09",
+                  title: "Contact Us",
+                  body: (
+                    <p>
+                      If you have any questions about this Privacy Policy, please contact us at{" "}
+                      <a href="mailto:support@revenhaus.co" className="text-primary hover:underline">
+                        support@revenhaus.co
+                      </a>.
+                    </p>
+                  ),
+                },
+              ].map((section) => (
+                <div key={section.num} className="px-8 py-5">
+                  <div className="flex gap-6">
+                    <span className="font-mono-display text-xs tracking-spaced text-background/30 pt-0.5 shrink-0">
+                      {section.num}
+                    </span>
+                    <div className="space-y-3">
+                      <h5 className="font-display text-base lowercase text-background">
+                        {section.title}
+                      </h5>
+                      <div className="text-sm text-background/60 leading-relaxed">
+                        {section.body}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Terms & Conditions */}
         {showTerms && (
           <div className="mb-10 border border-background/15 rounded-2xl overflow-hidden">
@@ -436,9 +576,14 @@ const Footer = () => {
         <div className="mt-10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono-display lowercase tracking-spaced text-background/50">
           <span>© {year} revenhaus. all rights reserved.</span>
           <div className="flex gap-6">
-            <Link to="/privacy" className="hover:text-background">privacy</Link>
             <button
-              onClick={() => setShowTerms(!showTerms)}
+              onClick={() => { setShowPrivacy(!showPrivacy); setShowTerms(false); }}
+              className="hover:text-background lowercase"
+            >
+              {showPrivacy ? "close privacy" : "privacy"}
+            </button>
+            <button
+              onClick={() => { setShowTerms(!showTerms); setShowPrivacy(false); }}
               className="hover:text-background lowercase"
             >
               {showTerms ? "close terms" : "terms"}
