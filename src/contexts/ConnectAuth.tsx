@@ -10,7 +10,7 @@ interface Ctx {
   role: AppRole | null;
   loading: boolean;
   signOut: () => Promise<void>;
-  refreshRole: () => Promise<void>;
+  refreshRole: (uid?: string) => Promise<void>;
 }
 
 const AuthCtx = createContext<Ctx>({} as Ctx);
