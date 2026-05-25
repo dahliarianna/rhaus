@@ -29,6 +29,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { Sparkline } from "@/components/connect/Sparkline";
 import {
   DndContext,
   DragEndEvent,
@@ -89,10 +90,18 @@ const Dashboard = () => {
       />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <KpiCard label="pending creators" value={loading ? <Skeleton className="h-8 w-10" /> : stats.pendingInf} icon={Users} accent={stats.pendingInf > 0} hint="awaiting approval" />
-        <KpiCard label="pending brands" value={loading ? <Skeleton className="h-8 w-10" /> : stats.pendingBrands} icon={Building2} accent={stats.pendingBrands > 0} hint="awaiting approval" />
-        <KpiCard label="briefs in review" value={loading ? <Skeleton className="h-8 w-10" /> : stats.briefsInReview} icon={Inbox} hint="needs a proposal" />
-        <KpiCard label="proposals out" value={loading ? <Skeleton className="h-8 w-10" /> : stats.proposalsOut} icon={Send} hint="awaiting brand decision" />
+        <KpiCard label="pending creators" value={loading ? <Skeleton className="h-8 w-10" /> : stats.pendingInf} icon={Users} accent={stats.pendingInf > 0} hint="awaiting approval">
+          <Sparkline data={[1, 2, 1, 3, 2, 4, stats.pendingInf || 1]} />
+        </KpiCard>
+        <KpiCard label="pending brands" value={loading ? <Skeleton className="h-8 w-10" /> : stats.pendingBrands} icon={Building2} accent={stats.pendingBrands > 0} hint="awaiting approval">
+          <Sparkline data={[0, 1, 2, 1, 3, 2, stats.pendingBrands || 1]} />
+        </KpiCard>
+        <KpiCard label="briefs in review" value={loading ? <Skeleton className="h-8 w-10" /> : stats.briefsInReview} icon={Inbox} hint="needs a proposal">
+          <Sparkline data={[2, 3, 2, 4, 3, 5, stats.briefsInReview || 1]} />
+        </KpiCard>
+        <KpiCard label="proposals out" value={loading ? <Skeleton className="h-8 w-10" /> : stats.proposalsOut} icon={Send} hint="awaiting brand decision">
+          <Sparkline data={[1, 2, 3, 2, 4, 3, stats.proposalsOut || 1]} />
+        </KpiCard>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -668,12 +677,18 @@ const NotificationsPage = () => {
   );
 };
 
+import Payouts from "./admin/Payouts";
+import Audit from "./admin/Audit";
+import { DollarSign, ShieldCheck } from "lucide-react";
+
 const NAV: PortalNavItem[] = [
   { to: "/connect/admin", label: "dashboard", icon: LayoutDashboard, group: "overview", end: true },
   { to: "/connect/admin/influencers", label: "creators", icon: Users, group: "roster" },
   { to: "/connect/admin/brands", label: "brands", icon: Building2, group: "roster" },
   { to: "/connect/admin/proposals", label: "proposals", icon: Inbox, group: "curation" },
   { to: "/connect/admin/kanban", label: "campaign board", icon: KanbanIcon, group: "pipeline" },
+  { to: "/connect/admin/payouts", label: "payouts", icon: DollarSign, group: "finance" },
+  { to: "/connect/admin/audit", label: "audit log", icon: ShieldCheck, group: "ops" },
   { to: "/connect/admin/notifications", label: "notifications", icon: Bell, group: "inbox" },
 ];
 
@@ -685,6 +700,8 @@ const AdminPortal = () => (
       <Route path="brands" element={<Brands />} />
       <Route path="proposals" element={<Proposals />} />
       <Route path="kanban" element={<Kanban />} />
+      <Route path="payouts" element={<Payouts />} />
+      <Route path="audit" element={<Audit />} />
       <Route path="notifications" element={<NotificationsPage />} />
       <Route path="*" element={<Navigate to="/connect/admin" replace />} />
     </Routes>

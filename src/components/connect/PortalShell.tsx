@@ -41,6 +41,7 @@ import {
 } from "@/components/ui/popover";
 import ThemeToggle from "@/components/ThemeToggle";
 import { formatDistanceToNow } from "date-fns";
+import { CommandPalette, CommandTriggerButton, useCommandPalette } from "@/components/connect/CommandPalette";
 
 export interface PortalNavItem {
   to: string;
@@ -237,6 +238,7 @@ export const PortalShell = ({
   nav: PortalNavItem[];
   children: ReactNode;
 }) => {
+  const { open, setOpen } = useCommandPalette();
   return (
     <SidebarProvider>
       <div className="min-h-screen flex w-full bg-background text-foreground">
@@ -268,15 +270,7 @@ export const PortalShell = ({
         <div className="flex-1 flex flex-col min-w-0">
           <header className="sticky top-0 z-20 h-14 border-b border-foreground/10 bg-background/80 backdrop-blur-md flex items-center gap-3 px-4">
             <SidebarTrigger className="-ml-1" />
-            <div className="hidden md:flex items-center gap-2 flex-1 max-w-md ml-2">
-              <div className="relative w-full">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-foreground/40" />
-                <input
-                  placeholder="Search…"
-                  className="w-full h-9 pl-9 pr-3 rounded-md bg-foreground/5 border border-transparent focus:border-foreground/15 outline-none text-sm placeholder:text-foreground/40"
-                />
-              </div>
-            </div>
+            <CommandTriggerButton onOpen={() => setOpen(true)} />
             <div className="flex-1 md:hidden" />
             <ThemeToggle />
             <NotificationsBell />
@@ -288,6 +282,7 @@ export const PortalShell = ({
           </main>
         </div>
       </div>
+      <CommandPalette open={open} setOpen={setOpen} />
     </SidebarProvider>
   );
 };

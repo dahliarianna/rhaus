@@ -33,6 +33,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { formatDistanceToNow } from "date-fns";
+import { Sparkline } from "@/components/connect/Sparkline";
 
 const NICHES = ["Lifestyle", "Beauty", "Tech", "Fitness", "Fashion", "Food", "Travel", "Gaming", "Finance", "Parenting"];
 const FOLLOWER_RANGES = ["<10K (Nano)", "10K–100K (Micro)", "100K–1M (Macro)", "1M+ (Mega)"];
@@ -118,13 +119,17 @@ const Dashboard = () => {
           value={loading ? <Skeleton className="h-8 w-10" /> : opportunities.length}
           icon={Sparkles}
           hint="proposals you're in"
-        />
+        >
+          <Sparkline data={[0, 1, 1, 2, 1, 3, opportunities.length || 1]} />
+        </KpiCard>
         <KpiCard
           label="active campaigns"
           value={loading ? <Skeleton className="h-8 w-10" /> : opportunities.filter((o) => o.proposals?.status === "approved").length}
           icon={Briefcase}
           hint="approved by brand"
-        />
+        >
+          <Sparkline data={[0, 0, 1, 1, 2, 2, opportunities.filter((o) => o.proposals?.status === "approved").length || 1]} />
+        </KpiCard>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -527,12 +532,17 @@ const Notifications = () => {
 };
 
 import MediaKitPreview from "./influencer/MediaKitPreview";
+import Earnings from "./influencer/Earnings";
+import Messages from "./influencer/Messages";
+import { DollarSign, MessageSquare } from "lucide-react";
 
 const NAV: PortalNavItem[] = [
   { to: "/connect/influencer", label: "dashboard", icon: LayoutDashboard, group: "workspace", end: true },
   { to: "/connect/influencer/profile", label: "profile", icon: UserIcon, group: "workspace" },
   { to: "/connect/influencer/media-kit", label: "media kit", icon: FileText, group: "workspace" },
   { to: "/connect/influencer/opportunities", label: "opportunities", icon: Sparkles, group: "campaigns" },
+  { to: "/connect/influencer/earnings", label: "earnings", icon: DollarSign, group: "campaigns" },
+  { to: "/connect/influencer/messages", label: "messages", icon: MessageSquare, group: "inbox" },
   { to: "/connect/influencer/notifications", label: "notifications", icon: Bell, group: "inbox" },
 ];
 
@@ -543,6 +553,8 @@ const InfluencerPortal = () => (
       <Route path="profile" element={<ProfileEditor />} />
       <Route path="media-kit" element={<MediaKitPreview />} />
       <Route path="opportunities" element={<Opportunities />} />
+      <Route path="earnings" element={<Earnings />} />
+      <Route path="messages" element={<Messages />} />
       <Route path="notifications" element={<Notifications />} />
       <Route path="*" element={<Navigate to="/connect/influencer" replace />} />
     </Routes>
