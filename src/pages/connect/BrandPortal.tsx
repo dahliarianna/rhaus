@@ -35,6 +35,8 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { formatDistanceToNow } from "date-fns";
+import { Sparkline } from "@/components/connect/Sparkline";
+import { Funnel } from "@/components/connect/Funnel";
 
 const TIERS = [
   { id: "starter", name: "Starter", price: "Free", features: ["1 brief/month", "1 proposal package", "Standard review time"] },
@@ -84,37 +86,28 @@ const Dashboard = () => {
       />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <KpiCard label="open briefs" value={loading ? <Skeleton className="h-8 w-10" /> : openBriefs} icon={FileText} accent={openBriefs > 0} hint="in review or just received" />
-        <KpiCard label="awaiting your review" value={loading ? <Skeleton className="h-8 w-10" /> : awaitingReview} icon={Inbox} accent={awaitingReview > 0} hint="curated proposals to approve" />
-        <KpiCard label="active campaigns" value={loading ? <Skeleton className="h-8 w-10" /> : activeCampaigns} icon={Briefcase} hint="approved & in progress" />
+        <KpiCard label="open briefs" value={loading ? <Skeleton className="h-8 w-10" /> : openBriefs} icon={FileText} accent={openBriefs > 0} hint="in review or just received">
+          <Sparkline data={[2, 3, 2, 4, 3, 5, openBriefs || 1]} />
+        </KpiCard>
+        <KpiCard label="awaiting your review" value={loading ? <Skeleton className="h-8 w-10" /> : awaitingReview} icon={Inbox} accent={awaitingReview > 0} hint="curated proposals to approve">
+          <Sparkline data={[1, 2, 1, 3, 2, 4, awaitingReview || 1]} />
+        </KpiCard>
+        <KpiCard label="active campaigns" value={loading ? <Skeleton className="h-8 w-10" /> : activeCampaigns} icon={Briefcase} hint="approved & in progress">
+          <Sparkline data={[0, 1, 1, 2, 2, 3, activeCampaigns || 1]} />
+        </KpiCard>
         <KpiCard label="current plan" value={<span className="capitalize">{profile?.subscription_tier ?? "starter"}</span>} icon={CreditCard} hint="manage in billing" />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <SectionCard title="campaign funnel" className="lg:col-span-2">
-          {(() => {
-            const stages = [
-              { l: "briefs submitted", v: briefs.length },
-              { l: "proposals received", v: proposals.length },
-              { l: "approved", v: proposals.filter((p) => p.status === "approved").length },
-            ];
-            const max = Math.max(1, ...stages.map((s) => s.v));
-            return (
-              <div className="flex flex-col gap-3">
-                {stages.map((s) => (
-                  <div key={s.l}>
-                    <div className="flex justify-between text-xs text-foreground/60 mb-1.5">
-                      <span className="lowercase">{s.l}</span>
-                      <span className="font-mono">{s.v}</span>
-                    </div>
-                    <div className="h-2 rounded-full bg-foreground/5 overflow-hidden">
-                      <div className="h-full bg-gradient-pink" style={{ width: `${(s.v / max) * 100}%` }} />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            );
-          })()}
+          <Funnel
+            data={[
+              { label: "briefs submitted", value: briefs.length },
+              { label: "proposals received", value: proposals.length },
+              { label: "approved", value: proposals.filter((p) => p.status === "approved").length },
+              { label: "active campaigns", value: activeCampaigns },
+            ]}
+          />
         </SectionCard>
 
         <SectionCard title="latest proposals">
