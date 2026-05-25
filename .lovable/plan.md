@@ -1,38 +1,39 @@
-## Problem
+## Root cause
 
-After clicking "create account" on `/connect/auth`, the app navigates to `/connect/route`, which immediately redirects back to `/connect/auth`. Two root causes:
+`user_roles` has a **restrictive** policy named `Block non-admin role writes` defined for command `ALL`. In Postgres RLS, a restrictive `ALL` policy is enforced on `SELECT` too. Its USING clause requires the caller to be admin (or unauthenticated), so brand and influencer users get an empty result when reading their own row — even though the permissive `Users can read own roles` policy would otherwise allow it.
 
-1. **Email confirmation required**: `supabase.auth.signUp` returns no session when confirmation is on. `ConnectIndex` sees `user === null` and sends you back to `/connect/auth`.
-2. **Stale closure in `refreshRole`**: even when a session is returned, `refreshRole()` checks the `user` from context state, which is still `null` at that instant (the `onAuthStateChange` callback hasn't flushed yet). So the role is never fetched and `ConnectIndex` sees `role === null` and falls through to `/connect/auth`.
+The client then sees `role === null`, ConnectIndex polls 6 times, and shows "No role assigned to this account."
 
-## Fix
+Confirmed: all 3 existing users have correct rows in `user_roles` (dahliawhite24 → influencer, tommynguyen401 → brand, dahliarianna → admin). The bug is purely in the read policy.
 
-### 1. `supabase--configure_auth`
-Turn on auto-confirm signups for Revenhaus Connect so the first session is issued immediately on signup (matches the current product expectation of "create account → go straight to portal"). If you want email verification instead, we'll keep it off and take the alternative path below.
+## Fix (single migration)
 
-### 2. `src/contexts/ConnectAuth.tsx`
-- Change `fetchRole` to be callable with an explicit `uid` and to also set/clear loading appropriately.
-- Expose `refreshRole(uid?: string)` that uses the passed `uid` first, falling back to current `user.id`. This removes the stale-closure bug.
+Drop the over-broad restrictive policy and replace it with restrictive policies scoped to write commands only, preserving the original security intent (non-admins cannot insert/update/delete roles; the SECURITY DEFINER `handle_new_user` trigger still works because it runs with `auth.uid() IS NULL`).
 
-### 3. `src/pages/connect/ConnectAuth.tsx`
-- After `signUp`, read the returned `data.user` / `data.session`:
-  - If a `session` exists → `await refreshRole(data.user.id)` then `nav("/connect/route")`.
-  - If no `session` (confirmation required) → show "Check your email to confirm your account" and stay on the auth page; do not navigate.
-- After `signInWithPassword`, pass `data.user.id` into `refreshRole(data.user.id)` before navigating.
-- Add a small "waiting for role" guard: if `refreshRole` resolved with no role (trigger lag), retry once after 400ms before navigating.
+```sql
+DROP POLICY IF EXISTS "Block non-admin role writes" ON public.user_roles;
 
-### 4. `src/pages/connect/ConnectIndex.tsx`
-- While `user` exists but `role` is still `null` (trigger hasn't populated `user_roles` yet on a brand new account), show the existing "Loading…" state instead of redirecting to `/connect/auth`. Add a 3s timeout that then falls back to `/connect/auth` with a toast so we don't hang forever on a truly missing role.
+CREATE POLICY "Block non-admin role inserts"
+  ON public.user_roles AS RESTRICTIVE FOR INSERT TO authenticated
+  WITH CHECK (public.has_role(auth.uid(), 'admin'::public.app_role) OR auth.uid() IS NULL);
+
+CREATE POLICY "Block non-admin role updates"
+  ON public.user_roles AS RESTRICTIVE FOR UPDATE TO authenticated
+  USING (public.has_role(auth.uid(), 'admin'::public.app_role) OR auth.uid() IS NULL)
+  WITH CHECK (public.has_role(auth.uid(), 'admin'::public.app_role) OR auth.uid() IS NULL);
+
+CREATE POLICY "Block non-admin role deletes"
+  ON public.user_roles AS RESTRICTIVE FOR DELETE TO authenticated
+  USING (public.has_role(auth.uid(), 'admin'::public.app_role) OR auth.uid() IS NULL);
+```
+
+After this, the permissive `Users can read own roles` policy is no longer overridden on SELECT, so brands and influencers can read their own role row and the portal redirect resolves normally.
 
 ## Out of scope
 
-- No DB schema or trigger changes — the `handle_new_user` trigger already inserts the correct role from `raw_user_meta_data.role`.
-- No portal UI changes.
-- No new packages.
+- No client code changes — the existing polling in `ConnectIndex.tsx` and `refreshRole(uid)` already handle the rest correctly.
+- No changes to admin write rules or the trigger.
 
 ## Files touched
 
-- `src/contexts/ConnectAuth.tsx` (refreshRole signature)
-- `src/pages/connect/ConnectAuth.tsx` (post-signup/signin flow)
-- `src/pages/connect/ConnectIndex.tsx` (don't bounce while role loads)
-- Auth setting via `supabase--configure_auth` (auto-confirm on)
+- One new SQL migration under `supabase/migrations/`.
