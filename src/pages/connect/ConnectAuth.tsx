@@ -40,12 +40,12 @@ const ConnectAuth = () => {
         if (error) throw error;
         await refreshRole();
         toast.success("Account created");
-        nav("/connect");
+        nav("/connect/route");
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
         await refreshRole();
-        nav("/connect");
+        nav("/connect/route");
       }
     } catch (err: any) {
       toast.error(err.message ?? "Auth error");
