@@ -50,6 +50,7 @@ const Footer = () => {
     { label: "About Us", id: "about" },
     { label: "Services", id: "services" },
     { label: "Results", id: "case-studies" },
+    { label: "Revenhaus Connect", href: "/connect" },
     { label: "Contact", id: "contact" },
     { label: "Careers", href: "#contact" },
   ];
