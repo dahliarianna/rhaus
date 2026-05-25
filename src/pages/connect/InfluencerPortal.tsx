@@ -526,9 +526,12 @@ const Notifications = () => {
   );
 };
 
+import MediaKitPreview from "./influencer/MediaKitPreview";
+
 const NAV: PortalNavItem[] = [
   { to: "/connect/influencer", label: "dashboard", icon: LayoutDashboard, group: "workspace", end: true },
   { to: "/connect/influencer/profile", label: "profile", icon: UserIcon, group: "workspace" },
+  { to: "/connect/influencer/media-kit", label: "media kit", icon: FileText, group: "workspace" },
   { to: "/connect/influencer/opportunities", label: "opportunities", icon: Sparkles, group: "campaigns" },
   { to: "/connect/influencer/notifications", label: "notifications", icon: Bell, group: "inbox" },
 ];
@@ -538,6 +541,7 @@ const InfluencerPortal = () => (
     <Routes>
       <Route index element={<Dashboard />} />
       <Route path="profile" element={<ProfileEditor />} />
+      <Route path="media-kit" element={<MediaKitPreview />} />
       <Route path="opportunities" element={<Opportunities />} />
       <Route path="notifications" element={<Notifications />} />
       <Route path="*" element={<Navigate to="/connect/influencer" replace />} />

@@ -50,6 +50,7 @@ const Footer = () => {
     { label: "About Us", id: "about" },
     { label: "Services", id: "services" },
     { label: "Results", id: "case-studies" },
+    { label: "Revenhaus Connect", href: "/connect" },
     { label: "Contact", id: "contact" },
     { label: "Careers", href: "#contact" },
   ];
@@ -140,6 +141,13 @@ const Footer = () => {
                     >
                       {c.label}
                     </button>
+                  ) : c.href?.startsWith("/") ? (
+                    <Link
+                      to={c.href}
+                      className="lowercase text-background/80 hover:text-primary transition-colors text-sm"
+                    >
+                      {c.label}
+                    </Link>
                   ) : (
                     <a
                       href={c.href}

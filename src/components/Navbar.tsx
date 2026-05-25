@@ -35,6 +35,7 @@ const Navbar = () => {
     { label: "about", id: "about" },
     { label: "services", id: "services" },
     { label: "results", route: "/results" },
+    { label: "connect", route: "/connect" },
     { label: "contact", id: "contact" },
   ];
 
