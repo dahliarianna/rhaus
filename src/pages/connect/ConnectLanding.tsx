@@ -46,10 +46,16 @@ const faqs = [
 ];
 
 const ConnectLanding = () => {
-  const { user, role } = useAuth();
+  const { user, role, loading } = useAuth();
+
+  // Signed-in users with a role get sent straight to their portal.
+  if (!loading && user && role) {
+    return <Navigate to={`/connect/${role}`} replace />;
+  }
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+
       <SEO
         title="Revenhaus Connect — Creator + Brand Operating System"
         description="The curated creator marketplace and campaign workspace behind Revenhaus's 4x+ ROAS campaigns. For high-ticket brands and serious creators."
