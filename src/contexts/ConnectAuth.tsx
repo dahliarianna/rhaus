@@ -62,8 +62,9 @@ export const ConnectAuthProvider = ({ children }: { children: ReactNode }) => {
         signOut: async () => {
           await supabase.auth.signOut();
         },
-        refreshRole: async () => {
-          if (user) await fetchRole(user.id);
+        refreshRole: async (uid?: string) => {
+          const id = uid ?? user?.id;
+          if (id) await fetchRole(id);
         },
       }}
     >
