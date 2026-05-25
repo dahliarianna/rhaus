@@ -32,19 +32,25 @@ const ConnectAuth = () => {
           toast.error(parsed.error.issues[0].message);
           return;
         }
-        const { error } = await supabase.auth.signUp({
+        const { data, error } = await supabase.auth.signUp({
           email,
           password,
           options: { data: { role }, emailRedirectTo: `${window.location.origin}/connect` },
         });
         if (error) throw error;
-        await refreshRole();
+        if (!data.session) {
+          toast.success("Check your email to confirm your account");
+          return;
+        }
+        // brief wait for handle_new_user trigger to populate user_roles
+        await new Promise((r) => setTimeout(r, 250));
+        await refreshRole(data.user!.id);
         toast.success("Account created");
         nav("/connect/route");
       } else {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        await refreshRole();
+        await refreshRole(data.user!.id);
         nav("/connect/route");
       }
     } catch (err: any) {
