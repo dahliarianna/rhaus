@@ -103,7 +103,7 @@ const ConnectLanding = () => {
                 get started <ArrowUpRight className="w-4 h-4 group-hover:rotate-45 transition-transform" />
               </Link>
               <Link
-                to="/connect/auth"
+                to="/connect/auth?mode=signin"
                 className="inline-flex items-center gap-2 border border-foreground/20 px-6 py-3.5 rounded-full lowercase text-sm hover:border-foreground transition-colors"
               >
                 sign in
