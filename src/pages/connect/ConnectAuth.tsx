@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/ConnectAuth";
@@ -12,10 +12,12 @@ const schema = z.object({
 });
 
 const ConnectAuth = () => {
-  const [mode, setMode] = useState<"signin" | "signup">("signup");
+  const [params] = useSearchParams();
+  const initialRole = (params.get("role") === "influencer" ? "influencer" : "brand") as "brand" | "influencer";
+  const [mode, setMode] = useState<"signin" | "signup">(params.get("mode") === "signin" ? "signin" : "signup");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState<"brand" | "influencer">("brand");
+  const [role, setRole] = useState<"brand" | "influencer">(initialRole);
   const [busy, setBusy] = useState(false);
   const nav = useNavigate();
   const { refreshRole } = useAuth();
