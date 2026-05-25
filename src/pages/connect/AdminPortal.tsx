@@ -668,12 +668,18 @@ const NotificationsPage = () => {
   );
 };
 
+import Payouts from "./admin/Payouts";
+import Audit from "./admin/Audit";
+import { DollarSign, ShieldCheck } from "lucide-react";
+
 const NAV: PortalNavItem[] = [
   { to: "/connect/admin", label: "dashboard", icon: LayoutDashboard, group: "overview", end: true },
   { to: "/connect/admin/influencers", label: "creators", icon: Users, group: "roster" },
   { to: "/connect/admin/brands", label: "brands", icon: Building2, group: "roster" },
   { to: "/connect/admin/proposals", label: "proposals", icon: Inbox, group: "curation" },
   { to: "/connect/admin/kanban", label: "campaign board", icon: KanbanIcon, group: "pipeline" },
+  { to: "/connect/admin/payouts", label: "payouts", icon: DollarSign, group: "finance" },
+  { to: "/connect/admin/audit", label: "audit log", icon: ShieldCheck, group: "ops" },
   { to: "/connect/admin/notifications", label: "notifications", icon: Bell, group: "inbox" },
 ];
 
@@ -685,6 +691,8 @@ const AdminPortal = () => (
       <Route path="brands" element={<Brands />} />
       <Route path="proposals" element={<Proposals />} />
       <Route path="kanban" element={<Kanban />} />
+      <Route path="payouts" element={<Payouts />} />
+      <Route path="audit" element={<Audit />} />
       <Route path="notifications" element={<NotificationsPage />} />
       <Route path="*" element={<Navigate to="/connect/admin" replace />} />
     </Routes>
