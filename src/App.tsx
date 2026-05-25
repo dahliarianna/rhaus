@@ -13,6 +13,7 @@ import { ConnectAuthProvider } from "./contexts/ConnectAuth";
 import { ProtectedRoute } from "./components/connect/ProtectedRoute";
 import ConnectAuth from "./pages/connect/ConnectAuth";
 import ConnectIndex from "./pages/connect/ConnectIndex";
+import ConnectLanding from "./pages/connect/ConnectLanding";
 import InfluencerPortal from "./pages/connect/InfluencerPortal";
 import BrandPortal from "./pages/connect/BrandPortal";
 import AdminPortal from "./pages/connect/AdminPortal";
@@ -55,7 +56,8 @@ const App = () => (
 
               {/* Revenhaus Connect portal */}
               <Route path="/connect/auth" element={<ConnectAuth />} />
-              <Route path="/connect" element={<ConnectIndex />} />
+              <Route path="/connect" element={<ConnectLanding />} />
+              <Route path="/connect/route" element={<ConnectIndex />} />
               <Route element={<ProtectedRoute allow={["influencer"]} />}>
                 <Route path="/connect/influencer/*" element={<InfluencerPortal />} />
               </Route>

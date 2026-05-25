@@ -10,6 +10,7 @@ import StatementMarquee from "@/components/StatementMarquee";
 import FAQ from "@/components/FAQ";
 import GuaranteeBanner from "@/components/GuaranteeBanner";
 import Contact from "@/components/Contact";
+import ConnectTeaser from "@/components/ConnectTeaser";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 
