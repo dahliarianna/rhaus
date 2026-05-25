@@ -141,6 +141,13 @@ const Footer = () => {
                     >
                       {c.label}
                     </button>
+                  ) : c.href?.startsWith("/") ? (
+                    <Link
+                      to={c.href}
+                      className="lowercase text-background/80 hover:text-primary transition-colors text-sm"
+                    >
+                      {c.label}
+                    </Link>
                   ) : (
                     <a
                       href={c.href}
