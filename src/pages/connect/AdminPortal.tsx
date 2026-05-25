@@ -618,7 +618,7 @@ const Kanban = () => {
   const [items, setItems] = useState<any[]>([]);
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }));
   const load = () => supabase.from("campaigns").select("*").order("created_at", { ascending: false }).then(({ data }) => setItems(data ?? []));
-  useEffect(load, []);
+  useEffect(() => { load(); }, []);
 
   const onDragEnd = async (e: DragEndEvent) => {
     if (!e.over) return;
