@@ -50,6 +50,7 @@ const Index = () => {
       <Process />
       <Services />
       <CaseStudies />
+      <ConnectTeaser />
       <Testimonials />
       <StatementMarquee />
       <FAQ />
