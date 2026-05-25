@@ -527,12 +527,17 @@ const Notifications = () => {
 };
 
 import MediaKitPreview from "./influencer/MediaKitPreview";
+import Earnings from "./influencer/Earnings";
+import Messages from "./influencer/Messages";
+import { DollarSign, MessageSquare } from "lucide-react";
 
 const NAV: PortalNavItem[] = [
   { to: "/connect/influencer", label: "dashboard", icon: LayoutDashboard, group: "workspace", end: true },
   { to: "/connect/influencer/profile", label: "profile", icon: UserIcon, group: "workspace" },
   { to: "/connect/influencer/media-kit", label: "media kit", icon: FileText, group: "workspace" },
   { to: "/connect/influencer/opportunities", label: "opportunities", icon: Sparkles, group: "campaigns" },
+  { to: "/connect/influencer/earnings", label: "earnings", icon: DollarSign, group: "campaigns" },
+  { to: "/connect/influencer/messages", label: "messages", icon: MessageSquare, group: "inbox" },
   { to: "/connect/influencer/notifications", label: "notifications", icon: Bell, group: "inbox" },
 ];
 
@@ -543,6 +548,8 @@ const InfluencerPortal = () => (
       <Route path="profile" element={<ProfileEditor />} />
       <Route path="media-kit" element={<MediaKitPreview />} />
       <Route path="opportunities" element={<Opportunities />} />
+      <Route path="earnings" element={<Earnings />} />
+      <Route path="messages" element={<Messages />} />
       <Route path="notifications" element={<Notifications />} />
       <Route path="*" element={<Navigate to="/connect/influencer" replace />} />
     </Routes>

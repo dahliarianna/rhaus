@@ -637,11 +637,17 @@ const Notifications = () => {
   );
 };
 
+import Shortlists from "./brand/Shortlists";
+import Campaigns from "./brand/Campaigns";
+import { Kanban as KanbanIcon } from "lucide-react";
+
 const NAV: PortalNavItem[] = [
   { to: "/connect/brand", label: "dashboard", icon: LayoutDashboard, group: "workspace", end: true },
   { to: "/connect/brand/discover", label: "discover", icon: Users, group: "workspace" },
+  { to: "/connect/brand/shortlists", label: "shortlists", icon: Sparkles, group: "workspace" },
   { to: "/connect/brand/briefs", label: "briefs", icon: FileText, group: "campaigns" },
   { to: "/connect/brand/proposals", label: "proposals", icon: Inbox, group: "campaigns" },
+  { to: "/connect/brand/campaigns", label: "campaigns", icon: KanbanIcon, group: "campaigns" },
   { to: "/connect/brand/profile", label: "company", icon: Building2, group: "settings" },
   { to: "/connect/brand/billing", label: "billing", icon: CreditCard, group: "settings" },
   { to: "/connect/brand/notifications", label: "notifications", icon: Bell, group: "inbox" },
@@ -652,8 +658,10 @@ const BrandPortal = () => (
     <Routes>
       <Route index element={<Dashboard />} />
       <Route path="discover" element={<Discover />} />
+      <Route path="shortlists" element={<Shortlists />} />
       <Route path="briefs" element={<Briefs />} />
       <Route path="proposals" element={<Proposals />} />
+      <Route path="campaigns" element={<Campaigns />} />
       <Route path="profile" element={<BrandProfile />} />
       <Route path="billing" element={<Billing />} />
       <Route path="notifications" element={<Notifications />} />
