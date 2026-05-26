@@ -6,13 +6,11 @@ import {
   Sparkles,
   Building2,
   Users,
-  Search,
   FileText,
   Send,
   Briefcase,
   CreditCard,
   Activity,
-  MessageSquare,
   Zap,
   TrendingUp,
   Target,
@@ -60,13 +58,13 @@ const PortraitRow = ({ direction = 1, offset = 0 }: { direction?: 1 | -1; offset
         {items.map((src, i) => (
           <div
             key={i}
-            className="relative shrink-0 w-28 h-36 md:w-32 md:h-44 rounded-xl overflow-hidden border border-[hsl(160_30%_40%/0.3)] group"
+            className="relative shrink-0 w-28 h-36 md:w-32 md:h-44 rounded-xl overflow-hidden border border-border/40 group"
           >
             <img src={src} alt="" loading="lazy" className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[hsl(210_55%_6%)] via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
             <div className="absolute bottom-2 left-2 right-2 flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-[hsl(160_80%_55%)] shadow-[0_0_8px_hsl(160_80%_55%)]" />
-              <span className="text-[9px] font-mono uppercase tracking-wider text-[hsl(160_30%_85%)]">live</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_hsl(var(--primary))]" />
+              <span className="text-[9px] font-mono uppercase tracking-wider text-foreground/80">live</span>
             </div>
           </div>
         ))}
@@ -89,37 +87,18 @@ const ConnectLanding = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[hsl(210_55%_6%)] text-[hsl(160_30%_94%)]">
+    <div className="min-h-screen bg-background text-foreground">
       <SEO
         title="Revenhaus Connect — Where Brands Meet High-Converting Creators"
         description="The connect platform pairing high-ticket brands with creators that actually convert. Briefs in, campaigns out."
         path="/connect"
       />
 
-      {/* Local nav with mint accent */}
-      <nav className="fixed top-0 inset-x-0 z-50 bg-[hsl(210_55%_6%/0.85)] backdrop-blur-md border-b border-[hsl(160_30%_25%/0.4)]">
-        <div className="container mx-auto px-6 py-4 flex items-center justify-between">
-          <Link to="/connect" className="flex items-center gap-2 group">
-            <span className="w-2.5 h-2.5 rounded-full bg-[hsl(160_80%_55%)] shadow-[0_0_15px_hsl(160_80%_55%)]" />
-            <span className="font-display text-2xl tracking-tight lowercase inline-flex items-baseline gap-1.5">
-              revenhaus
-              <span className="text-[hsl(160_80%_55%)] text-[0.6rem] font-semibold tracking-wider uppercase relative -top-2">
-                connect
-              </span>
-            </span>
-          </Link>
-          <Link
-            to="/"
-            className="text-xs lowercase text-[hsl(160_20%_60%)] hover:text-[hsl(160_30%_94%)] transition-colors font-mono tracking-spaced"
-          >
-            ← revenhaus.co
-          </Link>
-        </div>
-      </nav>
+      <ConnectNavbar />
 
       {/* Continue bar */}
       {user && role && (
-        <div className="fixed top-[68px] inset-x-0 z-40 bg-[hsl(160_80%_55%)] text-[hsl(210_50%_8%)]">
+        <div className="fixed top-[68px] inset-x-0 z-40 bg-primary text-primary-foreground">
           <div className="container mx-auto px-6 py-2.5 flex items-center justify-between text-sm">
             <span className="lowercase">you're signed in as {role}</span>
             <Link to={`/connect/${role}`} className="inline-flex items-center gap-1.5 lowercase font-medium hover:underline">
@@ -135,19 +114,19 @@ const ConnectLanding = () => {
         <motion.div
           aria-hidden
           className="absolute -top-40 -left-32 w-[700px] h-[700px] rounded-full opacity-30 blur-3xl"
-          style={{ background: "radial-gradient(circle, hsl(160 80% 50%), transparent 70%)" }}
+          style={{ background: "radial-gradient(circle, hsl(var(--primary)), transparent 70%)" }}
           animate={{ x: [0, 80, -30, 0], y: [0, 50, -40, 0] }}
           transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
         />
         <motion.div
           aria-hidden
-          className="absolute -bottom-32 -right-20 w-[600px] h-[600px] rounded-full opacity-25 blur-3xl"
-          style={{ background: "radial-gradient(circle, hsl(150 60% 35%), transparent 70%)" }}
+          className="absolute -bottom-32 -right-20 w-[600px] h-[600px] rounded-full opacity-20 blur-3xl"
+          style={{ background: "radial-gradient(circle, hsl(var(--pink-light)), transparent 70%)" }}
           animate={{ x: [0, -60, 40, 0], y: [0, -40, 50, 0] }}
           transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
         />
         {/* grid */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,hsl(160_60%_60%/0.06)_1px,transparent_0)] [background-size:32px_32px] pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,hsl(var(--foreground)/0.06)_1px,transparent_0)] [background-size:32px_32px] pointer-events-none" />
 
         <div className="container mx-auto px-6 relative">
           <motion.div
@@ -156,27 +135,27 @@ const ConnectLanding = () => {
             transition={{ duration: 0.7 }}
             className="max-w-4xl"
           >
-            <div className="flex items-center gap-2 mb-6 font-mono text-xs lowercase tracking-spaced text-[hsl(160_30%_60%)]">
-              <span className="w-2 h-2 rounded-full bg-[hsl(160_80%_55%)] animate-pulse shadow-[0_0_10px_hsl(160_80%_55%)]" />
+            <div className="flex items-center gap-2 mb-6 font-mono text-xs lowercase tracking-spaced text-muted-foreground">
+              <span className="w-2 h-2 rounded-full bg-primary animate-pulse shadow-[0_0_10px_hsl(var(--primary))]" />
               [ revenhaus connect — live network ]
             </div>
             <h1 className="font-display text-5xl md:text-7xl lg:text-8xl leading-[0.95] lowercase tracking-tight">
               where brands meet <br />
-              creators that <em className="italic text-[hsl(160_80%_55%)]">actually convert</em>.
+              creators that <em className="italic text-primary">actually convert</em>.
             </h1>
-            <p className="mt-7 text-base md:text-lg text-[hsl(160_20%_70%)] max-w-2xl">
+            <p className="mt-7 text-base md:text-lg text-muted-foreground max-w-2xl">
               briefs in. campaigns out. the connect platform built around the only metric that matters — performance.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <Link
                 to="/connect/auth?role=brand"
-                className="group inline-flex items-center gap-2 bg-[hsl(160_80%_55%)] text-[hsl(210_50%_8%)] px-6 py-3.5 rounded-full lowercase text-sm font-medium hover:shadow-[0_0_30px_hsl(160_80%_55%/0.6)] transition-shadow"
+                className="group inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3.5 rounded-full lowercase text-sm font-medium hover:shadow-gold transition-shadow"
               >
                 i'm a brand <ArrowUpRight className="w-4 h-4 group-hover:rotate-45 transition-transform" />
               </Link>
               <Link
                 to="/connect/auth?role=influencer"
-                className="inline-flex items-center gap-2 border border-[hsl(160_30%_40%/0.6)] px-6 py-3.5 rounded-full lowercase text-sm hover:border-[hsl(160_80%_55%)] hover:text-[hsl(160_80%_60%)] transition-colors"
+                className="inline-flex items-center gap-2 border border-border/60 px-6 py-3.5 rounded-full lowercase text-sm hover:border-primary hover:text-primary transition-colors"
               >
                 i'm a creator <ArrowUpRight className="w-4 h-4" />
               </Link>
@@ -186,8 +165,8 @@ const ConnectLanding = () => {
 
         {/* Creator marquee — animated visual replacing banner video */}
         <div className="relative mt-16 md:mt-20">
-          <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[hsl(210_55%_6%)] to-transparent z-10 pointer-events-none" />
-          <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[hsl(210_55%_6%)] to-transparent z-10 pointer-events-none" />
+          <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
+          <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
           <PortraitRow direction={1} />
           <PortraitRow direction={-1} offset={6} />
           <PortraitRow direction={1} offset={12} />
@@ -197,42 +176,42 @@ const ConnectLanding = () => {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
-            className="absolute top-4 right-8 hidden md:flex items-center gap-2 bg-[hsl(210_50%_8%/0.9)] border border-[hsl(160_30%_30%/0.6)] rounded-full px-3 py-1.5 backdrop-blur-sm"
+            className="absolute top-4 right-8 hidden md:flex items-center gap-2 bg-card/90 border border-border/50 rounded-full px-3 py-1.5 backdrop-blur-sm"
           >
-            <Zap className="w-3 h-3 text-[hsl(160_80%_55%)]" />
-            <span className="text-[10px] font-mono uppercase tracking-wider">brief matched</span>
+            <Zap className="w-3 h-3 text-primary" />
+            <span className="text-[10px] font-mono uppercase tracking-wider text-foreground">brief matched</span>
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.9 }}
-            className="absolute bottom-6 left-8 hidden md:flex items-center gap-2 bg-[hsl(210_50%_8%/0.9)] border border-[hsl(160_30%_30%/0.6)] rounded-full px-3 py-1.5 backdrop-blur-sm"
+            className="absolute bottom-6 left-8 hidden md:flex items-center gap-2 bg-card/90 border border-border/50 rounded-full px-3 py-1.5 backdrop-blur-sm"
           >
-            <DollarSign className="w-3 h-3 text-[hsl(160_80%_55%)]" />
-            <span className="text-[10px] font-mono uppercase tracking-wider">payout cleared</span>
+            <DollarSign className="w-3 h-3 text-primary" />
+            <span className="text-[10px] font-mono uppercase tracking-wider text-foreground">payout cleared</span>
           </motion.div>
         </div>
       </section>
 
-      {/* FOR BRANDS / FOR CREATORS — neon cards with tilt-feel */}
-      <section className="py-20 border-t border-[hsl(160_30%_20%/0.4)]">
+      {/* FOR BRANDS / FOR CREATORS */}
+      <section className="py-20 border-t border-border/30">
         <div className="container mx-auto px-6">
-          <div className="font-mono text-xs lowercase tracking-spaced text-[hsl(160_30%_55%)] mb-4">[ two sides. one engine. ]</div>
+          <div className="font-mono text-xs lowercase tracking-spaced text-muted-foreground mb-4">[ two sides. one engine. ]</div>
           <h2 className="font-display text-4xl md:text-6xl lowercase leading-[0.95] mb-14 max-w-3xl">
-            built for the <em className="italic text-[hsl(160_80%_55%)]">work</em>, not the spreadsheet.
+            built for the <em className="italic text-primary">work</em>, not the spreadsheet.
           </h2>
 
           <div className="grid lg:grid-cols-2 gap-5">
             {/* For brands */}
             <motion.div
               whileHover={{ y: -4 }}
-              className="relative border border-[hsl(160_30%_25%/0.5)] rounded-3xl p-8 md:p-10 bg-gradient-to-br from-[hsl(210_50%_8%)] to-[hsl(210_55%_6%)] overflow-hidden group"
+              className="relative border border-border/40 rounded-3xl p-8 md:p-10 bg-card overflow-hidden group"
             >
-              <div className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-[hsl(160_80%_55%/0.08)] blur-3xl group-hover:bg-[hsl(160_80%_55%/0.15)] transition-colors" />
+              <div className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-primary/10 blur-3xl group-hover:bg-primary/20 transition-colors" />
               <div className="relative">
-                <Building2 className="w-7 h-7 text-[hsl(160_80%_55%)] mb-6" />
+                <Building2 className="w-7 h-7 text-primary mb-6" />
                 <div className="font-display text-3xl lowercase mb-3">for brands</div>
-                <p className="text-sm text-[hsl(160_20%_70%)] mb-6 max-w-md">
+                <p className="text-sm text-muted-foreground mb-6 max-w-md">
                   submit a brief. get a curated creator package back. run the campaign. track every dollar. no spray-and-pray.
                 </p>
                 <ul className="flex flex-col gap-2.5 text-sm">
@@ -242,14 +221,14 @@ const ConnectLanding = () => {
                     { I: Briefcase, t: "campaign workspace + kanban" },
                     { I: Activity, t: "live ROAS dashboard" },
                   ].map((f) => (
-                    <li key={f.t} className="flex items-center gap-2.5 text-[hsl(160_25%_80%)]">
-                      <f.I className="w-4 h-4 text-[hsl(160_80%_55%)] shrink-0" /> {f.t}
+                    <li key={f.t} className="flex items-center gap-2.5 text-foreground/80">
+                      <f.I className="w-4 h-4 text-primary shrink-0" /> {f.t}
                     </li>
                   ))}
                 </ul>
                 <Link
                   to="/connect/auth?role=brand"
-                  className="mt-8 inline-flex items-center gap-2 text-sm lowercase font-medium text-[hsl(160_80%_60%)] hover:gap-3 transition-all"
+                  className="mt-8 inline-flex items-center gap-2 text-sm lowercase font-medium text-primary hover:gap-3 transition-all"
                 >
                   start a brief <ArrowUpRight className="w-4 h-4" />
                 </Link>
@@ -259,13 +238,13 @@ const ConnectLanding = () => {
             {/* For creators */}
             <motion.div
               whileHover={{ y: -4 }}
-              className="relative border border-[hsl(160_30%_25%/0.5)] rounded-3xl p-8 md:p-10 bg-gradient-to-br from-[hsl(150_30%_10%)] to-[hsl(210_55%_6%)] overflow-hidden group"
+              className="relative border border-border/40 rounded-3xl p-8 md:p-10 bg-card overflow-hidden group"
             >
-              <div className="absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-[hsl(160_80%_55%/0.08)] blur-3xl group-hover:bg-[hsl(160_80%_55%/0.15)] transition-colors" />
+              <div className="absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-primary/10 blur-3xl group-hover:bg-primary/20 transition-colors" />
               <div className="relative">
-                <Users className="w-7 h-7 text-[hsl(160_80%_55%)] mb-6" />
+                <Users className="w-7 h-7 text-primary mb-6" />
                 <div className="font-display text-3xl lowercase mb-3">for creators</div>
-                <p className="text-sm text-[hsl(160_20%_70%)] mb-6 max-w-md">
+                <p className="text-sm text-muted-foreground mb-6 max-w-md">
                   apply once. get matched to paid campaigns the agency thinks you'll crush. no cold dms.
                 </p>
                 <div className="grid grid-cols-2 gap-3 mb-6">
@@ -273,12 +252,12 @@ const ConnectLanding = () => {
                   <Stat v="6 days" k="to first deal" />
                 </div>
                 <ul className="flex flex-col gap-2.5 text-sm">
-                  <li className="flex items-center gap-2.5 text-[hsl(160_25%_80%)]"><Target className="w-4 h-4 text-[hsl(160_80%_55%)]" /> auto-generated media kit</li>
-                  <li className="flex items-center gap-2.5 text-[hsl(160_25%_80%)]"><DollarSign className="w-4 h-4 text-[hsl(160_80%_55%)]" /> earnings & payout tracking</li>
+                  <li className="flex items-center gap-2.5 text-foreground/80"><Target className="w-4 h-4 text-primary" /> auto-generated media kit</li>
+                  <li className="flex items-center gap-2.5 text-foreground/80"><DollarSign className="w-4 h-4 text-primary" /> earnings & payout tracking</li>
                 </ul>
                 <Link
                   to="/connect/auth?role=influencer"
-                  className="mt-8 inline-flex items-center gap-2 text-sm lowercase font-medium text-[hsl(160_80%_60%)] hover:gap-3 transition-all"
+                  className="mt-8 inline-flex items-center gap-2 text-sm lowercase font-medium text-primary hover:gap-3 transition-all"
                 >
                   join the network <ArrowUpRight className="w-4 h-4" />
                 </Link>
@@ -289,15 +268,15 @@ const ConnectLanding = () => {
       </section>
 
       {/* LIVE NETWORK FEED */}
-      <section className="py-20 border-t border-[hsl(160_30%_20%/0.4)]">
+      <section className="py-20 border-t border-border/30">
         <div className="container mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <div className="font-mono text-xs lowercase tracking-spaced text-[hsl(160_30%_55%)] mb-4">[ live network ]</div>
+              <div className="font-mono text-xs lowercase tracking-spaced text-muted-foreground mb-4">[ live network ]</div>
               <h2 className="font-display text-4xl md:text-5xl lowercase leading-[0.95]">
-                always <em className="italic text-[hsl(160_80%_55%)]">moving</em>.
+                always <em className="italic text-primary">moving</em>.
               </h2>
-              <p className="mt-5 text-[hsl(160_20%_70%)] text-sm max-w-md">
+              <p className="mt-5 text-muted-foreground text-sm max-w-md">
                 a real-time feed of briefs, matches, approvals and payouts flowing through the platform right now.
               </p>
               <div className="mt-8 grid grid-cols-3 gap-3 max-w-md">
@@ -307,10 +286,10 @@ const ConnectLanding = () => {
               </div>
             </div>
 
-            <div className="relative border border-[hsl(160_30%_25%/0.5)] rounded-2xl bg-[hsl(210_50%_8%)] overflow-hidden">
-              <div className="px-5 py-3 border-b border-[hsl(160_30%_25%/0.4)] flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[hsl(160_80%_55%)] animate-pulse" />
-                <span className="text-[10px] font-mono uppercase tracking-spaced text-[hsl(160_25%_70%)]">live activity</span>
+            <div className="relative border border-border/40 rounded-2xl bg-card overflow-hidden">
+              <div className="px-5 py-3 border-b border-border/40 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                <span className="text-[10px] font-mono uppercase tracking-spaced text-muted-foreground">live activity</span>
               </div>
               <div className="p-2 max-h-[360px] overflow-hidden">
                 <AnimatePresence initial={false}>
@@ -323,13 +302,13 @@ const ConnectLanding = () => {
                         initial={{ opacity: 0.4 }}
                         animate={{ opacity: isActive ? 1 : 0.5, scale: isActive ? 1 : 0.99 }}
                         transition={{ duration: 0.4 }}
-                        className={`flex items-center gap-3 px-3 py-3 rounded-lg ${isActive ? "bg-[hsl(160_80%_55%/0.06)] border border-[hsl(160_80%_55%/0.2)]" : "border border-transparent"}`}
+                        className={`flex items-center gap-3 px-3 py-3 rounded-lg ${isActive ? "bg-primary/10 border border-primary/30" : "border border-transparent"}`}
                       >
-                        <div className="w-8 h-8 rounded-full grid place-items-center bg-[hsl(160_30%_15%)] text-[hsl(160_80%_55%)] shrink-0">
+                        <div className="w-8 h-8 rounded-full grid place-items-center bg-secondary text-primary shrink-0">
                           <I className="w-3.5 h-3.5" />
                         </div>
-                        <div className="text-sm text-[hsl(160_25%_85%)] flex-1 truncate">{a.txt}</div>
-                        <div className="text-[10px] font-mono uppercase text-[hsl(160_20%_55%)]">{a.t}</div>
+                        <div className="text-sm text-foreground/90 flex-1 truncate">{a.txt}</div>
+                        <div className="text-[10px] font-mono uppercase text-muted-foreground">{a.t}</div>
                       </motion.div>
                     );
                   })}
@@ -341,11 +320,11 @@ const ConnectLanding = () => {
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="py-20 border-t border-[hsl(160_30%_20%/0.4)]">
+      <section className="py-20 border-t border-border/30">
         <div className="container mx-auto px-6">
-          <div className="font-mono text-xs lowercase tracking-spaced text-[hsl(160_30%_55%)] mb-4">[ flow ]</div>
+          <div className="font-mono text-xs lowercase tracking-spaced text-muted-foreground mb-4">[ flow ]</div>
           <h2 className="font-display text-4xl md:text-6xl lowercase leading-[0.95] mb-14 max-w-3xl">
-            from apply <em className="italic text-[hsl(160_80%_55%)]">→ paid</em>, in four moves.
+            from apply <em className="italic text-primary">→ paid</em>, in four moves.
           </h2>
           <div className="grid md:grid-cols-4 gap-4">
             {[
@@ -360,11 +339,11 @@ const ConnectLanding = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className="border border-[hsl(160_30%_25%/0.5)] rounded-2xl p-6 bg-[hsl(210_50%_8%)] hover:border-[hsl(160_80%_55%/0.5)] transition-colors"
+                className="border border-border/40 rounded-2xl p-6 bg-card hover:border-primary/50 transition-colors"
               >
-                <div className="font-mono text-xs text-[hsl(160_80%_55%)] mb-3">{s.n}</div>
+                <div className="font-mono text-xs text-primary mb-3">{s.n}</div>
                 <div className="font-display text-2xl lowercase mb-2">{s.t}</div>
-                <p className="text-sm text-[hsl(160_20%_70%)]">{s.b}</p>
+                <p className="text-sm text-muted-foreground">{s.b}</p>
               </motion.div>
             ))}
           </div>
@@ -372,41 +351,39 @@ const ConnectLanding = () => {
       </section>
 
       {/* FINAL CTA */}
-      <section className="py-24 border-t border-[hsl(160_30%_20%/0.4)] relative overflow-hidden">
+      <section className="py-24 border-t border-border/30 relative overflow-hidden">
         <motion.div
           aria-hidden
           className="absolute inset-0 opacity-20 blur-3xl"
-          style={{ background: "radial-gradient(circle at center, hsl(160 80% 50%), transparent 60%)" }}
+          style={{ background: "radial-gradient(circle at center, hsl(var(--primary)), transparent 60%)" }}
           animate={{ scale: [1, 1.1, 1] }}
           transition={{ duration: 8, repeat: Infinity }}
         />
         <div className="relative container mx-auto px-6 text-center">
           <h3 className="font-display text-5xl md:text-7xl lowercase leading-[0.95] mb-3">
-            ready to <em className="italic text-[hsl(160_80%_55%)]">connect</em>?
+            ready to <em className="italic text-primary">connect</em>?
           </h3>
-          <p className="text-[hsl(160_20%_70%)] mb-10 max-w-lg mx-auto">
+          <p className="text-muted-foreground mb-10 max-w-lg mx-auto">
             create your account in 30 seconds. get matched within 48 hours.
           </p>
           <Link
             to="/connect/auth"
-            className="group inline-flex items-center gap-2 bg-[hsl(160_80%_55%)] text-[hsl(210_50%_8%)] px-7 py-4 rounded-full lowercase text-sm font-medium hover:shadow-[0_0_40px_hsl(160_80%_55%/0.7)] transition-shadow"
+            className="group inline-flex items-center gap-2 bg-primary text-primary-foreground px-7 py-4 rounded-full lowercase text-sm font-medium hover:shadow-gold transition-shadow"
           >
             create your account <ArrowUpRight className="w-4 h-4 group-hover:rotate-45 transition-transform" />
           </Link>
         </div>
       </section>
 
-      <div className="bg-background text-foreground">
-        <Footer />
-      </div>
+      <Footer />
     </div>
   );
 };
 
 const Stat = ({ v, k }: { v: string; k: string }) => (
-  <div className="border border-[hsl(160_30%_25%/0.5)] rounded-lg p-3 bg-[hsl(210_50%_8%/0.6)]">
-    <div className="font-display text-2xl text-[hsl(160_80%_60%)] leading-none">{v}</div>
-    <div className="text-[10px] font-mono uppercase tracking-wider text-[hsl(160_20%_60%)] mt-1.5">{k}</div>
+  <div className="border border-border/40 rounded-lg p-3 bg-card/60">
+    <div className="font-display text-2xl text-primary leading-none">{v}</div>
+    <div className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground mt-1.5">{k}</div>
   </div>
 );
 
