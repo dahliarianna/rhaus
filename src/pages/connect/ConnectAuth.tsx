@@ -62,6 +62,8 @@ const ConnectAuth = () => {
   const [busy, setBusy] = useState(false);
   const [usernameStatus, setUsernameStatus] = useState<"idle" | "checking" | "ok" | "taken" | "invalid">("idle");
   const [tickerIdx, setTickerIdx] = useState(0);
+  const [pendingEmail, setPendingEmail] = useState<string | null>(null);
+  const [resending, setResending] = useState(false);
   const nav = useNavigate();
   const { refreshRole } = useAuth();
 
@@ -69,6 +71,38 @@ const ConnectAuth = () => {
     const t = setInterval(() => setTickerIdx((i) => (i + 1) % TICKER.length), 2600);
     return () => clearInterval(t);
   }, []);
+
+  // One-shot banners from query string
+  useEffect(() => {
+    if (params.get("verified") === "1") {
+      toast.success("Email confirmed — you can sign in now.");
+      setMode("signin");
+    }
+    if (params.get("needs_verification") === "1") {
+      toast.error("Please confirm your email before signing in.");
+      setMode("signin");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const resendVerification = async () => {
+    if (!pendingEmail) return;
+    setResending(true);
+    try {
+      const { error } = await supabase.auth.resend({
+        type: "signup",
+        email: pendingEmail,
+        options: { emailRedirectTo: `${window.location.origin}/connect/auth?verified=1` },
+      });
+      if (error) throw error;
+      toast.success("Confirmation email re-sent.");
+    } catch (err: any) {
+      toast.error(err.message ?? "Could not resend email");
+    } finally {
+      setResending(false);
+    }
+  };
+
 
   // Debounced username availability check
   useEffect(() => {
@@ -107,18 +141,18 @@ const ConnectAuth = () => {
           password,
           options: {
             data: { role, username: username.toLowerCase() },
-            emailRedirectTo: `${window.location.origin}/connect`,
+            emailRedirectTo: `${window.location.origin}/connect/auth?verified=1`,
           },
         });
         if (error) throw error;
-        if (!data.session) {
-          toast.success("Check your email to confirm your account");
-          return;
+        // With email confirmation enabled, signUp returns no session.
+        // If a session is returned (auto-confirm somehow on), still require confirmation by signing out.
+        if (data.session && !data.user?.email_confirmed_at) {
+          await supabase.auth.signOut();
         }
-        await new Promise((r) => setTimeout(r, 300));
-        await refreshRole(data.user!.id);
-        toast.success("Welcome to revenhaus connect");
-        nav("/connect/route");
+        setPendingEmail(email);
+        toast.success("Check your inbox to confirm your email.");
+        return;
       } else {
         // sign in: identifier = email OR username
         let signinEmail = identifier.trim();
@@ -140,9 +174,16 @@ const ConnectAuth = () => {
         }
         const { data, error } = await supabase.auth.signInWithPassword({ email: signinEmail, password });
         if (error) throw error;
+        if (!data.user?.email_confirmed_at) {
+          await supabase.auth.signOut();
+          setPendingEmail(signinEmail);
+          toast.error("Please confirm your email before signing in.");
+          return;
+        }
         await refreshRole(data.user!.id);
         nav("/connect/route");
       }
+
     } catch (err: any) {
       toast.error(err.message ?? "Auth error");
     } finally {
@@ -276,6 +317,24 @@ const ConnectAuth = () => {
               {mode === "signup" ? "Pick a side. Build your profile. Get matched." : "Use your email or username."}
             </p>
           </div>
+
+          {pendingEmail && (
+            <div className="mt-5 rounded-lg border border-[hsl(160_80%_55%/0.4)] bg-[hsl(160_80%_55%/0.06)] p-4 text-sm text-[hsl(160_30%_90%)]">
+              <div className="font-medium lowercase">confirm your email</div>
+              <p className="mt-1 text-[hsl(160_20%_75%)]">
+                We sent a confirmation link to <span className="text-[hsl(160_80%_70%)]">{pendingEmail}</span>. Click it to activate your account, then sign in.
+              </p>
+              <button
+                type="button"
+                onClick={resendVerification}
+                disabled={resending}
+                className="mt-3 text-xs uppercase tracking-wider text-[hsl(160_80%_60%)] hover:text-[hsl(160_80%_75%)] disabled:opacity-50"
+              >
+                {resending ? "resending…" : "resend confirmation email →"}
+              </button>
+            </div>
+          )}
+
 
           <form onSubmit={submit} className="flex flex-col gap-4 mt-7">
             <AnimatePresence mode="wait">
