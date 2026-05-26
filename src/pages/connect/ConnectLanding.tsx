@@ -14,7 +14,7 @@ import {
   MessageSquare,
   CheckCircle2,
 } from "lucide-react";
-import Navbar from "@/components/Navbar";
+import ConnectNavbar from "@/components/connect/ConnectNavbar";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { useAuth } from "@/contexts/ConnectAuth";
@@ -61,7 +61,7 @@ const ConnectLanding = () => {
         description="The curated creator marketplace and campaign workspace behind Revenhaus's 4x+ ROAS campaigns. For high-ticket brands and serious creators."
         path="/connect"
       />
-      <Navbar />
+      <ConnectNavbar />
 
       {/* Continue bar for signed-in users */}
       {user && role && (

@@ -35,7 +35,6 @@ const Navbar = () => {
     { label: "about", id: "about" },
     { label: "services", id: "services" },
     { label: "results", route: "/results" },
-    { label: "connect", route: "/connect" },
     { label: "contact", id: "contact" },
   ];
 
@@ -76,6 +75,15 @@ const Navbar = () => {
               </button>
             )
           )}
+
+          {/* Separator + Connect — visually distinct */}
+          <span className="w-px h-4 bg-foreground/20" />
+          <Link
+            to="/connect"
+            className="inline-flex items-center gap-1.5 text-sm lowercase font-mono-display tracking-spaced text-primary hover:text-primary/80 transition-colors border border-primary/30 px-3 py-1 rounded-full"
+          >
+            connect
+          </Link>
         </div>
 
         <div className="flex items-center gap-3">
@@ -128,6 +136,16 @@ const Navbar = () => {
                   </button>
                 )
               )}
+
+              {/* Connect — distinct in mobile too */}
+              <Link
+                to="/connect"
+                onClick={() => setIsOpen(false)}
+                className="text-left font-display text-4xl text-primary hover:text-primary/80 transition-colors py-3 mt-4 border border-primary/30 rounded-xl px-4 lowercase"
+              >
+                connect
+              </Link>
+
               <button
                 onClick={() => scrollToSection("contact")}
                 className="mt-6 inline-flex items-center justify-center gap-2 bg-foreground text-background px-6 py-4 rounded-full lowercase"

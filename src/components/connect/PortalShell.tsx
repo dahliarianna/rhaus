@@ -7,6 +7,7 @@ import {
   ChevronsUpDown,
   Settings,
   Home as HomeIcon,
+  User as UserIcon,
 } from "lucide-react";
 import { useAuth } from "@/contexts/ConnectAuth";
 import { supabase } from "@/integrations/supabase/client";
@@ -140,11 +141,12 @@ const NotificationsBell = () => {
       <PopoverTrigger asChild>
         <button
           aria-label="notifications"
-          className="relative h-9 w-9 grid place-items-center rounded-md border border-foreground/10 hover:bg-foreground/5 transition-colors"
+          className="relative h-9 px-3 flex items-center gap-2 rounded-md bg-foreground/5 border border-transparent hover:border-foreground/15 transition-colors"
         >
-          <Bell className="w-4 h-4" />
+          <Bell className="w-4 h-4 text-foreground/60" />
+          <span className="hidden md:inline text-sm text-foreground/50">notifications</span>
           {unread > 0 && (
-            <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-primary-foreground text-[10px] font-mono grid place-items-center">
+            <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-primary-foreground text-[10px] font-mono grid place-items-center">
               {unread}
             </span>
           )}
@@ -191,18 +193,35 @@ const NotificationsBell = () => {
 const UserMenu = () => {
   const { user, role, signOut } = useAuth();
   const navigate = useNavigate();
-  const initials = (user?.email ?? "?").slice(0, 2).toUpperCase();
+  const [photoUrl, setPhotoUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!user || !role) return;
+    const table = role === "influencer" ? "influencer_profiles" : role === "brand" ? "brand_profiles" : null;
+    const photoCol = role === "influencer" ? "photo_url" : "logo_url";
+    if (!table) return;
+    supabase
+      .from(table)
+      .select(photoCol)
+      .eq("user_id", user.id)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (data && (data as any)[photoCol]) setPhotoUrl((data as any)[photoCol]);
+      });
+  }, [user, role]);
+
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="flex items-center gap-2 px-2 py-1.5 rounded-md border border-foreground/10 hover:bg-foreground/5 transition-colors">
-        <div className="w-7 h-7 rounded-full bg-gradient-pink text-primary-foreground grid place-items-center text-[10px] font-mono">
-          {initials}
+      <DropdownMenuTrigger className="flex items-center gap-2 h-9 px-3 rounded-md bg-foreground/5 border border-transparent hover:border-foreground/15 transition-colors">
+        <div className="w-6 h-6 rounded-full overflow-hidden shrink-0 bg-foreground/10 grid place-items-center">
+          {photoUrl ? (
+            <img src={photoUrl} alt="avatar" className="w-full h-full object-cover" />
+          ) : (
+            <UserIcon className="w-3.5 h-3.5 text-foreground/50" />
+          )}
         </div>
         <div className="hidden md:flex flex-col items-start leading-tight">
-          <div className="text-xs truncate max-w-[140px]">{user?.email}</div>
-          <div className="text-[10px] font-mono uppercase tracking-wider text-foreground/50">
-            {role}
-          </div>
+          <div className="text-xs truncate max-w-[140px] text-foreground/70">{user?.email}</div>
         </div>
         <ChevronsUpDown className="w-3.5 h-3.5 text-foreground/40" />
       </DropdownMenuTrigger>
@@ -234,7 +253,7 @@ export const PortalShell = ({
   nav,
   children,
 }: {
-  brandLabel: string;
+  brandLabel?: string;
   nav: PortalNavItem[];
   children: ReactNode;
 }) => {
@@ -246,11 +265,18 @@ export const PortalShell = ({
           <SidebarHeader className="border-b border-foreground/10 px-3 py-4">
             <Link to="/connect" className="flex items-center gap-2 px-1">
               <span className="w-2.5 h-2.5 rounded-full bg-primary shrink-0" />
-              <span className="font-display text-lg lowercase truncate">revenhaus</span>
+              <span className="font-display text-lg lowercase truncate inline-flex items-baseline gap-1">
+                revenhaus
+                <span className="text-primary text-[0.5rem] font-semibold tracking-wider uppercase relative -top-1.5">
+                  connect
+                </span>
+              </span>
             </Link>
-            <div className="text-[10px] font-mono uppercase tracking-spaced text-foreground/40 px-1 mt-1">
-              {brandLabel}
-            </div>
+            {brandLabel && (
+              <div className="text-[10px] font-mono uppercase tracking-spaced text-foreground/40 px-1 mt-1 group-data-[collapsible=icon]:hidden">
+                {brandLabel}
+              </div>
+            )}
           </SidebarHeader>
           <SidebarContent>
             <NavList nav={nav} />
@@ -268,13 +294,15 @@ export const PortalShell = ({
         </Sidebar>
 
         <div className="flex-1 flex flex-col min-w-0">
-          <header className="sticky top-0 z-20 h-14 border-b border-foreground/10 bg-background/80 backdrop-blur-md flex items-center gap-3 px-4">
+          <header className="sticky top-0 z-20 h-14 border-b border-foreground/10 bg-background/80 backdrop-blur-md flex items-center px-4">
             <SidebarTrigger className="-ml-1" />
             <CommandTriggerButton onOpen={() => setOpen(true)} />
-            <div className="flex-1 md:hidden" />
-            <ThemeToggle />
-            <NotificationsBell />
-            <UserMenu />
+            <div className="flex-1" />
+            <div className="flex items-center gap-3">
+              <ThemeToggle />
+              <NotificationsBell />
+              <UserMenu />
+            </div>
           </header>
 
           <main className="flex-1 p-6 md:p-10 max-w-[1400px] w-full mx-auto">
