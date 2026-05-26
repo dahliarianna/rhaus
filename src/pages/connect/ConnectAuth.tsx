@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
+import ThemeToggle from "@/components/ThemeToggle";
 import { lovable } from "@/integrations/lovable";
 import { useAuth } from "@/contexts/ConnectAuth";
 import { toast } from "sonner";
@@ -41,14 +42,6 @@ const passStrength = (p: string) => {
   return s; // 0..5
 };
 
-const TICKER = [
-  "brief sent → curated in 24h",
-  "creator matched → @ariarossi",
-  "campaign live → 6.2x roas",
-  "payout cleared → $4,200",
-  "new brand → halonutrition.co",
-];
-
 const ConnectAuth = () => {
   const [params] = useSearchParams();
   const initialRole = (params.get("role") === "influencer" ? "influencer" : "brand") as "brand" | "influencer";
@@ -61,16 +54,10 @@ const ConnectAuth = () => {
   const [role, setRole] = useState<"brand" | "influencer">(initialRole);
   const [busy, setBusy] = useState(false);
   const [usernameStatus, setUsernameStatus] = useState<"idle" | "checking" | "ok" | "taken" | "invalid">("idle");
-  const [tickerIdx, setTickerIdx] = useState(0);
   const [pendingEmail, setPendingEmail] = useState<string | null>(null);
   const [resending, setResending] = useState(false);
   const nav = useNavigate();
   const { refreshRole } = useAuth();
-
-  useEffect(() => {
-    const t = setInterval(() => setTickerIdx((i) => (i + 1) % TICKER.length), 2600);
-    return () => clearInterval(t);
-  }, []);
 
   // One-shot banners from query string
   useEffect(() => {
@@ -192,83 +179,41 @@ const ConnectAuth = () => {
   };
 
   return (
-    <div className="min-h-screen grid md:grid-cols-2 bg-[hsl(210_55%_6%)] text-[hsl(160_30%_94%)] overflow-hidden">
-      {/* LEFT — Aurora panel */}
-      <div className="relative hidden md:flex flex-col justify-between p-12 overflow-hidden">
-        {/* aurora layers */}
-        <motion.div
-          className="absolute -top-40 -left-32 w-[600px] h-[600px] rounded-full opacity-40 blur-3xl"
-          style={{ background: "radial-gradient(circle, hsl(160 80% 50%), transparent 70%)" }}
-          animate={{ x: [0, 60, -20, 0], y: [0, 40, -30, 0] }}
-          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute -bottom-40 -right-20 w-[500px] h-[500px] rounded-full opacity-30 blur-3xl"
-          style={{ background: "radial-gradient(circle, hsl(150 60% 30%), transparent 70%)" }}
-          animate={{ x: [0, -50, 30, 0], y: [0, -30, 40, 0] }}
-          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,hsl(160_60%_60%/0.08)_1px,transparent_0)] [background-size:24px_24px]" />
+    <div className="min-h-screen grid md:grid-cols-2 bg-background text-foreground overflow-hidden">
+      {/* LEFT — Panel */}
+      <div className="relative hidden md:flex flex-col justify-start gap-20 p-4 overflow-hidden bg-muted/30">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,hsl(var(--primary)/0.04)_1px,transparent_0)] [background-size:24px_24px]" />
 
         <div className="relative">
           <Link to="/connect" className="inline-flex items-center gap-2 group">
-            <span className="w-2.5 h-2.5 rounded-full bg-[hsl(160_80%_55%)] shadow-[0_0_20px_hsl(160_80%_55%)]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-primary" />
             <span className="font-display text-2xl lowercase inline-flex items-baseline gap-1.5">
               revenhaus
-              <span className="text-[hsl(160_80%_55%)] text-[0.6rem] font-semibold tracking-wider uppercase relative -top-2">
+              <span className="text-primary text-[0.6rem] font-semibold tracking-wider uppercase relative -top-2">
                 connect
               </span>
             </span>
           </Link>
         </div>
 
-        <div className="relative">
-          <div className="text-[11px] font-mono uppercase tracking-spaced text-[hsl(160_30%_60%)] mb-3 flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[hsl(160_80%_55%)] animate-pulse" />
-            live on the network
-          </div>
-          <div className="h-7 overflow-hidden">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={tickerIdx}
-                initial={{ y: 28, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: -28, opacity: 0 }}
-                transition={{ duration: 0.5 }}
-                className="font-mono text-sm text-[hsl(160_30%_85%)]"
-              >
-                {TICKER[tickerIdx]}
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          <h2 className="font-display text-5xl lowercase mt-10 leading-[0.95] max-w-md">
-            briefs in.
+        <div className="relative mt-20">
+          <h2 className="font-display text-5xl leading-[0.95] max-w-md ">
+            Briefs in.
             <br />
-            <span className="text-[hsl(160_80%_55%)] italic">campaigns out.</span>
+            <span className="text-primary italic">Campaigns out.</span>
           </h2>
-          <p className="mt-5 text-[hsl(160_20%_70%)] text-sm max-w-sm">
-            the operating layer for brand-creator partnerships that actually convert.
+          <p className="mt-5 text-muted-foreground text-sm max-w-sm">
+            The operating layer for brand-creator partnerships that actually convert.
           </p>
-
-          <div className="mt-10 grid grid-cols-3 gap-3 max-w-md">
-            {[
-              { k: "creators", v: "1.2k+" },
-              { k: "campaigns", v: "340" },
-              { k: "avg roas", v: "4.6x" },
-            ].map((s) => (
-              <div key={s.k} className="border border-[hsl(160_30%_30%/0.4)] rounded-lg p-3 bg-[hsl(210_50%_8%/0.4)] backdrop-blur-sm">
-                <div className="font-display text-2xl text-[hsl(160_80%_60%)]">{s.v}</div>
-                <div className="text-[10px] font-mono uppercase tracking-wider text-[hsl(160_20%_60%)] mt-1">{s.k}</div>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
 
       {/* RIGHT — Form */}
-      <div className="relative flex items-center justify-center px-6 py-12 bg-[hsl(210_50%_5%)]">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,hsl(160_60%_30%/0.18),transparent_60%)] pointer-events-none" />
+      <div className="relative flex items-center justify-center px-6 py-12">
+        {/* Theme toggle */}
+        <div className="absolute top-4 right-4 z-10">
+          <ThemeToggle />
+        </div>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -277,58 +222,58 @@ const ConnectAuth = () => {
         >
           {/* mobile logo */}
           <Link to="/connect" className="md:hidden flex items-center gap-2 mb-8 justify-center">
-            <span className="w-2.5 h-2.5 rounded-full bg-[hsl(160_80%_55%)]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-primary" />
             <span className="font-display text-xl lowercase">revenhaus connect</span>
           </Link>
 
           {/* Tabs */}
-          <div className="relative flex p-1 mb-8 rounded-full border border-[hsl(160_30%_25%/0.5)] bg-[hsl(210_50%_8%)] text-sm">
+          <div className="relative flex p-1 mb-8 rounded-full border border-border/50 bg-muted text-sm">
             <motion.div
               layout
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-full bg-[hsl(160_80%_55%)] shadow-[0_0_20px_hsl(160_80%_55%/0.5)]"
+              className="absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-full bg-primary"
               style={{ left: mode === "signup" ? 4 : "calc(50% + 0px)" }}
             />
             <button
               type="button"
               onClick={() => setMode("signup")}
-              className={`relative flex-1 py-2.5 lowercase font-medium transition-colors ${mode === "signup" ? "text-[hsl(210_50%_8%)]" : "text-[hsl(160_20%_70%)]"}`}
+              className={`relative flex-1 py-2.5 font-medium transition-colors ${mode === "signup" ? "text-primary-foreground" : "text-muted-foreground"}`}
             >
-              sign up
+              Sign up
             </button>
             <button
               type="button"
               onClick={() => setMode("signin")}
-              className={`relative flex-1 py-2.5 lowercase font-medium transition-colors ${mode === "signin" ? "text-[hsl(210_50%_8%)]" : "text-[hsl(160_20%_70%)]"}`}
+              className={`relative flex-1 py-2.5 font-medium transition-colors ${mode === "signin" ? "text-primary-foreground" : "text-muted-foreground"}`}
             >
-              sign in
+              Sign in
             </button>
           </div>
 
           <div>
-            <h1 className="font-display text-4xl lowercase">
+            <h1 className="font-display text-4xl">
               {mode === "signup" ? (
-                <>let's get you <span className="italic text-[hsl(160_80%_60%)]">connected</span></>
+                <>Let's get you <span className="italic text-primary">connected</span></>
               ) : (
-                <>welcome <span className="italic text-[hsl(160_80%_60%)]">back</span></>
+                <>Welcome <span className="italic text-primary">back</span></>
               )}
             </h1>
-            <p className="text-sm text-[hsl(160_20%_65%)] mt-2">
+            <p className="text-sm text-muted-foreground mt-2">
               {mode === "signup" ? "Pick a side. Build your profile. Get matched." : "Use your email or username."}
             </p>
           </div>
 
           {pendingEmail && (
-            <div className="mt-5 rounded-lg border border-[hsl(160_80%_55%/0.4)] bg-[hsl(160_80%_55%/0.06)] p-4 text-sm text-[hsl(160_30%_90%)]">
-              <div className="font-medium lowercase">confirm your email</div>
-              <p className="mt-1 text-[hsl(160_20%_75%)]">
-                We sent a confirmation link to <span className="text-[hsl(160_80%_70%)]">{pendingEmail}</span>. Click it to activate your account, then sign in.
+            <div className="mt-5 rounded-lg border border-primary/40 bg-primary/5 p-4 text-sm">
+              <div className="font-medium">Confirm your email</div>
+              <p className="mt-1 text-muted-foreground">
+                We sent a confirmation link to <span className="text-primary">{pendingEmail}</span>. Click it to activate your account, then sign in.
               </p>
               <button
                 type="button"
                 onClick={resendVerification}
                 disabled={resending}
-                className="mt-3 text-xs uppercase tracking-wider text-[hsl(160_80%_60%)] hover:text-[hsl(160_80%_75%)] disabled:opacity-50"
+                className="mt-3 text-xs uppercase tracking-wider text-primary hover:text-primary/80 disabled:opacity-50"
               >
                 {resending ? "resending…" : "resend confirmation email →"}
               </button>
@@ -349,7 +294,7 @@ const ConnectAuth = () => {
                 {mode === "signup" && (
                   <>
                     <div>
-                      <label className="text-[11px] font-mono uppercase tracking-spaced text-[hsl(160_20%_60%)]">i am a</label>
+                      <label className="text-[11px] font-mono uppercase tracking-spaced text-muted-foreground">I am a</label>
                       <div className="grid grid-cols-2 gap-2 mt-2">
                         {[
                           { v: "brand", l: "brand", icon: Building2 },
@@ -359,10 +304,10 @@ const ConnectAuth = () => {
                             key={r.v}
                             type="button"
                             onClick={() => setRole(r.v as any)}
-                            className={`group flex items-center gap-2 py-3 px-3 rounded-lg border text-sm lowercase transition-all ${
+                            className={`group flex items-center gap-2 py-3 px-3 rounded-lg border text-sm transition-all ${
                               role === r.v
-                                ? "border-[hsl(160_80%_55%)] bg-[hsl(160_80%_55%/0.1)] text-[hsl(160_80%_70%)] shadow-[0_0_20px_hsl(160_80%_55%/0.2)]"
-                                : "border-[hsl(160_30%_25%/0.5)] text-[hsl(160_20%_70%)] hover:border-[hsl(160_30%_40%)]"
+                                ? "border-primary bg-primary/10 text-primary"
+                                : "border-border/50 text-muted-foreground hover:border-border"
                             }`}
                           >
                             <r.icon className="w-4 h-4" />
@@ -380,10 +325,10 @@ const ConnectAuth = () => {
                       placeholder="yourhandle"
                       maxLength={24}
                       right={
-                        usernameStatus === "checking" ? <Loader2 className="w-4 h-4 animate-spin text-[hsl(160_20%_60%)]" /> :
-                        usernameStatus === "ok" ? <CheckCircle2 className="w-4 h-4 text-[hsl(160_80%_55%)]" /> :
+                        usernameStatus === "checking" ? <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" /> :
+                        usernameStatus === "ok" ? <CheckCircle2 className="w-4 h-4 text-primary" /> :
                         usernameStatus === "taken" ? <XCircle className="w-4 h-4 text-red-400" /> :
-                        usernameStatus === "invalid" ? <span className="text-[10px] text-[hsl(160_20%_60%)]">3–24 a-z, 0-9, _</span> :
+                        usernameStatus === "invalid" ? <span className="text-[10px] text-muted-foreground">3–24 a-z, 0-9, _</span> :
                         null
                       }
                     />
@@ -421,7 +366,7 @@ const ConnectAuth = () => {
                     placeholder="••••••••"
                     autoComplete={mode === "signup" ? "new-password" : "current-password"}
                     right={
-                      <button type="button" onClick={() => setShowPw((s) => !s)} className="text-[hsl(160_20%_60%)] hover:text-[hsl(160_30%_85%)]">
+                      <button type="button" onClick={() => setShowPw((s) => !s)} className="text-muted-foreground hover:text-foreground">
                         {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                       </button>
                     }
@@ -433,8 +378,8 @@ const ConnectAuth = () => {
                           key={i}
                           className={`h-1 flex-1 rounded-full transition-colors ${
                             i <= strength
-                              ? strength <= 2 ? "bg-red-400" : strength <= 3 ? "bg-yellow-400" : "bg-[hsl(160_80%_55%)]"
-                              : "bg-[hsl(160_20%_20%)]"
+                              ? strength <= 2 ? "bg-red-400" : strength <= 3 ? "bg-yellow-400" : "bg-primary"
+                              : "bg-muted"
                           }`}
                         />
                       ))}
@@ -447,7 +392,7 @@ const ConnectAuth = () => {
             <button
               type="submit"
               disabled={busy}
-              className="group mt-3 relative inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-[hsl(160_80%_55%)] text-[hsl(210_50%_8%)] font-medium lowercase text-sm overflow-hidden disabled:opacity-50 hover:shadow-[0_0_30px_hsl(160_80%_55%/0.6)] transition-shadow"
+              className="group mt-3 relative inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-primary text-primary-foreground font-medium text-sm overflow-hidden disabled:opacity-50 transition-shadow"
             >
               {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
               {busy ? "working…" : mode === "signup" ? "create account" : "sign in"}
@@ -456,9 +401,9 @@ const ConnectAuth = () => {
           </form>
 
           <div className="flex items-center gap-3 my-5">
-            <div className="flex-1 h-px bg-[hsl(160_30%_25%/0.5)]" />
-            <span className="text-[10px] font-mono uppercase tracking-spaced text-[hsl(160_20%_55%)]">or</span>
-            <div className="flex-1 h-px bg-[hsl(160_30%_25%/0.5)]" />
+            <div className="flex-1 h-px bg-border/50" />
+            <span className="text-[10px] font-mono uppercase tracking-spaced text-muted-foreground">or</span>
+            <div className="flex-1 h-px bg-border/50" />
           </div>
 
           <button
@@ -481,7 +426,7 @@ const ConnectAuth = () => {
                 setBusy(false);
               }
             }}
-            className="w-full inline-flex items-center justify-center gap-3 px-5 py-3 rounded-full border border-[hsl(160_30%_25%/0.6)] bg-[hsl(210_50%_8%)] text-[hsl(160_30%_94%)] text-sm lowercase hover:border-[hsl(160_80%_55%/0.6)] hover:shadow-[0_0_20px_hsl(160_80%_55%/0.2)] transition-all disabled:opacity-50"
+            className="w-full inline-flex items-center justify-center gap-3 px-5 py-3 rounded-full border border-border/60 bg-card text-foreground text-sm transition-all disabled:opacity-50 hover:border-border"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24">
               <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -489,11 +434,11 @@ const ConnectAuth = () => {
               <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
               <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
             </svg>
-            continue with google
+            Continue with Google
           </button>
 
 
-          <Link to="/" className="block text-center mt-8 text-xs text-[hsl(160_20%_55%)] lowercase hover:text-[hsl(160_30%_85%)]">
+          <Link to="/" className="block text-center mt-8 text-xs text-muted-foreground hover:text-foreground">
             ← back to revenhaus.co
           </Link>
         </motion.div>
@@ -524,9 +469,9 @@ const NeonField = ({
   autoComplete?: string;
 }) => (
   <div>
-    <label className="text-[11px] font-mono uppercase tracking-spaced text-[hsl(160_20%_60%)]">{label}</label>
-    <div className="mt-1.5 flex items-center rounded-lg bg-[hsl(210_50%_8%)] border border-[hsl(160_30%_25%/0.5)] focus-within:border-[hsl(160_80%_55%)] focus-within:shadow-[0_0_20px_hsl(160_80%_55%/0.2)] transition-all px-3 py-2.5">
-      <Icon className="w-4 h-4 text-[hsl(160_20%_55%)] shrink-0" />
+    <label className="text-[11px] font-mono uppercase tracking-spaced text-muted-foreground">{label}</label>
+    <div className="mt-1.5 flex items-center rounded-lg bg-card border border-border/50 focus-within:border-primary transition-all px-3 py-2.5">
+      <Icon className="w-4 h-4 text-muted-foreground shrink-0" />
       <input
         type={type}
         value={value}
@@ -535,7 +480,7 @@ const NeonField = ({
         maxLength={maxLength}
         autoComplete={autoComplete}
         required
-        className="flex-1 ml-3 bg-transparent outline-none text-sm text-[hsl(160_30%_92%)] placeholder:text-[hsl(160_15%_40%)]"
+        className="flex-1 ml-3 bg-transparent outline-none text-sm text-foreground placeholder:text-muted-foreground/50"
       />
       {right && <div className="ml-2 shrink-0">{right}</div>}
     </div>

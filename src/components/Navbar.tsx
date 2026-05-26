@@ -76,13 +76,13 @@ const Navbar = () => {
             )
           )}
 
-          {/* Separator + Connect — visually distinct */}
+          {/* Separator + Revenhaus Connect — visually distinct */}
           <span className="w-px h-4 bg-foreground/20" />
           <Link
             to="/connect"
-            className="inline-flex items-center gap-1.5 text-sm lowercase font-mono-display tracking-spaced text-primary hover:text-primary/80 transition-colors border border-primary/30 px-3 py-1 rounded-full"
+            className="inline-flex items-center gap-1.5 text-sm lowercase font-mono-display tracking-spaced text-primary hover:text-primary/80 transition-colors"
           >
-            connect
+            revenhaus connect
           </Link>
         </div>
 
@@ -137,13 +137,13 @@ const Navbar = () => {
                 )
               )}
 
-              {/* Connect — distinct in mobile too */}
+              {/* Revenhaus Connect — distinct in mobile too */}
               <Link
                 to="/connect"
                 onClick={() => setIsOpen(false)}
-                className="text-left font-display text-4xl text-primary hover:text-primary/80 transition-colors py-3 mt-4 border border-primary/30 rounded-xl px-4 lowercase"
+                className="text-left font-display text-4xl text-primary hover:text-primary/80 transition-colors py-3 mt-4 lowercase"
               >
-                connect
+                revenhaus connect
               </Link>
 
               <button

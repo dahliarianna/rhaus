@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/ConnectAuth";
 import { toast } from "sonner";
 import { Lock, Mail, Loader2, Shield, Terminal } from "lucide-react";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const AdminAuth = () => {
   const { user, role, loading } = useAuth();
@@ -32,7 +33,6 @@ const AdminAuth = () => {
         toast.error("Please confirm your email before signing in.");
         return;
       }
-      // verify admin role
       const { data: roles } = await supabase
         .from("user_roles")
         .select("role")
@@ -43,9 +43,8 @@ const AdminAuth = () => {
         toast.error("This account is not an admin");
         return;
       }
-      toast.success("authenticated");
+      toast.success("Authenticated");
       nav("/connect/admin");
-
     } catch (err: any) {
       toast.error(err.message ?? "Sign in failed");
     } finally {
@@ -54,26 +53,29 @@ const AdminAuth = () => {
   };
 
   return (
-    <div className="min-h-screen grid place-items-center bg-[#05070a] text-emerald-200 font-mono p-6 relative overflow-hidden">
+    <div className="min-h-screen grid place-items-center bg-background text-foreground font-mono p-6 relative overflow-hidden">
+      {/* Theme toggle */}
+      <div className="absolute top-4 right-4 z-10">
+        <ThemeToggle />
+      </div>
+
       {/* scanlines */}
       <div
-        className="absolute inset-0 pointer-events-none opacity-[0.08]"
+        className="absolute inset-0 pointer-events-none opacity-[0.04]"
         style={{
           background:
-            "repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(110,231,183,0.4) 2px, rgba(110,231,183,0.4) 3px)",
+            "repeating-linear-gradient(0deg, transparent, transparent 2px, hsl(var(--primary) / 0.3) 2px, hsl(var(--primary) / 0.3) 3px)",
         }}
       />
-      {/* glow */}
-      <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-emerald-500/10 blur-3xl" />
 
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="relative w-full max-w-md border border-emerald-500/30 bg-black/60 backdrop-blur-sm rounded-md shadow-[0_0_60px_rgba(16,185,129,0.15)]"
+        className="relative w-full max-w-md border border-primary/30 bg-card backdrop-blur-sm rounded-md"
       >
         {/* header bar */}
-        <div className="flex items-center justify-between px-4 py-2 border-b border-emerald-500/20 text-[10px] uppercase tracking-[0.2em] text-emerald-400/70">
+        <div className="flex items-center justify-between px-4 py-2 border-b border-primary/20 text-[10px] uppercase tracking-[0.2em] text-primary/70">
           <div className="flex items-center gap-2">
             <Terminal className="w-3 h-3" />
             ops-console
@@ -82,15 +84,15 @@ const AdminAuth = () => {
         </div>
 
         <div className="p-8">
-          <div className="flex items-center gap-2 text-emerald-400 mb-1">
+          <div className="flex items-center gap-2 text-primary mb-1">
             <Shield className="w-4 h-4" />
-            <span className="text-[10px] uppercase tracking-[0.3em]">restricted access</span>
+            <span className="text-[10px] uppercase tracking-[0.3em]">Restricted access</span>
           </div>
-          <h1 className="text-2xl text-emerald-100">
-            <span className="text-emerald-500">$</span> admin.login
-            <span className="animate-pulse">_</span>
+          <h1 className="text-2xl">
+            Admin Login
+   
           </h1>
-          <p className="text-xs text-emerald-300/50 mt-2">
+          <p className="text-xs text-muted-foreground mt-2">
             Authorized personnel only. All sessions are logged.
           </p>
 
@@ -117,14 +119,14 @@ const AdminAuth = () => {
             <button
               type="submit"
               disabled={busy || !email || !password}
-              className="mt-3 inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-emerald-500 text-black text-xs uppercase tracking-[0.25em] hover:bg-emerald-400 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              className="mt-3 inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-primary text-primary-foreground text-xs uppercase tracking-[0.25em] hover:bg-primary/90 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
             >
               {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Shield className="w-4 h-4" />}
               {busy ? "verifying…" : "authenticate"}
             </button>
           </form>
 
-          <div className="mt-6 text-[10px] text-emerald-400/40 border-t border-emerald-500/10 pt-4 leading-relaxed">
+          <div className="mt-6 text-[10px] text-muted-foreground/60 border-t border-border pt-4 leading-relaxed">
             &gt; This portal is isolated from the public brand and creator login.<br />
             &gt; Unauthorized access attempts will be recorded.
           </div>
@@ -152,18 +154,18 @@ const Field = ({
   autoComplete?: string;
 }) => (
   <div>
-    <label className="text-[10px] uppercase tracking-[0.25em] text-emerald-400/60">
+    <label className="text-[10px] uppercase tracking-[0.25em] text-primary/60">
       &gt; {label}
     </label>
-    <div className="mt-1.5 flex items-center gap-2 border border-emerald-500/30 bg-black/40 rounded px-3 py-2.5 focus-within:border-emerald-400 focus-within:shadow-[0_0_15px_rgba(16,185,129,0.25)] transition-all">
-      <Icon className="w-4 h-4 text-emerald-500/60" />
+    <div className="mt-1.5 flex items-center gap-2 border border-border bg-background rounded px-3 py-2.5 focus-within:border-primary transition-all">
+      <Icon className="w-4 h-4 text-primary/60" />
       <input
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         autoComplete={autoComplete}
-        className="flex-1 bg-transparent outline-none text-sm text-emerald-100 placeholder:text-emerald-700/60"
+        className="flex-1 bg-transparent outline-none text-sm text-foreground placeholder:text-muted-foreground/50"
       />
     </div>
   </div>

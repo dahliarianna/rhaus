@@ -14,15 +14,15 @@ const ConnectTeaser = () => {
           className="grid lg:grid-cols-12 gap-10 items-end"
         >
           <div className="lg:col-span-7">
-            <div className="font-mono-display text-xs lowercase tracking-spaced text-foreground/50 mb-4">
-              [ revenhaus connect ]
-            </div>
             <h2 className="font-display text-5xl md:text-7xl lowercase leading-[0.95] mb-6">
               the platform <em className="italic text-primary">behind</em> the campaigns.
             </h2>
             <p className="text-foreground/70 text-lg max-w-xl">
               A curated creator + brand workspace built on the same playbook that runs our 4x+ ROAS
               campaigns. Now open to outside brands and creators.
+            </p>
+            <p className="text-foreground/50 text-sm mt-3">
+              create your account in 30 seconds. get matched within 48 hours.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link

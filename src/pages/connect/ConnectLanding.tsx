@@ -1,18 +1,13 @@
 import { Link, Navigate } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
-import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import {
   ArrowUpRight,
   Sparkles,
   Building2,
   Users,
   FileText,
-  Send,
   Briefcase,
-  CreditCard,
   Activity,
-  Zap,
-  TrendingUp,
   Target,
   DollarSign,
 } from "lucide-react";
@@ -37,15 +32,6 @@ const CREATOR_AVATARS = [
   "https://images.unsplash.com/photo-1463453091185-61582044d556?w=200&h=200&fit=crop&crop=face",
 ];
 
-const ACTIVITY = [
-  { icon: FileText, txt: "halonutrition.co submitted a brief", t: "2m" },
-  { icon: Sparkles, txt: "@ariarossi matched to skincare campaign", t: "5m" },
-  { icon: TrendingUp, txt: "atlas apparel hit 5.4x roas", t: "11m" },
-  { icon: DollarSign, txt: "payout cleared — $3,800 to @jordan.maven", t: "18m" },
-  { icon: Send, txt: "northstar coffee approved proposal", t: "27m" },
-  { icon: Users, txt: "+12 new creators joined this week", t: "1h" },
-];
-
 const PortraitRow = ({ direction = 1, offset = 0 }: { direction?: 1 | -1; offset?: number }) => {
   const items = [...CREATOR_AVATARS, ...CREATOR_AVATARS];
   return (
@@ -62,10 +48,6 @@ const PortraitRow = ({ direction = 1, offset = 0 }: { direction?: 1 | -1; offset
           >
             <img src={src} alt="" loading="lazy" className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
             <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
-            <div className="absolute bottom-2 left-2 right-2 flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_hsl(var(--primary))]" />
-              <span className="text-[9px] font-mono uppercase tracking-wider text-foreground/80">live</span>
-            </div>
           </div>
         ))}
       </motion.div>
@@ -75,12 +57,6 @@ const PortraitRow = ({ direction = 1, offset = 0 }: { direction?: 1 | -1; offset
 
 const ConnectLanding = () => {
   const { user, role, loading } = useAuth();
-  const [activityIdx, setActivityIdx] = useState(0);
-
-  useEffect(() => {
-    const t = setInterval(() => setActivityIdx((i) => (i + 1) % ACTIVITY.length), 2400);
-    return () => clearInterval(t);
-  }, []);
 
   if (!loading && user && role) {
     return <Navigate to={`/connect/${role}`} replace />;
@@ -110,21 +86,6 @@ const ConnectLanding = () => {
 
       {/* HERO with animated creator marquee */}
       <section className="relative pt-32 pb-20 md:pt-40 md:pb-24 overflow-hidden">
-        {/* aurora */}
-        <motion.div
-          aria-hidden
-          className="absolute -top-40 -left-32 w-[700px] h-[700px] rounded-full opacity-30 blur-3xl"
-          style={{ background: "radial-gradient(circle, hsl(var(--primary)), transparent 70%)" }}
-          animate={{ x: [0, 80, -30, 0], y: [0, 50, -40, 0] }}
-          transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          aria-hidden
-          className="absolute -bottom-32 -right-20 w-[600px] h-[600px] rounded-full opacity-20 blur-3xl"
-          style={{ background: "radial-gradient(circle, hsl(var(--pink-light)), transparent 70%)" }}
-          animate={{ x: [0, -60, 40, 0], y: [0, -40, 50, 0] }}
-          transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
-        />
         {/* grid */}
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,hsl(var(--foreground)/0.06)_1px,transparent_0)] [background-size:32px_32px] pointer-events-none" />
 
@@ -137,27 +98,27 @@ const ConnectLanding = () => {
           >
             <div className="flex items-center gap-2 mb-6 font-mono text-xs lowercase tracking-spaced text-muted-foreground">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse shadow-[0_0_10px_hsl(var(--primary))]" />
-              [ revenhaus connect — live network ]
+              [ revenhaus connect ]
             </div>
-            <h1 className="font-display text-5xl md:text-7xl lg:text-8xl leading-[0.95] lowercase tracking-tight">
-              where brands meet <br />
+            <h1 className="font-display text-5xl md:text-7xl lg:text-8xl leading-[0.95] tracking-tight">
+              Where brands meet <br />
               creators that <em className="italic text-primary">actually convert</em>.
             </h1>
             <p className="mt-7 text-base md:text-lg text-muted-foreground max-w-2xl">
-              briefs in. campaigns out. the connect platform built around the only metric that matters — performance.
+              Briefs in. Campaigns out. The connect platform built around the only metric that matters — performance.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <Link
                 to="/connect/auth?role=brand"
-                className="group inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3.5 rounded-full lowercase text-sm font-medium hover:shadow-gold transition-shadow"
+                className="group inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3.5 rounded-full text-sm font-medium hover:shadow-gold transition-shadow"
               >
-                i'm a brand <ArrowUpRight className="w-4 h-4 group-hover:rotate-45 transition-transform" />
+                I'm a brand <ArrowUpRight className="w-4 h-4 group-hover:rotate-45 transition-transform" />
               </Link>
               <Link
                 to="/connect/auth?role=influencer"
-                className="inline-flex items-center gap-2 border border-border/60 px-6 py-3.5 rounded-full lowercase text-sm hover:border-primary hover:text-primary transition-colors"
+                className="inline-flex items-center gap-2 border border-border/60 px-6 py-3.5 rounded-full text-sm hover:border-primary hover:text-primary transition-colors"
               >
-                i'm a creator <ArrowUpRight className="w-4 h-4" />
+                I'm a creator <ArrowUpRight className="w-4 h-4" />
               </Link>
             </div>
           </motion.div>
@@ -170,35 +131,15 @@ const ConnectLanding = () => {
           <PortraitRow direction={1} />
           <PortraitRow direction={-1} offset={6} />
           <PortraitRow direction={1} offset={12} />
-
-          {/* floating live chips */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6 }}
-            className="absolute top-4 right-8 hidden md:flex items-center gap-2 bg-card/90 border border-border/50 rounded-full px-3 py-1.5 backdrop-blur-sm"
-          >
-            <Zap className="w-3 h-3 text-primary" />
-            <span className="text-[10px] font-mono uppercase tracking-wider text-foreground">brief matched</span>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.9 }}
-            className="absolute bottom-6 left-8 hidden md:flex items-center gap-2 bg-card/90 border border-border/50 rounded-full px-3 py-1.5 backdrop-blur-sm"
-          >
-            <DollarSign className="w-3 h-3 text-primary" />
-            <span className="text-[10px] font-mono uppercase tracking-wider text-foreground">payout cleared</span>
-          </motion.div>
         </div>
       </section>
 
       {/* FOR BRANDS / FOR CREATORS */}
       <section className="py-20 border-t border-border/30">
         <div className="container mx-auto px-6">
-          <div className="font-mono text-xs lowercase tracking-spaced text-muted-foreground mb-4">[ two sides. one engine. ]</div>
-          <h2 className="font-display text-4xl md:text-6xl lowercase leading-[0.95] mb-14 max-w-3xl">
-            built for the <em className="italic text-primary">work</em>, not the spreadsheet.
+          <div className="font-mono text-xs tracking-spaced text-muted-foreground mb-4">[ Two sides. One engine. ]</div>
+          <h2 className="font-display text-4xl md:text-6xl leading-[0.95] mb-14 max-w-3xl">
+            Built for the <em className="italic text-primary">work</em>, not the spreadsheet.
           </h2>
 
           <div className="grid lg:grid-cols-2 gap-5">
@@ -207,19 +148,18 @@ const ConnectLanding = () => {
               whileHover={{ y: -4 }}
               className="relative border border-border/40 rounded-3xl p-8 md:p-10 bg-card overflow-hidden group"
             >
-              <div className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-primary/10 blur-3xl group-hover:bg-primary/20 transition-colors" />
               <div className="relative">
                 <Building2 className="w-7 h-7 text-primary mb-6" />
-                <div className="font-display text-3xl lowercase mb-3">for brands</div>
+                <div className="font-display text-3xl mb-3">For Brands</div>
                 <p className="text-sm text-muted-foreground mb-6 max-w-md">
-                  submit a brief. get a curated creator package back. run the campaign. track every dollar. no spray-and-pray.
+                  Submit a brief. Get a curated creator package back. Run the campaign. Track every dollar. No spray-and-pray.
                 </p>
                 <ul className="flex flex-col gap-2.5 text-sm">
                   {[
-                    { I: FileText, t: "guided brief builder" },
-                    { I: Sparkles, t: "curated creator shortlists" },
-                    { I: Briefcase, t: "campaign workspace + kanban" },
-                    { I: Activity, t: "live ROAS dashboard" },
+                    { I: FileText, t: "Guided brief builder" },
+                    { I: Sparkles, t: "Curated creator shortlists" },
+                    { I: Briefcase, t: "Campaign workspace + kanban" },
+                    { I: Activity, t: "Live ROAS dashboard" },
                   ].map((f) => (
                     <li key={f.t} className="flex items-center gap-2.5 text-foreground/80">
                       <f.I className="w-4 h-4 text-primary shrink-0" /> {f.t}
@@ -228,9 +168,9 @@ const ConnectLanding = () => {
                 </ul>
                 <Link
                   to="/connect/auth?role=brand"
-                  className="mt-8 inline-flex items-center gap-2 text-sm lowercase font-medium text-primary hover:gap-3 transition-all"
+                  className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-primary hover:gap-3 transition-all"
                 >
-                  start a brief <ArrowUpRight className="w-4 h-4" />
+                  Start a brief <ArrowUpRight className="w-4 h-4" />
                 </Link>
               </div>
             </motion.div>
@@ -240,26 +180,29 @@ const ConnectLanding = () => {
               whileHover={{ y: -4 }}
               className="relative border border-border/40 rounded-3xl p-8 md:p-10 bg-card overflow-hidden group"
             >
-              <div className="absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-primary/10 blur-3xl group-hover:bg-primary/20 transition-colors" />
               <div className="relative">
                 <Users className="w-7 h-7 text-primary mb-6" />
-                <div className="font-display text-3xl lowercase mb-3">for creators</div>
+                <div className="font-display text-3xl mb-3">For Creators</div>
                 <p className="text-sm text-muted-foreground mb-6 max-w-md">
-                  apply once. get matched to paid campaigns the agency thinks you'll crush. no cold dms.
+                  Apply once. Get matched to paid campaigns the agency thinks you'll crush. No cold DMs.
                 </p>
-                <div className="grid grid-cols-2 gap-3 mb-6">
-                  <Stat v="$2.8k" k="avg payout" />
-                  <Stat v="6 days" k="to first deal" />
-                </div>
                 <ul className="flex flex-col gap-2.5 text-sm">
-                  <li className="flex items-center gap-2.5 text-foreground/80"><Target className="w-4 h-4 text-primary" /> auto-generated media kit</li>
-                  <li className="flex items-center gap-2.5 text-foreground/80"><DollarSign className="w-4 h-4 text-primary" /> earnings & payout tracking</li>
+                  {[
+                    { I: Target, t: "Auto-generated media kit" },
+                    { I: Sparkles, t: "Agency-backed pitches to brands" },
+                    { I: DollarSign, t: "Earnings & payout tracking" },
+                    { I: Activity, t: "Campaign messaging in-app" },
+                  ].map((f) => (
+                    <li key={f.t} className="flex items-center gap-2.5 text-foreground/80">
+                      <f.I className="w-4 h-4 text-primary shrink-0" /> {f.t}
+                    </li>
+                  ))}
                 </ul>
                 <Link
                   to="/connect/auth?role=influencer"
-                  className="mt-8 inline-flex items-center gap-2 text-sm lowercase font-medium text-primary hover:gap-3 transition-all"
+                  className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-primary hover:gap-3 transition-all"
                 >
-                  join the network <ArrowUpRight className="w-4 h-4" />
+                  Join the network <ArrowUpRight className="w-4 h-4" />
                 </Link>
               </div>
             </motion.div>
@@ -267,71 +210,19 @@ const ConnectLanding = () => {
         </div>
       </section>
 
-      {/* LIVE NETWORK FEED */}
-      <section className="py-20 border-t border-border/30">
-        <div className="container mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <div className="font-mono text-xs lowercase tracking-spaced text-muted-foreground mb-4">[ live network ]</div>
-              <h2 className="font-display text-4xl md:text-5xl lowercase leading-[0.95]">
-                always <em className="italic text-primary">moving</em>.
-              </h2>
-              <p className="mt-5 text-muted-foreground text-sm max-w-md">
-                a real-time feed of briefs, matches, approvals and payouts flowing through the platform right now.
-              </p>
-              <div className="mt-8 grid grid-cols-3 gap-3 max-w-md">
-                <Stat v="1.2k+" k="creators" />
-                <Stat v="340" k="campaigns" />
-                <Stat v="4.6x" k="avg roas" />
-              </div>
-            </div>
-
-            <div className="relative border border-border/40 rounded-2xl bg-card overflow-hidden">
-              <div className="px-5 py-3 border-b border-border/40 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                <span className="text-[10px] font-mono uppercase tracking-spaced text-muted-foreground">live activity</span>
-              </div>
-              <div className="p-2 max-h-[360px] overflow-hidden">
-                <AnimatePresence initial={false}>
-                  {ACTIVITY.map((a, i) => {
-                    const I = a.icon;
-                    const isActive = i === activityIdx;
-                    return (
-                      <motion.div
-                        key={a.txt}
-                        initial={{ opacity: 0.4 }}
-                        animate={{ opacity: isActive ? 1 : 0.5, scale: isActive ? 1 : 0.99 }}
-                        transition={{ duration: 0.4 }}
-                        className={`flex items-center gap-3 px-3 py-3 rounded-lg ${isActive ? "bg-primary/10 border border-primary/30" : "border border-transparent"}`}
-                      >
-                        <div className="w-8 h-8 rounded-full grid place-items-center bg-secondary text-primary shrink-0">
-                          <I className="w-3.5 h-3.5" />
-                        </div>
-                        <div className="text-sm text-foreground/90 flex-1 truncate">{a.txt}</div>
-                        <div className="text-[10px] font-mono uppercase text-muted-foreground">{a.t}</div>
-                      </motion.div>
-                    );
-                  })}
-                </AnimatePresence>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* HOW IT WORKS */}
       <section className="py-20 border-t border-border/30">
         <div className="container mx-auto px-6">
-          <div className="font-mono text-xs lowercase tracking-spaced text-muted-foreground mb-4">[ flow ]</div>
-          <h2 className="font-display text-4xl md:text-6xl lowercase leading-[0.95] mb-14 max-w-3xl">
-            from apply <em className="italic text-primary">→ paid</em>, in four moves.
+          <div className="font-mono text-xs tracking-spaced text-muted-foreground mb-4">[ Flow ]</div>
+          <h2 className="font-display text-4xl md:text-6xl leading-[0.95] mb-14 max-w-3xl">
+            From apply <em className="italic text-primary">→ paid</em>, in four moves.
           </h2>
           <div className="grid md:grid-cols-4 gap-4">
             {[
-              { n: "01", t: "apply", b: "brands & creators apply. the agency vets every account." },
-              { n: "02", t: "match", b: "we curate creators against each brief — no spray-and-pray." },
-              { n: "03", t: "run", b: "approve creators, ship content, track everything in-app." },
-              { n: "04", t: "report", b: "performance, payouts and roas — all in one workspace." },
+              { n: "01", t: "Apply", b: "Brands & creators apply. The agency vets every account." },
+              { n: "02", t: "Match", b: "We curate creators against each brief — no spray-and-pray." },
+              { n: "03", t: "Run", b: "Approve creators, ship content, track everything in-app." },
+              { n: "04", t: "Report", b: "Performance, payouts and ROAS — all in one workspace." },
             ].map((s, i) => (
               <motion.div
                 key={s.n}
@@ -342,7 +233,7 @@ const ConnectLanding = () => {
                 className="border border-border/40 rounded-2xl p-6 bg-card hover:border-primary/50 transition-colors"
               >
                 <div className="font-mono text-xs text-primary mb-3">{s.n}</div>
-                <div className="font-display text-2xl lowercase mb-2">{s.t}</div>
+                <div className="font-display text-2xl mb-2">{s.t}</div>
                 <p className="text-sm text-muted-foreground">{s.b}</p>
               </motion.div>
             ))}
@@ -352,25 +243,15 @@ const ConnectLanding = () => {
 
       {/* FINAL CTA */}
       <section className="py-24 border-t border-border/30 relative overflow-hidden">
-        <motion.div
-          aria-hidden
-          className="absolute inset-0 opacity-20 blur-3xl"
-          style={{ background: "radial-gradient(circle at center, hsl(var(--primary)), transparent 60%)" }}
-          animate={{ scale: [1, 1.1, 1] }}
-          transition={{ duration: 8, repeat: Infinity }}
-        />
-        <div className="relative container mx-auto px-6 text-center">
-          <h3 className="font-display text-5xl md:text-7xl lowercase leading-[0.95] mb-3">
-            ready to <em className="italic text-primary">connect</em>?
+        <div className="container mx-auto px-6 text-center">
+          <h3 className="font-display text-5xl md:text-7xl leading-[0.95] mb-10">
+            Ready to <em className="italic text-primary">connect</em>?
           </h3>
-          <p className="text-muted-foreground mb-10 max-w-lg mx-auto">
-            create your account in 30 seconds. get matched within 48 hours.
-          </p>
           <Link
             to="/connect/auth"
-            className="group inline-flex items-center gap-2 bg-primary text-primary-foreground px-7 py-4 rounded-full lowercase text-sm font-medium hover:shadow-gold transition-shadow"
+            className="group inline-flex items-center gap-2 bg-primary text-primary-foreground px-7 py-4 rounded-full text-sm font-medium hover:shadow-gold transition-shadow"
           >
-            create your account <ArrowUpRight className="w-4 h-4 group-hover:rotate-45 transition-transform" />
+            Create your account <ArrowUpRight className="w-4 h-4 group-hover:rotate-45 transition-transform" />
           </Link>
         </div>
       </section>
@@ -379,12 +260,5 @@ const ConnectLanding = () => {
     </div>
   );
 };
-
-const Stat = ({ v, k }: { v: string; k: string }) => (
-  <div className="border border-border/40 rounded-lg p-3 bg-card/60">
-    <div className="font-display text-2xl text-primary leading-none">{v}</div>
-    <div className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground mt-1.5">{k}</div>
-  </div>
-);
 
 export default ConnectLanding;
