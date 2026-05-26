@@ -17,6 +17,7 @@ import ConnectLanding from "./pages/connect/ConnectLanding";
 import InfluencerPortal from "./pages/connect/InfluencerPortal";
 import BrandPortal from "./pages/connect/BrandPortal";
 import AdminPortal from "./pages/connect/AdminPortal";
+import AdminAuth from "./pages/connect/AdminAuth";
 
 const queryClient = new QueryClient();
 
@@ -64,6 +65,7 @@ const App = () => (
               <Route element={<ProtectedRoute allow={["brand"]} />}>
                 <Route path="/connect/brand/*" element={<BrandPortal />} />
               </Route>
+              <Route path="/connect/admin/login" element={<AdminAuth />} />
               <Route element={<ProtectedRoute allow={["admin"]} />}>
                 <Route path="/connect/admin/*" element={<AdminPortal />} />
               </Route>

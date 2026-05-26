@@ -1,53 +1,45 @@
-## Revenhaus Connect — Refresh Plan
+# Admin login separation + admin access
 
-### 1. New Connect landing (`src/pages/connect/ConnectLanding.tsx`)
-Theme: **Neon Studio** — deep navy/forest base (`#0d1b2a`, `#1b4332`) with electric mint accents (`#2dd4a8`, `#73ffb8`), mono labels, vibrant gradients. Distinct from the main revenhaus.co brutalist editorial look.
+## What already exists (no rebuild needed)
+The admin portal at `/connect/admin/*` already has:
+- **Dashboard** with KPIs, plan distribution, recent signups
+- **Influencers tab** — searchable + status filter, profile drawer with overview/socials/internal notes, approve/reject actions
+- **Brands tab** — similar treatment
+- **Proposals** — admin can build proposals and send to influencers
+- Roles are gated by `ProtectedRoute allow={["admin"]}`
 
-- **Hero (replaces current ROAS line):**
-  - Remove "the operating system behind 4x+ roas creator campaigns".
-  - New headline: **"where brands meet creators that actually convert."**
-  - Sub: "the connect platform — briefs in, campaigns out. built for performance."
-  - Animated visual instead of video: a layered creator-portrait marquee (3 staggered rows scrolling opposite directions) over a mint→navy aurora gradient, animated noise grain, and floating "live" status chips ("brief sent", "creator matched", "payout cleared"). All framer-motion driven.
-- **Section rewrites** (new copy + new layout):
-  - `for brands` — campaign brief → curated shortlist → live ROAS dashboard, in 3 neon cards with hover tilt.
-  - `for creators` — apply, get matched, get paid. Stats counters (avg payout, time-to-first-deal).
-  - `live network` ticker — fake/real recent activity feed.
-  - `pricing/tiers` quick strip.
-  - dual CTA: "I'm a brand" / "I'm a creator" → auth.
-- ConnectNavbar gets a mint accent variant on `/connect`.
+The main gap is the **login experience** and the fact you don't know how to sign in as the admin user that exists in `user_roles`.
 
-### 2. Auth redesign (`src/pages/connect/ConnectAuth.tsx`)
-- Split-screen layout: left = animated mint aurora panel with rotating testimonial chips and live counter ("X creators online"); right = form card.
-- Add **username** field:
-  - Signup: required, 3–24 chars, `[a-z0-9_]`, uniqueness checked against `profiles.username`.
-  - Sign in: single "email or username" field — if it doesn't match an email regex, resolve username → email via an edge function `resolve-username`, then call `signInWithPassword`.
-- Polished inputs (icon prefix, focus glow), animated tab toggle, role picker with illustrated cards, password strength meter, validation via zod with inline errors.
+## Changes
 
-### 3. Portal enhancements (`src/pages/connect/BrandPortal.tsx`, `InfluencerPortal.tsx`, shared shell)
-- **Mobile sidebar readability fix:** current dropdown has poor contrast. Replace with a proper Sheet (shadcn) that uses solid `bg-background` + `text-foreground`, large hit targets, role-tinted active state. No translucency on mobile.
-- **Brand portal additions:**
-  - Overview: 4 new animated KPI cards (active campaigns, shortlisted creators, avg ROAS, pending approvals) with sparklines and count-up animations.
-  - Creator Discovery page (`brand/Discover.tsx`): filterable grid of influencers (niche, follower range, engagement, availability), shortlist toggle, quick-pitch modal.
-  - Campaign Builder enhancements on `brand/Campaigns.tsx`: kanban with drag affordance, brief progress ring, animated status pills.
-- **Influencer portal additions:**
-  - Earnings page: animated area chart (last 90 days), payout countdown, tier progress bar.
-  - Media kit preview gets a live "score" meter + share button.
-  - New "Opportunities" feed with neon match-score chips.
-- Shared: page-transition fades, skeleton shimmer on load, toast restyle, command palette (`⌘K`) extended with new routes.
+### 1. New hidden admin sign-in page
+Create `src/pages/connect/AdminAuth.tsx` at route `/connect/admin/login`:
+- Distinct dark "ops console" look (terminal/mono feel) so it's clearly not the brand/creator page
+- Email + password only — **no signup, no role picker, no username field**
+- After `signInWithPassword` succeeds, fetch the user's roles; if `admin` is not present, immediately `signOut` and show "This account is not an admin"
+- Redirect to `/connect/admin` on success
+- No link to this page anywhere in the public UI (no nav, no footer). It's reachable only by typing the URL
 
-### 4. Database & backend
-Migration:
-- Add `profiles` table: `user_id uuid PK → auth.users`, `username citext unique not null`, `display_name text`, `created_at`. RLS: anyone authenticated can `select` (for username lookup display), only owner can `update/insert`.
-- Trigger `handle_new_user` extended to insert username from `raw_user_meta_data.username`.
-- Unique partial index on lower(username).
-Edge function `resolve-username` (verify_jwt=false): takes `{ identifier }`, returns `{ email }` if username exists, else 404. Used only by sign-in to translate username → email before password auth.
+### 2. Keep the regular `/connect/auth` page brand/creator only
+- Already only offers brand/influencer roles on signup — leave as is
+- If an admin user accidentally signs in there, `ConnectIndex` already routes them to `/connect/admin`, so no change needed
 
-### 5. Technical notes
-- All colors added as HSL tokens in `index.css` under a `.connect` scope (mint, aurora-from, aurora-to, neon-glow) + tailwind config extension; components use semantic tokens, no raw hex.
-- Animations: framer-motion (already in deps). No new heavy libs.
-- Username validation: zod `regex(/^[a-z0-9_]{3,24}$/)`.
-- Keep all main-site routes/components untouched.
+### 3. Route + guard updates in `src/App.tsx`
+- Add public route: `<Route path="/connect/admin/login" element={<AdminAuth />} />`
+- Update `ProtectedRoute` (or add an admin-specific variant) so that when an unauthenticated user hits `/connect/admin/*`, they're redirected to `/connect/admin/login` instead of `/connect/auth`
 
-### Files
-**New:** `src/pages/connect/brand/Discover.tsx`, `supabase/functions/resolve-username/index.ts`, migration file.
-**Edited:** `ConnectLanding.tsx`, `ConnectAuth.tsx`, `ConnectAuth` context (username support), `ConnectNavbar.tsx`, `PortalLayout.tsx` / `PortalShell.tsx` (mobile sidebar), `BrandPortal.tsx`, `InfluencerPortal.tsx`, `brand/Campaigns.tsx`, `influencer/Earnings.tsx`, `MediaKitPreview.tsx`, `index.css`, `tailwind.config.ts`, App router.
+### 4. Verify proposal-from-admin flow still works
+Quick read of `AdminPortal.tsx` Proposals section to confirm the existing "send proposal to influencer" path is wired end-to-end; no functional changes planned unless something is broken.
+
+## How to actually sign in as your existing admin
+The `user_roles` row only assigns the role — it does **not** create login credentials. The matching `auth.users` row needs a known password. Two options I can do for you once you approve:
+
+- **Option A (recommended): tell me the admin email** that exists in `auth.users` and a new password you want; I'll trigger a password reset / set a temporary password via a one-off admin action, then you sign in at `/connect/admin/login`.
+- **Option B**: I create a brand-new admin account (you give me email + password), insert the `admin` role into `user_roles` for that user, and you log in with those.
+
+I'll ask which you prefer right after the plan is approved (or you can tell me now).
+
+## Out of scope for this round
+- No redesign of the existing admin dashboard/tables (they already match what you described)
+- No new database tables — roles, proposals, notes, profiles all exist
+- No changes to brand/creator portals
