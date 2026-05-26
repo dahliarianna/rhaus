@@ -261,7 +261,7 @@ export const PortalShell = ({
   return (
     <SidebarProvider>
       <div className="min-h-screen flex w-full bg-background text-foreground">
-        <Sidebar collapsible="icon" className="border-r border-foreground/10">
+        <Sidebar collapsible="icon" className="border-r border-foreground/10 [&_[data-sidebar=sidebar]]:bg-background [&_[data-mobile=true]]:!bg-background [&_[data-mobile=true]]:!text-foreground">
           <SidebarHeader className="border-b border-foreground/10 px-3 py-4">
             <Link to="/connect" className="flex items-center gap-2 px-1">
               <span className="w-2.5 h-2.5 rounded-full bg-primary shrink-0" />
