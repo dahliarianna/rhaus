@@ -27,6 +27,11 @@ const AdminAuth = () => {
     try {
       const { data, error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
       if (error) throw error;
+      if (!data.user?.email_confirmed_at) {
+        await supabase.auth.signOut();
+        toast.error("Please confirm your email before signing in.");
+        return;
+      }
       // verify admin role
       const { data: roles } = await supabase
         .from("user_roles")
@@ -40,6 +45,7 @@ const AdminAuth = () => {
       }
       toast.success("authenticated");
       nav("/connect/admin");
+
     } catch (err: any) {
       toast.error(err.message ?? "Sign in failed");
     } finally {
