@@ -33,10 +33,12 @@ const ConnectIndex = () => {
 
   if (loading) return <div className="min-h-screen grid place-items-center text-foreground/60">Loading…</div>;
   if (!user) return <Navigate to="/connect/auth" replace />;
+  if (!user.email_confirmed_at) return <Navigate to="/connect/auth?needs_verification=1" replace />;
   if (role === "admin") return <Navigate to="/connect/admin" replace />;
   if (role === "brand") return <Navigate to="/connect/brand" replace />;
   if (role === "influencer") return <Navigate to="/connect/influencer" replace />;
   if (timedOut) return <Navigate to="/connect/auth" replace />;
   return <div className="min-h-screen grid place-items-center text-foreground/60">Setting up your account…</div>;
+
 };
 export default ConnectIndex;
