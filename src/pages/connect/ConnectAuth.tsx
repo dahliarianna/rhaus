@@ -62,6 +62,8 @@ const ConnectAuth = () => {
   const [busy, setBusy] = useState(false);
   const [usernameStatus, setUsernameStatus] = useState<"idle" | "checking" | "ok" | "taken" | "invalid">("idle");
   const [tickerIdx, setTickerIdx] = useState(0);
+  const [pendingEmail, setPendingEmail] = useState<string | null>(null);
+  const [resending, setResending] = useState(false);
   const nav = useNavigate();
   const { refreshRole } = useAuth();
 
@@ -69,6 +71,38 @@ const ConnectAuth = () => {
     const t = setInterval(() => setTickerIdx((i) => (i + 1) % TICKER.length), 2600);
     return () => clearInterval(t);
   }, []);
+
+  // One-shot banners from query string
+  useEffect(() => {
+    if (params.get("verified") === "1") {
+      toast.success("Email confirmed — you can sign in now.");
+      setMode("signin");
+    }
+    if (params.get("needs_verification") === "1") {
+      toast.error("Please confirm your email before signing in.");
+      setMode("signin");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const resendVerification = async () => {
+    if (!pendingEmail) return;
+    setResending(true);
+    try {
+      const { error } = await supabase.auth.resend({
+        type: "signup",
+        email: pendingEmail,
+        options: { emailRedirectTo: `${window.location.origin}/connect/auth?verified=1` },
+      });
+      if (error) throw error;
+      toast.success("Confirmation email re-sent.");
+    } catch (err: any) {
+      toast.error(err.message ?? "Could not resend email");
+    } finally {
+      setResending(false);
+    }
+  };
+
 
   // Debounced username availability check
   useEffect(() => {
