@@ -318,6 +318,24 @@ const ConnectAuth = () => {
             </p>
           </div>
 
+          {pendingEmail && (
+            <div className="mt-5 rounded-lg border border-[hsl(160_80%_55%/0.4)] bg-[hsl(160_80%_55%/0.06)] p-4 text-sm text-[hsl(160_30%_90%)]">
+              <div className="font-medium lowercase">confirm your email</div>
+              <p className="mt-1 text-[hsl(160_20%_75%)]">
+                We sent a confirmation link to <span className="text-[hsl(160_80%_70%)]">{pendingEmail}</span>. Click it to activate your account, then sign in.
+              </p>
+              <button
+                type="button"
+                onClick={resendVerification}
+                disabled={resending}
+                className="mt-3 text-xs uppercase tracking-wider text-[hsl(160_80%_60%)] hover:text-[hsl(160_80%_75%)] disabled:opacity-50"
+              >
+                {resending ? "resending…" : "resend confirmation email →"}
+              </button>
+            </div>
+          )}
+
+
           <form onSubmit={submit} className="flex flex-col gap-4 mt-7">
             <AnimatePresence mode="wait">
               <motion.div
