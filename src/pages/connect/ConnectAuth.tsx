@@ -141,18 +141,18 @@ const ConnectAuth = () => {
           password,
           options: {
             data: { role, username: username.toLowerCase() },
-            emailRedirectTo: `${window.location.origin}/connect`,
+            emailRedirectTo: `${window.location.origin}/connect/auth?verified=1`,
           },
         });
         if (error) throw error;
-        if (!data.session) {
-          toast.success("Check your email to confirm your account");
-          return;
+        // With email confirmation enabled, signUp returns no session.
+        // If a session is returned (auto-confirm somehow on), still require confirmation by signing out.
+        if (data.session && !data.user?.email_confirmed_at) {
+          await supabase.auth.signOut();
         }
-        await new Promise((r) => setTimeout(r, 300));
-        await refreshRole(data.user!.id);
-        toast.success("Welcome to revenhaus connect");
-        nav("/connect/route");
+        setPendingEmail(email);
+        toast.success("Check your inbox to confirm your email.");
+        return;
       } else {
         // sign in: identifier = email OR username
         let signinEmail = identifier.trim();
@@ -174,9 +174,16 @@ const ConnectAuth = () => {
         }
         const { data, error } = await supabase.auth.signInWithPassword({ email: signinEmail, password });
         if (error) throw error;
+        if (!data.user?.email_confirmed_at) {
+          await supabase.auth.signOut();
+          setPendingEmail(signinEmail);
+          toast.error("Please confirm your email before signing in.");
+          return;
+        }
         await refreshRole(data.user!.id);
         nav("/connect/route");
       }
+
     } catch (err: any) {
       toast.error(err.message ?? "Auth error");
     } finally {
