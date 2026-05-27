@@ -83,6 +83,9 @@ const Navbar = () => {
             className="inline-flex items-center gap-1.5 text-sm lowercase font-mono-display tracking-spaced text-primary hover:text-primary/80 transition-colors"
           >
             revenhaus connect
+            <span className="px-1.5 py-0.5 text-[9px] font-mono uppercase tracking-wider bg-primary text-primary-foreground rounded-full leading-none">
+              new
+            </span>
           </Link>
         </div>
 
@@ -141,9 +144,12 @@ const Navbar = () => {
               <Link
                 to="/connect"
                 onClick={() => setIsOpen(false)}
-                className="text-left font-display text-4xl text-primary hover:text-primary/80 transition-colors py-3 mt-4 lowercase"
+                className="text-left font-display text-4xl text-primary hover:text-primary/80 transition-colors py-3 mt-4 lowercase inline-flex items-center gap-3"
               >
                 revenhaus connect
+                <span className="px-2 py-1 text-[10px] font-mono uppercase tracking-wider bg-primary text-primary-foreground rounded-full leading-none">
+                  new
+                </span>
               </Link>
 
               <button

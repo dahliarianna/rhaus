@@ -189,7 +189,7 @@ const ConnectAuth = () => {
             <span className="w-2.5 h-2.5 rounded-full bg-primary" />
             <span className="font-display text-2xl lowercase inline-flex items-baseline gap-1.5">
               revenhaus
-              <span className="text-primary text-[0.6rem] font-semibold tracking-wider uppercase relative -top-2">
+              <span className="text-primary text-[0.5rem] font-semibold tracking-wider uppercase relative -top-2">
                 connect
               </span>
             </span>
