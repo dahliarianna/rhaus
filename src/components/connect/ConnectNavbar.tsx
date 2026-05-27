@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import ThemeToggle from "../ThemeToggle";
 
 const ConnectNavbar = () => {
@@ -17,20 +17,21 @@ const ConnectNavbar = () => {
           <span className="w-2.5 h-2.5 rounded-full bg-primary" />
           <span className="font-display text-2xl text-foreground tracking-tight lowercase inline-flex items-baseline gap-1.5">
             revenhaus
-            <span className="text-primary text-[0.6rem] font-semibold tracking-wider uppercase relative -top-2">
+            <span className="text-primary text-[0.5rem] font-semibold tracking-wider uppercase relative -top-2">
               connect
             </span>
           </span>
         </Link>
 
-        {/* Right side — back to main site + theme toggle */}
-        <div className="flex items-center gap-4">
+        {/* Right side */}
+        <div className="flex items-center gap-3">
           <ThemeToggle />
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 text-sm lowercase text-foreground/60 hover:text-foreground transition-colors font-mono-display tracking-spaced"
+            title="Back to revenhaus.co"
+            className="hidden md:inline-flex items-center gap-1.5 text-xs text-foreground/40 hover:text-foreground/70 transition-colors"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
+            <ExternalLink className="w-3 h-3" />
             revenhaus.co
           </Link>
         </div>

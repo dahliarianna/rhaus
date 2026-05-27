@@ -37,6 +37,16 @@
 
     --radius: 0.25rem;
 
+    /* Sidebar */
+    --sidebar-background: 36 38% 94%;
+    --sidebar-foreground: 0 0% 8%;
+    --sidebar-primary: 20 90% 48%;
+    --sidebar-primary-foreground: 36 38% 96%;
+    --sidebar-accent: 36 30% 90%;
+    --sidebar-accent-foreground: 0 0% 8%;
+    --sidebar-border: 0 0% 12%;
+    --sidebar-ring: 20 90% 48%;
+
     /* Brand — orange */
     --pink: 20 90% 48%;
     --pink-light: 28 95% 58%;
@@ -107,6 +117,16 @@
 
     --shadow-gold: 0 0 60px -10px hsl(24 95% 58% / 0.5);
     --shadow-card: 0 25px 50px -12px hsl(0 0% 0% / 0.6);
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 9%;
+    --sidebar-foreground: 36 38% 94%;
+    --sidebar-primary: 24 95% 58%;
+    --sidebar-primary-foreground: 0 0% 7%;
+    --sidebar-accent: 0 0% 14%;
+    --sidebar-accent-foreground: 36 38% 94%;
+    --sidebar-border: 0 0% 18%;
+    --sidebar-ring: 24 95% 58%;
   }
 }
 
