@@ -47,7 +47,7 @@ const App = () => (
       <TooltipProvider>
         <Toaster />
         <Sonner />
-        <BrowserRouter>
+                <BrowserRouter basename="/rhaus/">
           <ConnectAuthProvider>
             <ScrollToTop />
             <Routes>
